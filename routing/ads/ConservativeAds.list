@@ -30,11 +30,9 @@ DOMAIN,ad.abcnews.com
 DOMAIN,ad.abctv.com
 DOMAIN,ad.abema.io
 DOMAIN,ad.about.co.kr
-DOMAIN,ad.aboutwebservices.com
 DOMAIN,ad.abum.com
 DOMAIN,ad.aceplanet.co.kr
 DOMAIN,ad.ad-tracking.tech
-DOMAIN,ad.ad4989.co.kr
 DOMAIN,ad.adamexam.com
 DOMAIN,ad.adconnect.pl
 DOMAIN,ad.adgora.net
@@ -104,12 +102,10 @@ DOMAIN,ad.bgfw.nl
 DOMAIN,ad.bilista.no
 DOMAIN,ad.binx.cz
 DOMAIN,ad.biocomm.net
-DOMAIN,ad.bitmedia.io
 DOMAIN,ad.bluepartner.eu
 DOMAIN,ad.bomjweb.tech
 DOMAIN,ad.bondage.com
 DOMAIN,ad.broadcaststation.net
-DOMAIN,ad.broadstreetads.com
 DOMAIN,ad.bsmartad.net
 DOMAIN,ad.c-web.it
 DOMAIN,ad.c.ximalaya.com
@@ -126,6 +122,7 @@ DOMAIN,ad.chuandong.com
 DOMAIN,ad.citycdn.fi
 DOMAIN,ad.citynews.it
 DOMAIN,ad.clicrbs.com.br
+DOMAIN,ad.cmvideo.cn
 DOMAIN,ad.cnr.cn
 DOMAIN,ad.comoba.com
 DOMAIN,ad.cooks.com
@@ -225,6 +222,8 @@ DOMAIN,ad.inmsk.net
 DOMAIN,ad.ino.online
 DOMAIN,ad.inston.ltd
 DOMAIN,ad.intl.xiaomi.com
+DOMAIN,ad.intl.xiaomi.com.edgesuite.net
+DOMAIN,ad.intl.xiaomi.com.ksyna.net
 DOMAIN,ad.intl.xiaomi.com.mgslb.com
 DOMAIN,ad.intools.dev
 DOMAIN,ad.iot.360.cn
@@ -265,7 +264,6 @@ DOMAIN,ad.linkflowhub.net
 DOMAIN,ad.linksynergy.com
 DOMAIN,ad.liveinternet.ru
 DOMAIN,ad.localking.com.tw
-DOMAIN,ad.long.tv
 DOMAIN,ad.lupa.cz
 DOMAIN,ad.luxnet.ua
 DOMAIN,ad.luxvpn.cc
@@ -309,7 +307,6 @@ DOMAIN,ad.nttnavi.co.jp
 DOMAIN,ad.nucumphysio.com
 DOMAIN,ad.nwt.cz
 DOMAIN,ad.ofweek.com
-DOMAIN,ad.onad.eu
 DOMAIN,ad.onvista.de
 DOMAIN,ad.open.api.jihuoniao.com
 DOMAIN,ad.opus.it
@@ -343,7 +340,6 @@ DOMAIN,ad.prod.ilcdn.fi
 DOMAIN,ad.profesia.sk
 DOMAIN,ad.profiwin.de
 DOMAIN,ad.promvideo.com
-DOMAIN,ad.propellerads.com
 DOMAIN,ad.publicidees.com
 DOMAIN,ad.puwei.top
 DOMAIN,ad.qararfintech.sa
@@ -550,7 +546,6 @@ DOMAIN,ads.austrianwings.info
 DOMAIN,ads.autodesk.com
 DOMAIN,ads.autopay.pl
 DOMAIN,ads.autotrader.com
-DOMAIN,ads.avazu.net
 DOMAIN,ads.avito.com
 DOMAIN,ads.aws.dev.compagniedesalpes.fr
 DOMAIN,ads.awsflds.autotrader.com
@@ -599,13 +594,13 @@ DOMAIN,ads.brattysis.com
 DOMAIN,ads.brf.be
 DOMAIN,ads.broadjam.com
 DOMAIN,ads.broadsolutionsgroup.com
-DOMAIN,ads.bulldogcpi.com
 DOMAIN,ads.burdadigital.cz
 DOMAIN,ads.businessnews.com.tn
 DOMAIN,ads.bwr-media.de
 DOMAIN,ads.bzdcom.com
 DOMAIN,ads.cactus11.ru
 DOMAIN,ads.cad3d.it
+DOMAIN,ads.cadovn.biz
 DOMAIN,ads.caixabank.es
 DOMAIN,ads.cakalnedobe.si
 DOMAIN,ads.canalblog.com
@@ -626,6 +621,7 @@ DOMAIN,ads.cdn.rovio.com
 DOMAIN,ads.cdn.tvb.com
 DOMAIN,ads.cdn.viber.com
 DOMAIN,ads.cdotrends.com
+DOMAIN,ads.cdvn.vip
 DOMAIN,ads.cecb2b.com
 DOMAIN,ads.centraliprom.com
 DOMAIN,ads.cgnetworks.com
@@ -652,7 +648,6 @@ DOMAIN,ads.comperia.pl
 DOMAIN,ads.comprariphonenoboleto.com
 DOMAIN,ads.consents-management.prod.aws.statista.com
 DOMAIN,ads.contents.fc2.com
-DOMAIN,ads.contextweb.com
 DOMAIN,ads.crakmedia.com
 DOMAIN,ads.creatives.no
 DOMAIN,ads.cumswappingsis.com
@@ -736,7 +731,6 @@ DOMAIN,ads.euronet.net.tr
 DOMAIN,ads.euronews.al
 DOMAIN,ads.eventfindahq.com
 DOMAIN,ads.everquote.com
-DOMAIN,ads.exoclick.com
 DOMAIN,ads.extrajaen.com
 DOMAIN,ads.facebook.com
 DOMAIN,ads.fairfax.com.au
@@ -901,6 +895,7 @@ DOMAIN,ads.kallpamedia.com
 DOMAIN,ads.kallxo.com
 DOMAIN,ads.karzar.org
 DOMAIN,ads.kbb.com
+DOMAIN,ads.kbm.id
 DOMAIN,ads.kelbymediagroup.com
 DOMAIN,ads.kevx.de
 DOMAIN,ads.kgforum.org
@@ -1133,13 +1128,13 @@ DOMAIN,ads.princesscum.com
 DOMAIN,ads.printscr.com
 DOMAIN,ads.prisacom.com
 DOMAIN,ads.privacy.qq.com
+DOMAIN,ads.prod.webservices.mozgcp.net
 DOMAIN,ads.production-public.tubi.io
 DOMAIN,ads.produktion.dvag
 DOMAIN,ads.protex.krd
 DOMAIN,ads.provimedia.de
 DOMAIN,ads.psd2html.com
 DOMAIN,ads.pta-in-love.de
-DOMAIN,ads.pubmatic.com
 DOMAIN,ads.pullse.org
 DOMAIN,ads.qoraplatform.com
 DOMAIN,ads.qrz.ru
@@ -1159,7 +1154,6 @@ DOMAIN,ads.rcs.it
 DOMAIN,ads.realry.com
 DOMAIN,ads.recoletos.es
 DOMAIN,ads.rediff.com
-DOMAIN,ads.redlightcenter.com
 DOMAIN,ads.redmangoanalytics.com
 DOMAIN,ads.rekini.lv
 DOMAIN,ads.renhuanxi.com
@@ -1167,7 +1161,6 @@ DOMAIN,ads.resoom.de
 DOMAIN,ads.reteimprese.it
 DOMAIN,ads.reviva.works
 DOMAIN,ads.revora.net
-DOMAIN,ads.reward-hunt.com
 DOMAIN,ads.ride.ch
 DOMAIN,ads.rmbl.ws
 DOMAIN,ads.robinlook.de
@@ -1213,13 +1206,13 @@ DOMAIN,ads.sixbiz.com
 DOMAIN,ads.skiberg.dk
 DOMAIN,ads.skktec.com
 DOMAIN,ads.smaapis.de
-DOMAIN,ads.smartadserver.com
 DOMAIN,ads.smartfeedads.com
 DOMAIN,ads.smn.rs
 DOMAIN,ads.sobanuka.com
 DOMAIN,ads.soberberlin.com
 DOMAIN,ads.societe.com
 DOMAIN,ads.soft32.com
+DOMAIN,ads.sohu.com
 DOMAIN,ads.sonataplatform.com
 DOMAIN,ads.soul.media
 DOMAIN,ads.space.com
@@ -1304,6 +1297,7 @@ DOMAIN,ads.tso.dennisnet.co.uk
 DOMAIN,ads.ttv.com.tw
 DOMAIN,ads.turbolubergv.com
 DOMAIN,ads.tv21.tv
+DOMAIN,ads.tvb.com
 DOMAIN,ads.tver.jp
 DOMAIN,ads.tvpl.vn
 DOMAIN,ads.twitch.tv
@@ -1323,7 +1317,6 @@ DOMAIN,ads.us-east2.smartadshk.top
 DOMAIN,ads.us-east3.smartadshk.top
 DOMAIN,ads.us-east5.smartadshk.top
 DOMAIN,ads.us-west.travelaudience.com
-DOMAIN,ads.us.criteo.com
 DOMAIN,ads.us.tiktok.com
 DOMAIN,ads.usatoday.com
 DOMAIN,ads.usermatrix.my.id
@@ -1341,6 +1334,7 @@ DOMAIN,ads.vg.no
 DOMAIN,ads.vgchartz.com
 DOMAIN,ads.viamedica.pl
 DOMAIN,ads.villeroy-boch.net
+DOMAIN,ads.vipsxxx.com
 DOMAIN,ads.vipulanand.in
 DOMAIN,ads.virtual-nights.com
 DOMAIN,ads.virtualcountries.com
@@ -1357,6 +1351,7 @@ DOMAIN,ads.voyageforum.com
 DOMAIN,ads.w6ads.com
 DOMAIN,ads.wanxz.com
 DOMAIN,ads.wapx.cn
+DOMAIN,ads.warnerbros.com
 DOMAIN,ads.washingtonpost.com
 DOMAIN,ads.watchlounge.com
 DOMAIN,ads.weather.ca
@@ -1392,14 +1387,13 @@ DOMAIN,ads.xtra.co.nz
 DOMAIN,ads.yahoo.com
 DOMAIN,ads.yimg.com
 DOMAIN,ads.yirmidort.tv
-DOMAIN,ads.yldmgrimg.net
 DOMAIN,ads.youngermommy.com
 DOMAIN,ads.youtube.com
 DOMAIN,ads.yupmanga.com
+DOMAIN,ads.zalo.me
 DOMAIN,ads.zdravie.sk
 DOMAIN,ads.zestlink.net
 DOMAIN,ads.zhios.cn
-DOMAIN,adserv.snigelweb.com
 DOMAIN,adserver.20nine.nl
 DOMAIN,adserver.43plc.com
 DOMAIN,adserver.4x4community.co.za
@@ -1408,8 +1402,6 @@ DOMAIN,adserver.acdsolutions.it
 DOMAIN,adserver.adape.io
 DOMAIN,adserver.adrivo.com
 DOMAIN,adserver.adtechus.com
-DOMAIN,adserver.adultfriendfinder.com
-DOMAIN,adserver.advrstcdn.com
 DOMAIN,adserver.afa.net
 DOMAIN,adserver.aidameter.com
 DOMAIN,adserver.aktuell4u.de
@@ -1470,7 +1462,6 @@ DOMAIN,adserver.insidertravelreport.com
 DOMAIN,adserver.irishwebmasterforum.com
 DOMAIN,adserver.ithardware.pl
 DOMAIN,adserver.jogatina.com
-DOMAIN,adserver.juicyads.com
 DOMAIN,adserver.kecsup.hu
 DOMAIN,adserver.kipuworks.com
 DOMAIN,adserver.kiteforum.com
@@ -1515,6 +1506,7 @@ DOMAIN,adserver.sfin.ro
 DOMAIN,adserver.sinjali.com
 DOMAIN,adserver.skiresort-service.com
 DOMAIN,adserver.socastdigital.com
+DOMAIN,adserver.spankaway.com
 DOMAIN,adserver.strogo-zaupno.si
 DOMAIN,adserver.swiatobrazu.pl
 DOMAIN,adserver.tandlpublications.com
@@ -1537,6 +1529,7 @@ DOMAIN,adservice.hani.co.kr
 DOMAIN,adservice.sbs.co.kr
 DOMAIN,adservice.tohsoft.com
 DOMAIN,adservices.brandcdn.com
+DOMAIN,adsrvr.org
 DOMAIN,advert.58.com
 DOMAIN,advert.bayarea.com
 DOMAIN,advert.dtkt.ua
@@ -1560,10 +1553,7 @@ DOMAIN,dmp.doubleclick.net
 DOMAIN,ff.doubleclick.net
 DOMAIN,fls.doubleclick.net
 DOMAIN,g.doubleclick.net
-DOMAIN,insight.adsrvr.org
-DOMAIN,js.adsrvr.org
 DOMAIN,m.doubleclick.net
-DOMAIN,match.adsrvr.org
 DOMAIN,mediavisor.doubleclick.net
 DOMAIN,n4052ad.doubleclick.net
 DOMAIN,pagead2.googleadservices.com
