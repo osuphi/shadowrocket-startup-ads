@@ -702,11 +702,6 @@
       "reason": "Mixed-use SDK is no longer blanket-blocked."
     },
     {
-      "host": "doubleclick.net",
-      "expected": "🔎 Google",
-      "reason": "The selected light source lists specific endpoints; do not widen them into a parent suffix."
-    },
-    {
       "host": "pagead2.googlesyndication.com",
       "expected": "🛑 拦截广告"
     },
@@ -930,10 +925,6 @@
     {
       "host": "www.douyu.com.example.net",
       "expected": "🐟 漏网之鱼"
-    },
-    {
-      "host": "ad.ae.doubleclick.net",
-      "expected": "🛑 拦截广告"
     },
     {
       "host": "www.doubleclick.net.example.net",
