@@ -42,7 +42,9 @@ jobs:
       - name: Test routing and functional protection boundaries
         run: python -m unittest discover -s routing -p test_routing.py -v
       - name: Regenerate reviewed startup module
-        run: python sync_module.py --repository "$GITHUB_REPOSITORY" --branch "$GITHUB_REF_NAME"
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: python sync_module.py --repository "$GITHUB_REPOSITORY" --branch "$DEFAULT_BRANCH"
       - name: Regenerate and validate precision routing
         run: python routing/sync_routing.py --repository "$GITHUB_REPOSITORY"
       - name: Generate desktop extension from the checked routing configuration
@@ -50,6 +52,7 @@ jobs:
           python -m desktop.generate
           node --check desktop/Desktop-Routing.js
       - name: Commit only checked generated resources
+        if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
