@@ -25,6 +25,13 @@ DOMAIN_TYPES = {'DOMAIN', 'DOMAIN-SUFFIX'}
 DOMAIN = re.compile(r'(?=.{1,253}$)[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?\Z')
 
 
+class AdRuleCountDrop(ValueError):
+    def __init__(self, previous, candidate):
+        super().__init__(f'Rule count fell by more than half: ConservativeAds ({previous} -> {candidate})')
+        self.previous = previous
+        self.candidate = candidate
+
+
 def inside(host, suffix):
     return host == suffix or host.endswith('.' + suffix)
 
@@ -56,6 +63,12 @@ def fetch(url, limit=8_000_000):
     raise RuntimeError('Public-source download failed: ' + url) from error
 
 
+def ad_source_url(sha):
+    if not re.fullmatch(r'[0-9a-f]{40}', sha):
+        raise ValueError('Invalid HaGeZi source commit')
+    return f'https://raw.githubusercontent.com/{HAGEZI}/{sha}/wildcard/light-onlydomains.txt'
+
+
 def download(cache):
     cache.mkdir(parents=True, exist_ok=True)
     commits = {}
@@ -67,7 +80,7 @@ def download(cache):
         commits[repo] = sha
     jobs = [(name + '.list', f'https://raw.githubusercontent.com/{BM7}/{commits[BM7]}/rule/Shadowrocket/{name}/{name}.list') for name in SOURCES]
     jobs += [(name + '_Domain.list', f'https://raw.githubusercontent.com/{BM7}/{commits[BM7]}/rule/Shadowrocket/{name}/{name}_Domain.list') for name in ('Apple', 'China')]
-    jobs.append(('hagezi-light.txt', f'https://raw.githubusercontent.com/{HAGEZI}/{commits[HAGEZI]}/wildcard/light-onlydomains.txt'))
+    jobs.append(('hagezi-light.txt', ad_source_url(commits[HAGEZI])))
     def one(job):
         filename, url = job
         content = fetch(url)
@@ -361,6 +374,8 @@ def build(cache, output, repo):
         old = json.loads(old_status.read_text(encoding='utf-8'))
         for name, count in old['counts'].items():
             if len(lists[name]) < max(1, int(count * .5)):
+                if name == 'ConservativeAds':
+                    raise AdRuleCountDrop(count, len(lists[name]))
                 raise ValueError('Rule count fell by more than half: ' + name)
     files = {'Shadowrocket-Precision.conf': config}
     for name, rows in lists.items():
@@ -390,6 +405,37 @@ def build(cache, output, repo):
     return status
 
 
+def build_online(cache, output, repo):
+    metadata = download(cache)
+    try:
+        return build(cache, output, repo)
+    except AdRuleCountDrop as error:
+        previous = json.loads((output / 'Status.json').read_text(encoding='utf-8'))['source_metadata']
+        previous_commit = previous['commits'][HAGEZI]
+        candidate_commit = metadata['commits'][HAGEZI]
+        if previous_commit == candidate_commit:
+            raise
+
+        filename = 'hagezi-light.txt'
+        url = ad_source_url(previous_commit)
+        content = fetch(url)
+        digest = hashlib.sha256(content.encode()).hexdigest()
+        if digest != previous['sources'][filename]['sha256']:
+            raise ValueError('Previously published HaGeZi source hash mismatch') from error
+
+        metadata['commits'][HAGEZI] = previous_commit
+        metadata['sources'][filename] = {'url': url, 'sha256': digest}
+        metadata['ad_source_fallback'] = {
+            'candidate_commit': candidate_commit,
+            'candidate_rule_count': error.candidate,
+            'previous_rule_count': error.previous,
+        }
+        (cache / filename).write_text(content, encoding='utf-8')
+        (cache / 'sources.json').write_text(json.dumps(metadata, indent=2) + '\n', encoding='utf-8')
+        print(f'{error}. Retrying with previously published HaGeZi commit {previous_commit}.')
+        return build(cache, output, repo)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--repository', default='osuphi/shadowrocket-startup-ads')
@@ -409,9 +455,7 @@ def main():
         status = build(args.snapshot_dir, args.output_dir, args.repository)
     else:
         with tempfile.TemporaryDirectory(prefix='routing-public-sources-') as directory:
-            cache = Path(directory)
-            download(cache)
-            status = build(cache, args.output_dir, args.repository)
+            status = build_online(Path(directory), args.output_dir, args.repository)
     print(json.dumps({'status': 'PASS', **{key: value for key, value in status['validation'].items() if key != 'cases'},
                       'advertising_rules': status['counts']['ConservativeAds']}))
 

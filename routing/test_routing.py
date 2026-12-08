@@ -28,11 +28,25 @@ class RoutingBoundaryTests(unittest.TestCase):
         self.assertEqual(self.ads_route(content, 'ads.publisher.example'), 'REJECT')
         self.assertEqual(self.ads_route(content, 'child.ads.publisher.example'), 'PASS')
 
-    def test_no_parent_promotion_from_ad_endpoint(self):
-        content = self.source('ad.ae.doubleclick.net')
-        self.assertEqual(self.ads_route(content, 'ad.ae.doubleclick.net'), 'REJECT')
-        self.assertEqual(self.ads_route(content, 'doubleclick.net'), 'PASS')
-        self.assertEqual(self.ads_route(content, 'accounts.doubleclick.net'), 'PASS')
+    def test_doubleclick_endpoint_follows_source_without_parent_promotion(self):
+        host = 'ad.ae.doubleclick.net'
+        config = sync.make_config(POLICY, 'osuphi/shadowrocket-startup-ads')
+        lists = {name: [] for name in sync.SOURCES}
+        lists['Google'] = [('DOMAIN-SUFFIX', 'doubleclick.net')]
+        for listed in (True, False):
+            with self.subTest(listed=listed):
+                source_hosts = ['accounts.doubleclick.net']
+                if listed:
+                    source_hosts.append(host)
+                lists['ConservativeAds'], _ = sync.conservative_ads(self.source(*source_hosts), POLICY)
+                records = sync.expand(config, lists)
+                self.assertEqual(sync.route(records, host), {
+                    'policy': '🛑 拦截广告' if listed else '🔎 Google',
+                    'origin': 'ConservativeAds' if listed else 'Google',
+                    'match': 'DOMAIN,' + host if listed else 'DOMAIN-SUFFIX,doubleclick.net',
+                })
+                for other in ('doubleclick.net', 'accounts.doubleclick.net', 'child.' + host):
+                    self.assertEqual(sync.route(records, other)['origin'], 'Google')
 
     def test_reviewed_suffix_boundary(self):
         content = self.source()
