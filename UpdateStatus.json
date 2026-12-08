@@ -1,8 +1,8 @@
 {
-  "checked_at_utc": "2026-12-06T08:58:54Z",
+  "checked_at_utc": "2026-12-08T12:10:19Z",
   "upstream": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/blockAds.srmodule",
   "upstream_date": "2026-11-25 21:36:43",
-  "upstream_sha256": "f2c0f73aa2c5fe2327d95baca17d5eef7ec284bb49e9d69a74dfba6e89083905",
+  "upstream_sha256": "8cd432730eb30750a8b95f6d54b9f9eb5aec4e31022efdeda75794f039e700de",
   "module_sha256": "ab8d70f81961f758bdd2743449a80a933093e920fc5fcfd84b8d5565afa42049",
   "module_changed": false,
   "rules": 163,
@@ -41,7 +41,7 @@
   "pre_reviewed_update_hosts": 267,
   "bounded_updates": 1,
   "skipped": {
-    "native-rule-or-script-source-requires-review": 3162,
+    "native-rule-or-script-source-requires-review": 3161,
     "app-not-reviewed": 829,
     "not-explicit-startup-ad": 202,
     "unsupported-new-rule": 28,
