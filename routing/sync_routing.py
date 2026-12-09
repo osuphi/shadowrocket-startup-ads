@@ -8,8 +8,10 @@ from datetime import datetime, timezone
 import hashlib
 import ipaddress
 import json
+import os
 from pathlib import Path
 import re
+import subprocess
 import tempfile
 import time
 from urllib.request import Request, urlopen
@@ -41,13 +43,13 @@ def valid_domain(value):
 
 
 def fetch(url, limit=8_000_000):
-    if not (url.startswith('https://raw.githubusercontent.com/') or url.startswith('https://api.github.com/repos/')):
+    if not url.startswith('https://raw.githubusercontent.com/'):
         raise ValueError('Only fixed public GitHub sources are allowed')
     error = None
     for attempt in range(3):
         try:
             with urlopen(Request(url, headers={'User-Agent': 'shadowrocket-precision-builder/3'}), timeout=40) as response:
-                if response.url.split('/')[2] not in ('raw.githubusercontent.com', 'api.github.com'):
+                if not response.url.startswith('https://raw.githubusercontent.com/'):
                     raise ValueError('Unexpected redirect')
                 data = response.read(limit + 1)
             if not data or len(data) > limit:
@@ -69,15 +71,27 @@ def ad_source_url(sha):
     return f'https://raw.githubusercontent.com/{HAGEZI}/{sha}/wildcard/light-onlydomains.txt'
 
 
+def resolve_source_commit(repo, branch, cache):
+    ref = 'refs/heads/' + branch
+    url = f'https://github.com/{repo}.git'
+    try:
+        result = subprocess.run(
+            ['git', 'ls-remote', '--exit-code', '--refs', url, ref],
+            cwd=cache, env={**os.environ, 'GIT_TERMINAL_PROMPT': '0'},
+            check=True, capture_output=True, text=True, timeout=40,
+        )
+    except (OSError, subprocess.SubprocessError) as error:
+        raise RuntimeError(f'Could not resolve Git source {repo}:{branch}') from error
+    match = re.fullmatch(r'([0-9a-f]{40})\t' + re.escape(ref), result.stdout.rstrip('\n'))
+    if not match:
+        raise ValueError(f'Invalid Git source reference for {repo}:{branch}')
+    return match[1]
+
+
 def download(cache):
     cache.mkdir(parents=True, exist_ok=True)
-    commits = {}
-    for repo, branch in [(BM7, 'master'), (HAGEZI, 'main')]:
-        info = json.loads(fetch('https://api.github.com/repos/' + repo + '/commits/' + branch))
-        sha = info['sha']
-        if not re.fullmatch(r'[0-9a-f]{40}', sha):
-            raise ValueError('Invalid source commit')
-        commits[repo] = sha
+    commits = {repo: resolve_source_commit(repo, branch, cache)
+               for repo, branch in [(BM7, 'master'), (HAGEZI, 'main')]}
     jobs = [(name + '.list', f'https://raw.githubusercontent.com/{BM7}/{commits[BM7]}/rule/Shadowrocket/{name}/{name}.list') for name in SOURCES]
     jobs += [(name + '_Domain.list', f'https://raw.githubusercontent.com/{BM7}/{commits[BM7]}/rule/Shadowrocket/{name}/{name}_Domain.list') for name in ('Apple', 'China')]
     jobs.append(('hagezi-light.txt', ad_source_url(commits[HAGEZI])))

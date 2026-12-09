@@ -42,7 +42,7 @@ https://raw.githubusercontent.com/osuphi/shadowrocket-startup-ads/main/routing/S
 
 ## 自动更新保护与验证
 
-`sync_routing.py` 从固定公开地址获取 blackmatrix7 与 HaGeZi 源，每次先固定各仓库提交，再下载对应文件，避免同一次构建混用该仓库的不同版本。不执行上游脚本。
+`sync_routing.py` 使用 `git ls-remote` 从 blackmatrix7 和 HaGeZi 的公开仓库取得分支提交，再按提交下载规则文件，避免同一次构建混用不同版本。在线构建需要 Git，读取分支引用不占用 GitHub REST API 配额。不执行上游脚本。
 
 发布前检查语法、分组引用及环路、最终规则、规则次序、远程引用、域名边界、精确重复匹配和保护样例。在线构建发现新 HaGeZi 快照生成的广告规则比上次下降超过一半时，会下载上次发布使用的 HaGeZi 提交，核对 SHA-256，再用它和本次的业务分类快照重新走完整校验。`Status.json` 记录实际采用的快照和触发回退的候选版本。下次运行仍会优先尝试最新规则。下载、解析、回归检查或最终数量检查失败时，保留已发布资源。更新按一次 Git 提交发布；手机对多个文件的获取时机不保证完全同步。
 
