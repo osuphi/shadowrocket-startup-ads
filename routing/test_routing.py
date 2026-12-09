@@ -2,6 +2,8 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import Mock, patch
+from urllib.error import HTTPError
 
 import sync_routing as sync
 
@@ -9,6 +11,29 @@ POLICY = json.loads((Path(__file__).parent / 'policy.json').read_text(encoding='
 
 
 class RoutingBoundaryTests(unittest.TestCase):
+    def test_download_pins_public_git_refs_without_using_rest_api(self):
+        commits = {sync.BM7: '1' * 40, sync.HAGEZI: '2' * 40}
+
+        def ls_remote(command, **kwargs):
+            url, ref = command[-2:]
+            repo = url.removeprefix('https://github.com/').removesuffix('.git')
+            self.assertEqual(ref, {sync.BM7: 'refs/heads/master', sync.HAGEZI: 'refs/heads/main'}[repo])
+            return Mock(stdout=f'{commits[repo]}\t{ref}\n')
+
+        def download_file(url):
+            if url.startswith('https://api.github.com/'):
+                raise HTTPError(url, 403, 'rate limit exceeded', None, None)
+            self.assertTrue(any(url.startswith(f'https://raw.githubusercontent.com/{repo}/{sha}/')
+                                for repo, sha in commits.items()))
+            return 'test input\n'
+
+        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as directory:
+            cache = Path(directory)
+            with patch('subprocess.run', side_effect=ls_remote), patch.object(sync, 'fetch', side_effect=download_file):
+                metadata = sync.download(cache)
+            self.assertEqual(metadata['commits'], commits)
+            self.assertEqual(metadata, json.loads((cache / 'sources.json').read_text(encoding='utf-8')))
+
     def source(self, *hosts):
         return '\n'.join(['filler' + str(i) + '.example.org' for i in range(1001)] + ['googlesyndication.com', 'adnxs.com'] + list(hosts))
 
