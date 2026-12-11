@@ -13,7 +13,6 @@ DOMAIN,ad.23.88.207.28.cn
 DOMAIN,ad.24.564a.ip4.static.sl-reverse.com
 DOMAIN,ad.2ch2.net
 DOMAIN,ad.2ocx.60.37.cn
-DOMAIN,ad.3dpop.kr
 DOMAIN,ad.3e.5177.ip4.static.sl-reverse.com
 DOMAIN,ad.44.ad0d.ip4.static.sl-reverse.com
 DOMAIN,ad.51wnl-cq.com
@@ -262,7 +261,6 @@ DOMAIN,ad.kakaobank.com
 DOMAIN,ad.kartina.tv
 DOMAIN,ad.keenspace.com
 DOMAIN,ad.khan.co.kr
-DOMAIN,ad.kingdomelicdn.click
 DOMAIN,ad.kingnetsmart.com.tw
 DOMAIN,ad.kissanime.org.ru
 DOMAIN,ad.kisscartoon.su
@@ -313,7 +311,7 @@ DOMAIN,ad.miui.com
 DOMAIN,ad.mobiuspace.net
 DOMAIN,ad.mojisead.co.kr
 DOMAIN,ad.moonton.cn
-DOMAIN,ad.mox.tv
+DOMAIN,ad.mtrf.net
 DOMAIN,ad.mudah.com
 DOMAIN,ad.multispaces.net
 DOMAIN,ad.musicmatch.com
@@ -329,6 +327,7 @@ DOMAIN,ad.nezavisne.rs
 DOMAIN,ad.niuniuzs.cc
 DOMAIN,ad.nmjsjs.com
 DOMAIN,ad.northparkapp.com
+DOMAIN,ad.ntrs.com
 DOMAIN,ad.nttnavi.co.jp
 DOMAIN,ad.nucumphysio.com
 DOMAIN,ad.nwt.cz
@@ -433,7 +432,6 @@ DOMAIN,ad.tophost.it
 DOMAIN,ad.tourism.interfax.ru
 DOMAIN,ad.toutiao.com
 DOMAIN,ad.tpmn.co.kr
-DOMAIN,ad.tpmn.io
 DOMAIN,ad.track1v.com
 DOMAIN,ad.trackedblds.com
 DOMAIN,ad.trcksrv.de
@@ -493,7 +491,6 @@ DOMAIN,ad.zinimedia.com
 DOMAIN,ad.zurnal24.si
 DOMAIN,ad.zwangerenportaal.nl
 DOMAIN,adcdn.ster.nl
-DOMAIN,adclick.g.doublecklick.net
 DOMAIN,adclick.hit.gemius.pl
 DOMAIN,ads-api.daum.net
 DOMAIN,ads-api.playfun.vn
@@ -543,8 +540,6 @@ DOMAIN,ads.adsvelio.com
 DOMAIN,ads.adultdvdtalk.com
 DOMAIN,ads.advance.net
 DOMAIN,ads.adve.it
-DOMAIN,ads.adventive.com
-DOMAIN,ads.adverline.com
 DOMAIN,ads.adyoung.cn
 DOMAIN,ads.aetnasenoirproducts.com
 DOMAIN,ads.aftab.cc
@@ -631,7 +626,6 @@ DOMAIN,ads.blog.com
 DOMAIN,ads.bloodhorse.com
 DOMAIN,ads.bloomberg.com
 DOMAIN,ads.bluemountain.com
-DOMAIN,ads.bluesq.com
 DOMAIN,ads.bnews.bg
 DOMAIN,ads.bomjweb.tech
 DOMAIN,ads.bonniercorp.com
@@ -931,7 +925,6 @@ DOMAIN,ads.in.tiktok.com
 DOMAIN,ads.indeed.com
 DOMAIN,ads.indiglamour.com
 DOMAIN,ads.industr.com
-DOMAIN,ads.infi.net
 DOMAIN,ads.infobierzo.com
 DOMAIN,ads.infoconcert.com
 DOMAIN,ads.informator.ua
@@ -972,6 +965,7 @@ DOMAIN,ads.kallpamedia.com
 DOMAIN,ads.kallxo.com
 DOMAIN,ads.karzar.org
 DOMAIN,ads.kbb.com
+DOMAIN,ads.kbits.it
 DOMAIN,ads.kbm.id
 DOMAIN,ads.kelbymediagroup.com
 DOMAIN,ads.kevx.de
@@ -1030,6 +1024,7 @@ DOMAIN,ads.livetv916.me
 DOMAIN,ads.livetv930.me
 DOMAIN,ads.livetv932.me
 DOMAIN,ads.livetv933.me
+DOMAIN,ads.livetv934.me
 DOMAIN,ads.lmfm.ie
 DOMAIN,ads.locafilm.com
 DOMAIN,ads.localdt2u.com
@@ -1093,6 +1088,7 @@ DOMAIN,ads.movieflix.com
 DOMAIN,ads.mozilla.org
 DOMAIN,ads.mp.pl
 DOMAIN,ads.mr-seo.fr
+DOMAIN,ads.mrvls.lt
 DOMAIN,ads.msdigital.vn
 DOMAIN,ads.msn.com
 DOMAIN,ads.mtgroup.kr
@@ -1192,13 +1188,13 @@ DOMAIN,ads.penreader.com
 DOMAIN,ads.periodistadigital.com
 DOMAIN,ads.petiteballerinasfucked.com
 DOMAIN,ads.petitehdporn.com
+DOMAIN,ads.petitpapanoel.be
 DOMAIN,ads.philaseiten.de
 DOMAIN,ads.phonepe.com
 DOMAIN,ads.pinger.com
 DOMAIN,ads.pixelwealthy.com
 DOMAIN,ads.planet.nl
 DOMAIN,ads.planetwin365affiliate.com
-DOMAIN,ads.playground.xyz
 DOMAIN,ads.plusinfo.mk
 DOMAIN,ads.pni.com
 DOMAIN,ads.pockitdrama.app
@@ -1300,7 +1296,6 @@ DOMAIN,ads.sixbiz.com
 DOMAIN,ads.skiberg.dk
 DOMAIN,ads.skktec.com
 DOMAIN,ads.smaapis.de
-DOMAIN,ads.smartclick.com
 DOMAIN,ads.smartfeedads.com
 DOMAIN,ads.smn.rs
 DOMAIN,ads.sobanuka.com
@@ -1308,10 +1303,8 @@ DOMAIN,ads.soberberlin.com
 DOMAIN,ads.societe.com
 DOMAIN,ads.soft32.com
 DOMAIN,ads.sohu.com
-DOMAIN,ads.sonataplatform.com
 DOMAIN,ads.soul.media
 DOMAIN,ads.space.com
-DOMAIN,ads.sparkflow.net
 DOMAIN,ads.speedifynetworks.com
 DOMAIN,ads.sportradar.com
 DOMAIN,ads.sportslocalmedia.com
@@ -1563,6 +1556,7 @@ DOMAIN,adserver.gtvads.com
 DOMAIN,adserver.guiademoteis.com.br
 DOMAIN,adserver.hrreview.co.uk
 DOMAIN,adserver.hwupgrade.it
+DOMAIN,adserver.ibm.com
 DOMAIN,adserver.idg.de
 DOMAIN,adserver.image.bompresse.fr
 DOMAIN,adserver.industryarena.com
