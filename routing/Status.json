@@ -1,10 +1,10 @@
 {
-  "checked_at_utc": "2026-12-11T16:35:49.767687+00:00",
+  "checked_at_utc": "2026-12-12T15:41:35.320635+00:00",
   "version": 3,
   "source_metadata": {
     "commits": {
       "blackmatrix7/ios_rule_script": "0b6897dc17e0c513d25449c935a9694818e32f0c",
-      "hagezi/dns-blocklists": "f926561c795a9f3daa5ea5e4db202a1ea2840c68"
+      "hagezi/dns-blocklists": "221c09590592c01de3e6764f424f87bec40a55a3"
     },
     "sources": {
       "YouTube.list": {
@@ -112,8 +112,8 @@
         "sha256": "d35eec789ae09a6d2b6dd48ed2c52d6d811f433b1e73a92b2f9246b778fa7923"
       },
       "hagezi-light.txt": {
-        "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/f926561c795a9f3daa5ea5e4db202a1ea2840c68/wildcard/light-onlydomains.txt",
-        "sha256": "00aeae7b0aff387af24c916b4fc445749a4378e4f51f146384042adc3c4b4a2d"
+        "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/221c09590592c01de3e6764f424f87bec40a55a3/wildcard/light-onlydomains.txt",
+        "sha256": "763ddeaea7821e25b03b99f2fa4487fbcc028581d39f42a41edcff4a0d6b7d33"
       }
     }
   },
@@ -142,7 +142,7 @@
     "ChinaMobile": 36,
     "ChinaTelecom": 82,
     "ChinaUnicom": 33,
-    "ConservativeAds": 1678
+    "ConservativeAds": 1688
   },
   "normalization": {
     "YouTube": {
@@ -204,17 +204,17 @@
     }
   },
   "ad_filtering": {
-    "input_domains": 90546,
-    "exact_hosts": 1676,
+    "input_domains": 90831,
+    "exact_hosts": 1686,
     "suffix_families": [
       "adnxs.com",
       "googlesyndication.com"
     ],
     "skipped": {
-      "not-an-explicit-reviewed-ad-shape": 88551,
-      "functional-or-live-protection": 316,
-      "functional-first-label": 1,
-      "covered-by-reviewed-ad-family": 2
+      "not-an-explicit-reviewed-ad-shape": 88828,
+      "functional-or-live-protection": 314,
+      "covered-by-reviewed-ad-family": 2,
+      "functional-first-label": 1
     }
   },
   "removed_lower_priority_exact_duplicates": [
@@ -1155,7 +1155,7 @@
     "lists/ChinaMobile.list": "b9ed6fac991a32cf4f6f9012bb8faf3174eebb5ecf77ad417d434351440c6e9f",
     "lists/ChinaTelecom.list": "ecc6585df3a1fb655554b6f4aaf1f0699311122ec1b1e3cef344a5365bf289ae",
     "lists/ChinaUnicom.list": "555cbdebabd99942d72108a7739275b0ecd88a2199d1090b74003b39e1e47acd",
-    "ads/ConservativeAds.list": "05e433b9abe559d48998398ef5d7cb26cdbb24eb5b97e55f9a381548accaf71f"
+    "ads/ConservativeAds.list": "24635feb1b4000d81e0d130e79b7a9f7a58f6fc0d39fd0e597b9668309c7f152"
   },
   "validation": {
     "groups": 29,
