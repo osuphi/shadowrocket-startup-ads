@@ -1,22 +1,14 @@
-# 反馈与维护指南
+# 个人维护笔记
 
 [返回首页](README.md) · [应用清单](Coverage.md) · [规则筛选](routing/README.md#多源广告筛选) · [工作流](.github/workflows/sync.yml)
 
-## 反馈问题
+## 排查顺序
 
-请先在 [Issues](https://github.com/osuphi/shadowrocket-startup-ads/issues) 搜索已有反馈。报告广告漏拦、正常功能误拦或分流异常时，可以复制这份清单。
+1. 保持节点和网络不变，复现一次异常，记下所用分流版本、目标域名和命中的策略组。
+2. 手机先单独停用开屏模块，再对比兼容版与原配置。电脑停用桌面脚本后重新应用原订阅。
+3. 只有启用模块时出现问题，检查开屏路径与正常请求样例。只有均衡版或增强版受影响，先查 [新增域名及来源](routing/Profiles.json)，再检查后缀覆盖和分流顺序。
 
-```text
-系统和客户端版本
-应用名称和版本
-使用的分流版本，是否启用开屏模块
-如何重现，预期结果和实际结果
-只停用模块后的结果
-保持节点不变，切回兼容版或原配置后的结果
-命中的域名和策略组（如能确认）
-```
-
-请勿上传节点、订阅地址、证书、密码、Cookie、令牌、完整请求参数或未经处理的日志。可以只写域名和去掉标识符的路径。如果问题涉及登录或支付，请用现象描述代替账户截图。
+调试记录留在本地。不要把个人订阅、节点、证书、账号、请求参数或原始日志提交到公开仓库。
 
 ## 改哪个文件
 
@@ -28,7 +20,7 @@
 | 修改均衡版和增强版 | [extended_policy.json](routing/extended_policy.json)、[ad_profiles.py](routing/ad_profiles.py) | [各版本来源明细](routing/Profiles.json)、[广告名单](routing/ads/) |
 | 调整桌面扩展 | [routing-template.js](desktop/routing-template.js)、[generate.py](desktop/generate.py) | [三份桌面脚本](desktop/) |
 
-直接编辑生成文件的修改会在下次同步时丢失。调整规则时，请附一个应该命中的样例和一个需要放行的相似样例。
+直接编辑生成文件的修改会在下次同步时丢失。调整规则时，同时测试一个应该命中的样例和一个需要放行的相似样例。
 
 - 开屏规则只在已审核的应用和主机范围内自动接收符合条件的简单路径。新主机、混合业务接口和原生 jq 改写需要人工审核。程序不会执行上游脚本。
 - 只影响新增广告名单的例外，写入 `routing/policy.json` 的 `extra_ad_exceptions` 并说明理由。若兼容版已经误拦，检查 `protected_suffixes` 并补充保护样例。
@@ -49,7 +41,7 @@ node desktop/test-profiles.cjs
 
 ## 完整重建
 
-以下命令会联网并改写工作区的生成文件。请先保存本地改动。若维护自己的副本，把仓库名换成自己的 `OWNER/REPOSITORY`，并确认分支与规则引用地址一致。
+以下命令会联网并改写工作区的生成文件。重建前先保存本地改动，确认仓库名和分支与线上订阅地址一致。
 
 ```sh
 python sync_all.py --repository osuphi/shadowrocket-startup-ads --branch main

@@ -1,10 +1,12 @@
 # Shadowrocket 与 FlClash 分流去广告
 
-[![每日同步](https://github.com/osuphi/shadowrocket-startup-ads/actions/workflows/sync.yml/badge.svg?branch=main)](https://github.com/osuphi/shadowrocket-startup-ads/actions/workflows/sync.yml)　[应用覆盖](Coverage.md) · [更新记录](CHANGELOG.md) · [反馈问题](https://github.com/osuphi/shadowrocket-startup-ads/issues)
+[![每日同步](https://github.com/osuphi/shadowrocket-startup-ads/actions/workflows/sync.yml/badge.svg?branch=main)](https://github.com/osuphi/shadowrocket-startup-ads/actions/workflows/sync.yml)　[应用覆盖](Coverage.md) · [更新记录](CHANGELOG.md) · [维护笔记](MAINTENANCE.md)
 
-为不同 App 选择直连或代理，同时拦截广告域名。请自备节点订阅。iPhone 还可以单独安装开屏模块。
+这是我在 iPhone 和电脑上自用的分流配置与开屏去广告规则。仓库公开供参考，按个人使用需求维护，不处理外部 Issue 或 Pull Request。
 
-**第一次使用建议选均衡版。** [手机复制配置地址](routing/README.md#导入和更新) · [电脑下载脚本](desktop/README.md#下载脚本) · [只安装开屏模块](#安装模块)
+配置不含节点订阅。手机和电脑都可以按服务选择直连或代理，iPhone 还可以单独安装开屏模块。
+
+**日常使用推荐均衡版。** [手机复制配置地址](routing/README.md#导入和更新) · [电脑下载脚本](desktop/README.md#下载脚本) · [只安装开屏模块](#安装模块)
 
 ## 下载与导入
 
@@ -56,10 +58,10 @@
 
 仓库每天北京时间约 09:23 检查上游，客户端另行刷新。[查看各版本规则数与来源](routing/Profiles.json)。若同步失败，先看[最近一次运行](https://github.com/osuphi/shadowrocket-startup-ads/actions/workflows/sync.yml)和[各来源状态](SyncStatus.json)。单个来源暂时不可用时，项目会尝试沿用上次校验通过的名单，通常无需更换下载地址。
 
-仍有问题可[提交 Issue](https://github.com/osuphi/shadowrocket-startup-ads/issues/new)。请说明客户端版本、所选分流、受影响的 App、复现步骤和切回旧配置后的结果。**请勿上传订阅链接、节点、证书、账号、完整请求或原始日志。**
+排查同步异常时，参照[维护笔记](MAINTENANCE.md#同步与回退)区分单个来源回退和整次发布失败。
 
 ## 项目说明
 
-[规则来源与筛选方式](routing/README.md#多源广告筛选) · [构建、测试与故障回退](CONTRIBUTING.md) · [更新记录](CHANGELOG.md)
+[规则来源与筛选方式](routing/README.md#多源广告筛选) · [构建、测试与故障回退](MAINTENANCE.md) · [更新记录](CHANGELOG.md)
 
-开屏模块基于 [fmz200/wool_scripts](https://github.com/fmz200/wool_scripts) 筛选和修改。项目代码及模块采用 [GPL v3](LICENSE)，业务规则采用 [GPL v2](routing/lists/LICENSE)，广告规则采用 [GPL v3](routing/ads/LICENSE)。各来源和署名见[许可说明](CONTRIBUTING.md#来源与许可)。
+开屏模块基于 [fmz200/wool_scripts](https://github.com/fmz200/wool_scripts) 筛选和修改。项目代码及模块采用 [GPL v3](LICENSE)，业务规则采用 [GPL v2](routing/lists/LICENSE)，广告规则采用 [GPL v3](routing/ads/LICENSE)。各来源和署名见[许可说明](MAINTENANCE.md#来源与许可)。

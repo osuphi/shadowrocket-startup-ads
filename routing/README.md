@@ -74,9 +74,7 @@ https://raw.githubusercontent.com/osuphi/shadowrocket-startup-ads/main/routing/S
 
 1. 刚启用了开屏模块时，先停用模块。若恢复正常，记录 App 和触发场景。
 2. 怀疑域名误拦时，可临时切换「拦截广告」组，或改用兼容版。仍异常时，切回此前正常的配置。
-3. 如果所有配置下都出现问题，检查节点和网络本身。例如，已有中国广电 App 在启用 VPN 后闪退的反馈，域名直连仍会保留系统 VPN 连接。
-
-[提交问题](https://github.com/osuphi/shadowrocket-startup-ads/issues/new)时只需说明应用版本、使用的配置、命中域名和上述对照结果。请隐去账号、节点和所有请求参数。
+3. 如果所有配置下都出现问题，检查节点和网络本身。例如，中国广电 App 在启用 VPN 后曾出现闪退。即使把域名设为直连，系统 VPN 连接仍会保留。
 
 ## 多源广告筛选
 
@@ -102,4 +100,4 @@ https://raw.githubusercontent.com/osuphi/shadowrocket-startup-ads/main/routing/S
 - **共享域名**　微信的 `wx.gtimg.com`、`lbs.gtimg.com` 先于国内网站的 `gtimg.com`。指定 Google 子域优先于 YouTube 的 `gvt1.com` 和 `gvt2.com`。Apple 只接管已审核的 `akadns.net` 子域。
 - **下载与云服务**　`xz.sycontroller.com` 按完整域名归入 Steam 下载。OneDrive 使用 `1drv.ms` 后缀。OpenAI 只匹配专属域名和已审核的端点，避免把无关的共享登录、支付和错误上报服务一起分组。
 
-[分流状态](Status.json)记录上游提交、校验样例和优先级重叠。自动化检查能发现规则冲突，不能替代真实设备上的网络、播放和登录测试。详见[构建与回退](../CONTRIBUTING.md)及[来源与许可](../CONTRIBUTING.md#来源与许可)。
+[分流状态](Status.json)记录上游提交、校验样例和优先级重叠。自动化检查能发现规则冲突，不能替代真实设备上的网络、播放和登录测试。详见[构建与回退](../MAINTENANCE.md)及[来源与许可](../MAINTENANCE.md#来源与许可)。
