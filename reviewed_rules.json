@@ -1092,8 +1092,7 @@
       "hosts": [
         "bootpreload.uve.weibo.com"
       ],
-      "source_rule": "^https?:\\/\\/bootpreload\\.uve\\.weibo\\.com\\/v\\d\\/ad\\/preload data-type=text data=\"{}\" status-code=200 header=\"Content-Type:application/json\"",
-      "source_id": "weibo"
+      "source_rule": "^https?:\\/\\/bootpreload\\.uve\\.weibo\\.com\\/v\\d\\/ad\\/preload data-type=text data=\"{}\" status-code=200 header=\"Content-Type:application/json\""
     },
     {
       "app": "微博",
@@ -1103,8 +1102,7 @@
       "hosts": [
         "bootrealtime.uve.weibo.com"
       ],
-      "source_rule": "^https?:\\/\\/bootrealtime\\.uve\\.weibo\\.com\\/v\\d\\/ad\\/realtime data-type=text data=\"{}\" status-code=200 header=\"Content-Type:application/json\"",
-      "source_id": "weibo"
+      "source_rule": "^https?:\\/\\/bootrealtime\\.uve\\.weibo\\.com\\/v\\d\\/ad\\/realtime data-type=text data=\"{}\" status-code=200 header=\"Content-Type:application/json\""
     },
     {
       "app": "京东",

@@ -16,20 +16,12 @@ POLICY = json.loads((ROOT / 'reviewed_rules.json').read_text(encoding='utf-8'))
 
 def selected_fixture_rows():
     # Fixtures are source declarations, not captured personal traffic.
-    grouped = {}
+    lines = ['#!name=test']
     for seed in POLICY['reviewed_rules']:
-        source_id = seed.get('source_id', 'common')
-        source_section = seed.get('source_section', seed['section'])
-        grouped.setdefault(source_id, []).extend(['[' + source_section + ']', '# > ' + seed['app'], seed['source_rule']])
-    result = []
-    for source_id, lines in grouped.items():
-        source = '#!name=test\n' + '\n'.join(lines)
-        if source_id == 'common':
-            rows, _ = sync.select_rules(source, POLICY)
-        else:
-            rows, _ = sync.select_rules(source, POLICY, source_id=source_id)
-        result.extend(rows)
-    return result
+        section = seed.get('source_section', seed['section'])
+        lines.extend(['[' + section + ']', '# > ' + seed['app'], seed['source_rule']])
+    rows, _ = sync.select_rules('\n'.join(lines), POLICY)
+    return rows
 
 
 class FocusAppTests(unittest.TestCase):

@@ -6,6 +6,8 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import hashlib
+from http.client import HTTPException
+from urllib.error import HTTPError
 import ipaddress
 import json
 import os
@@ -27,9 +29,15 @@ DOMAIN_TYPES = {'DOMAIN', 'DOMAIN-SUFFIX'}
 DOMAIN = re.compile(r'(?=.{1,253}$)[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?\Z')
 
 
-class AdRuleCountDrop(ValueError):
+class InvalidInput(ValueError):
+    def __init__(self, group, reason):
+        self.group = group
+        super().__init__(reason)
+
+
+class AdRuleCountDrop(InvalidInput):
     def __init__(self, previous, candidate):
-        super().__init__(f'Rule count fell by more than half: ConservativeAds ({previous} -> {candidate})')
+        super().__init__('ads', f'Rule count fell by more than half: ConservativeAds ({previous} -> {candidate})')
         self.previous = previous
         self.candidate = candidate
 
@@ -42,27 +50,39 @@ def valid_domain(value):
     return bool(DOMAIN.fullmatch(value)) and all(label and len(label) <= 63 and not label.startswith('-') and not label.endswith('-') for label in value.split('.'))
 
 
+class SourceError(RuntimeError):
+    """An unavailable or unusable public input, never a failed safety check."""
+
+
 def fetch(url, limit=8_000_000):
     if not url.startswith('https://raw.githubusercontent.com/'):
         raise ValueError('Only fixed public GitHub sources are allowed')
     error = None
     for attempt in range(3):
         try:
-            with urlopen(Request(url, headers={'User-Agent': 'shadowrocket-precision-builder/3'}), timeout=40) as response:
+            with urlopen(Request(url, headers={'User-Agent': 'shadowrocket-precision-builder/3'}), timeout=12) as response:
                 if not response.url.startswith('https://raw.githubusercontent.com/'):
                     raise ValueError('Unexpected redirect')
                 data = response.read(limit + 1)
             if not data or len(data) > limit:
-                raise ValueError('Empty or oversized resource')
+                raise SourceError('Empty or oversized resource')
             text = data.decode('utf-8-sig')
             if '<html' in text[:1000].lower() or '<!doctype html' in text[:1000].lower():
-                raise ValueError('HTML instead of a rule resource')
-            return text
-        except Exception as exc:
+                raise SourceError('HTML instead of a rule resource')
+            return text.replace('\r\n', '\n')
+        except UnicodeDecodeError as exc:
+            raise SourceError('Invalid UTF-8') from exc
+        except HTTPError as exc:
+            exc.close()
             error = exc
-            if attempt < 2:
-                time.sleep(attempt + 1)
-    raise RuntimeError('Public-source download failed: ' + url) from error
+            if exc.code not in (403, 408, 429) and exc.code < 500:
+                break
+        except (OSError, HTTPException) as exc:
+            error = exc
+        if attempt < 2:
+            time.sleep(2 ** attempt)
+    reason = f'HTTP {error.code}' if isinstance(error, HTTPError) else type(error).__name__
+    raise SourceError(f'{reason} fetching {url.rsplit("/", 1)[-1]}') from error
 
 
 def ad_source_url(sha):
@@ -74,37 +94,59 @@ def ad_source_url(sha):
 def resolve_source_commit(repo, branch, cache):
     ref = 'refs/heads/' + branch
     url = f'https://github.com/{repo}.git'
-    try:
-        result = subprocess.run(
-            ['git', 'ls-remote', '--exit-code', '--refs', url, ref],
-            cwd=cache, env={**os.environ, 'GIT_TERMINAL_PROMPT': '0'},
-            check=True, capture_output=True, text=True, timeout=40,
-        )
-    except (OSError, subprocess.SubprocessError) as error:
-        raise RuntimeError(f'Could not resolve Git source {repo}:{branch}') from error
+    for attempt in range(3):
+        try:
+            result = subprocess.run(
+                ['git', 'ls-remote', '--exit-code', '--refs', url, ref],
+                cwd=cache, env={**os.environ, 'GIT_TERMINAL_PROMPT': '0'},
+                check=True, capture_output=True, text=True, timeout=15,
+            )
+            break
+        except (subprocess.TimeoutExpired, subprocess.CalledProcessError) as error:
+            if attempt == 2 or getattr(error, 'returncode', None) == 2:
+                raise SourceError(f'Could not resolve Git source {repo}:{branch}') from error
+            time.sleep(2 ** attempt)
     match = re.fullmatch(r'([0-9a-f]{40})\t' + re.escape(ref), result.stdout.rstrip('\n'))
     if not match:
-        raise ValueError(f'Invalid Git source reference for {repo}:{branch}')
+        raise SourceError(f'Invalid Git source reference for {repo}:{branch}')
     return match[1]
+
+
+SERVICE_FILES = [name + '.list' for name in SOURCES] + ['Apple_Domain.list', 'China_Domain.list']
+
+
+def source_urls(repo, sha):
+    if repo == HAGEZI:
+        return {'hagezi-light.txt': ad_source_url(sha)}
+    if repo != BM7 or not re.fullmatch(r'[0-9a-f]{40}', sha):
+        raise ValueError('Invalid service source')
+    base = f'https://raw.githubusercontent.com/{BM7}/{sha}/rule/Shadowrocket/'
+    return {name: base + name.split('.')[0].removesuffix('_Domain') + '/' + name
+            for name in SERVICE_FILES}
+
+
+def download_group(repo, cache):
+    sha = resolve_source_commit(repo, 'master' if repo == BM7 else 'main', cache)
+    urls = source_urls(repo, sha)
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        return sha, dict(zip(urls, pool.map(fetch, urls.values())))
+
+
+def save_inputs(cache, groups):
+    metadata = {'commits': {}, 'sources': {}}
+    for repo, (sha, files) in groups.items():
+        metadata['commits'][repo] = sha
+        for name, url in source_urls(repo, sha).items():
+            data = files[name].encode()
+            (cache / name).write_bytes(data)
+            metadata['sources'][name] = {'url': url, 'sha256': hashlib.sha256(data).hexdigest()}
+    (cache / 'sources.json').write_text(json.dumps(metadata, indent=2) + '\n', encoding='utf-8')
+    return metadata
 
 
 def download(cache):
     cache.mkdir(parents=True, exist_ok=True)
-    commits = {repo: resolve_source_commit(repo, branch, cache)
-               for repo, branch in [(BM7, 'master'), (HAGEZI, 'main')]}
-    jobs = [(name + '.list', f'https://raw.githubusercontent.com/{BM7}/{commits[BM7]}/rule/Shadowrocket/{name}/{name}.list') for name in SOURCES]
-    jobs += [(name + '_Domain.list', f'https://raw.githubusercontent.com/{BM7}/{commits[BM7]}/rule/Shadowrocket/{name}/{name}_Domain.list') for name in ('Apple', 'China')]
-    jobs.append(('hagezi-light.txt', ad_source_url(commits[HAGEZI])))
-    def one(job):
-        filename, url = job
-        content = fetch(url)
-        return filename, content, {'url': url, 'sha256': hashlib.sha256(content.encode()).hexdigest()}
-    downloaded = list(ThreadPoolExecutor(max_workers=6).map(one, jobs))
-    metadata = {'commits': commits, 'sources': {filename: record for filename, _, record in downloaded}}
-    for filename, content, _ in downloaded:
-        (cache / filename).write_text(content, encoding='utf-8')
-    (cache / 'sources.json').write_text(json.dumps(metadata, indent=2) + '\n', encoding='utf-8')
-    return metadata
+    return save_inputs(cache, {repo: download_group(repo, cache) for repo in (BM7, HAGEZI)})
 
 
 def parse_bm7(text, domain_set=False):
@@ -115,6 +157,8 @@ def parse_bm7(text, domain_set=False):
             continue
         parts = ('DOMAIN-SUFFIX' if row.startswith('.') else 'DOMAIN', row.lstrip('.')) if domain_set else tuple(row.split(','))
         kind = parts[0]
+        if len(parts) < 2:
+            raise ValueError('Missing rule value')
         if kind in DOMAIN_TYPES:
             if len(parts) != 2 or not valid_domain(parts[1].lower()):
                 raise ValueError('Invalid domain rule: ' + row)
@@ -158,7 +202,7 @@ def normalize(name, rows, policy):
         else:
             result.append(row)
     if not result:
-        raise ValueError('Normalization emptied a required service: ' + name)
+        raise InvalidInput('services', 'Normalization emptied a required service: ' + name)
     return result, dict(skipped)
 
 
@@ -169,14 +213,14 @@ def conservative_ads(text, policy):
         if not row or row.startswith(('#', '!')):
             continue
         if not valid_domain(row) or '.' not in row:
-            raise ValueError('Advertising source is not a plain domain list')
+            raise InvalidInput('ads', 'Advertising source is not a plain domain list')
         hosts.add(row)
     if len(hosts) < 1000:
-        raise ValueError('Advertising source unexpectedly small')
+        raise InvalidInput('ads', 'Advertising source unexpectedly small')
     # A suffix is used only for these explicitly reviewed advertising families.
     suffixes = set(policy['ad_suffix_families']) & hosts
     if not suffixes:
-        raise ValueError('Reviewed advertising families disappeared')
+        raise InvalidInput('ads', 'Reviewed advertising families disappeared')
     exact, skipped = set(), Counter()
     for host in hosts:
         if any(inside(host, suffix) for suffix in policy['protected_suffixes']):
@@ -350,11 +394,15 @@ def build(cache, output, repo):
         assert digest == record['sha256'], 'Input snapshot hash mismatch'
     lists, normalization = {}, {}
     for name in SOURCES:
-        rows = parse_bm7((cache / (name + '.list')).read_text(encoding='utf-8'))
-        if name in ('Apple', 'China'):
-            rows += parse_bm7((cache / (name + '_Domain.list')).read_text(encoding='utf-8'), domain_set=True)
+        try:
+            rows = parse_bm7((cache / (name + '.list')).read_text(encoding='utf-8'))
+            if name in ('Apple', 'China'):
+                rows += parse_bm7((cache / (name + '_Domain.list')).read_text(encoding='utf-8'), domain_set=True)
+        except ValueError as error:
+            raise InvalidInput('services', f'{name}: invalid list format') from error
         lists[name], normalization[name] = normalize(name, rows, policy)
-    lists['ConservativeAds'], ad_status = conservative_ads((cache / 'hagezi-light.txt').read_text(encoding='utf-8'), policy)
+    text = (cache / 'hagezi-light.txt').read_text(encoding='utf-8')
+    lists['ConservativeAds'], ad_status = conservative_ads(text, policy)
     # Remove lower-priority exact duplicates using the actual expanded configuration order.
     seen, duplicate_log = {}, []
     order = [name for name, _ in policy['service_order_before_ads']] + ['ConservativeAds'] + [name for name, _ in policy['service_order_after_ads']] + ['China']
@@ -374,7 +422,8 @@ def build(cache, output, repo):
                     kept.append(atom)
             lists[name] = kept
             if not kept:
-                raise ValueError('Required category emptied after precedence checks: ' + name)
+                group = 'ads' if name == 'ConservativeAds' else 'services'
+                raise InvalidInput(group, 'Required category emptied after precedence checks: ' + name)
         elif parts[0] != 'FINAL':
             key = tuple(parts[:2])
             if key in seen:
@@ -382,15 +431,15 @@ def build(cache, output, repo):
                 config = config.replace(row + '\n', '')
             else:
                 seen[key] = 'main'
-    validation = validate(config, lists, policy, repo)
     old_status = output / 'Status.json'
     if old_status.exists():
         old = json.loads(old_status.read_text(encoding='utf-8'))
         for name, count in old['counts'].items():
-            if len(lists[name]) < max(1, int(count * .5)):
+            if len(lists[name]) * 2 < count:
                 if name == 'ConservativeAds':
                     raise AdRuleCountDrop(count, len(lists[name]))
-                raise ValueError('Rule count fell by more than half: ' + name)
+                raise InvalidInput('services', f'Rule count fell by more than half: {name} ({count} -> {len(lists[name])})')
+    validation = validate(config, lists, policy, repo)
     files = {'Shadowrocket-Precision.conf': config}
     for name, rows in lists.items():
         folder = 'ads' if name == 'ConservativeAds' else 'lists'

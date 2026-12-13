@@ -15,14 +15,10 @@ import json
 from pathlib import Path
 import re
 from re import _parser as parser, _constants as sc
-import sys
-import time
-import urllib.request
-from urllib.parse import urlsplit
+from routing.sync_routing import SourceError, fetch
 
 SOURCE_URL = "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/blockAds.srmodule"
-EXTRA_SOURCE_URLS = {"weibo": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/weibo.srmodule"}
-REVISION = '2026-11-11.2'
+REVISION = '2026-12-13.1'
 ROOT = Path(__file__).resolve().parent
 BODY_TRANSFORMS = {
     'taobao-splash': 'def clean: if type == "array" then map(clean) elif type == "object" then with_entries(if .key == "taobao-splash" and (.value | type) == "object" then .value |= (if (.data | type) == "array" then .data = [] else . end) else .value |= clean end) else . end; clean',
@@ -134,8 +130,8 @@ def parse_source(source):
     return rows
 
 
-def select_rules(source, policy, source_id="common"):
-    seeds = {(r.get("source_section", r["section"]), r["source_rule"]): r for r in policy["reviewed_rules"] if r.get("source_id", "common") == source_id}
+def select_rules(source, policy):
+    seeds = {(r.get("source_section", r["section"]), r["source_rule"]): r for r in policy["reviewed_rules"]}
     allowed = defaultdict(set)
     for row in policy["reviewed_rules"]:
         allowed[row["app"]].update(row["hosts"])
@@ -203,9 +199,13 @@ def select_rules(source, policy, source_id="common"):
     return chosen, dict(skipped)
 
 
+class CoverageLoss(ValueError):
+    """A previously required startup endpoint or baseline disappeared."""
+
+
 def validate_rules(rows, policy, require_baseline=True):
     if require_baseline and len(rows) < policy["minimum_rule_count"]:
-        raise ValueError("Upstream format/coverage changed too much; retain the last published module")
+        raise CoverageLoss("Upstream format/coverage changed too much; retain the last published module")
     allowed_hosts = {h for row in policy["reviewed_rules"] for h in row["hosts"]}
     allowed_hosts.update(h for hosts in policy.get('auto_update_hosts', {}).values() for h in hosts)
     compiled = []
@@ -237,7 +237,7 @@ def validate_rules(rows, policy, require_baseline=True):
             raise ValueError('Unexpected response handling for reviewed endpoint: ' + case['url'])
         if case["expected_section"] is not None and actual is None:
             if require_baseline and case['url'] in policy.get('required_focus_urls', []):
-                raise ValueError('Required app splash coverage disappeared; retain previous publication: ' + case['url'])
+                raise CoverageLoss('Required app splash coverage disappeared')
             # A retired upstream endpoint must not freeze all future updates. Track it
             # in public status while still enforcing minimum coverage and all negatives.
             retired.append(case["url"])
@@ -258,9 +258,8 @@ def render_module(rows, repository, branch, upstream_date):
         "#!raw-url=" + url,
         '#!date=' + REVISION[:10],
         "# Revision: " + REVISION + " / category-wide reviewed startup coverage.",
-        "# GPL-3.0. Modified 2026-11-11. See LICENSE and README.md.",
+        "# GPL-3.0. Modified 2026-12-13. See LICENSE and README.md.",
         "# Upstream source: " + SOURCE_URL,
-        "# Supplemental source: " + EXTRA_SOURCE_URLS['weibo'],
         "# Upstream date: " + upstream_date,
         "# This generated subset does not include remote-execution scripts or certificate material.",
     ]
@@ -279,28 +278,16 @@ def render_module(rows, repository, branch, upstream_date):
 
 
 def download(source_url=SOURCE_URL):
-    if source_url not in {SOURCE_URL, *EXTRA_SOURCE_URLS.values()}:
+    if source_url != SOURCE_URL:
         raise ValueError('Unapproved public source URL')
-    last_error = None
-    for attempt in range(3):
-        try:
-            req = urllib.request.Request(source_url, headers={"User-Agent": "startup-module-reviewed-sync/2.0"})
-            with urllib.request.urlopen(req, timeout=30) as response:
-                final = urlsplit(response.geturl())
-                if final.scheme != "https" or final.hostname != "raw.githubusercontent.com":
-                    raise ValueError("unexpected download destination")
-                data = response.read(2_000_001)
-            if len(data) > 2_000_000:
-                raise ValueError("upstream too large")
-            text = data.decode("utf-8-sig")
-            if "[URL Rewrite]" not in text or "[Map Local]" not in text or not text.startswith("#!"):
-                raise ValueError("not the expected module format")
-            return text
-        except Exception as error:
-            last_error = error
-            if attempt < 2:
-                time.sleep(2 ** attempt)
-    raise RuntimeError("Public upstream download failed; existing module is unchanged") from last_error
+    text = fetch(source_url, limit=2_000_000)
+    check_format(text)
+    return text
+
+
+def check_format(text):
+    if "[URL Rewrite]" not in text or "[Map Local]" not in text or not text.startswith("#!"):
+        raise SourceError("Unexpected startup module format")
 
 
 def write_atomic(path, value):
@@ -318,7 +305,7 @@ def coverage_report(rows, policy, source):
         state = ('部分广告接口' if entry.get('partial') else '已有针对性规则') if count else '待完善'
         entries.append({**entry, 'state':state, 'active_rule_count':count,
                         'device_tested':False})
-    seeds = {(r.get('source_section',r['section']),r['source_rule']) for r in policy['reviewed_rules'] if r.get('source_id','common') == 'common'}
+    seeds = {(r.get('source_section',r['section']),r['source_rule']) for r in policy['reviewed_rules']}
     pending = []
     for row in parse_source(source):
         if (row['section'],row['source_rule']) in seeds:
@@ -352,29 +339,34 @@ def main():
     ap.add_argument("--repository", required=True)
     ap.add_argument("--branch", default="main")
     ap.add_argument("--source-file", type=Path, help="Offline public fixture; normal scheduled runs download the fixed upstream URL")
-    ap.add_argument("--weibo-source-file", type=Path, help="Offline public Weibo fixture")
     ap.add_argument("--output-dir", type=Path, default=ROOT)
     args = ap.parse_args()
     policy = json.loads((ROOT / "reviewed_rules.json").read_text(encoding="utf-8"))
     source = args.source_file.read_text(encoding="utf-8") if args.source_file else download()
+    status = generate(source, args.repository, args.branch, args.output_dir,
+                      'local-public-fixture' if args.source_file else 'public-download', policy)
+    print(json.dumps(status, ensure_ascii=False))
+
+
+def generate(source, repository, branch, output_dir, input_mode, policy):
     rows, skipped = select_rules(source, policy)
-    extra_source = args.weibo_source_file.read_text(encoding='utf-8') if args.weibo_source_file else download(EXTRA_SOURCE_URLS['weibo'])
-    extra_rows, extra_skipped = select_rules(extra_source, policy, source_id='weibo')
-    rows.extend(extra_rows)
-    for reason, count in extra_skipped.items():
-        skipped['weibo:' + reason] = count
+    last_status = output_dir / 'UpdateStatus.json'
+    if last_status.exists():
+        previous = json.loads(last_status.read_bytes())['rules']
+        if len(rows) * 2 < previous:
+            raise CoverageLoss(f'Startup rule count fell by more than half ({previous} -> {len(rows)})')
     checked = validate_rules(rows, policy)
     updated = re.search(r"^#!date=(.*)$", source, re.M)
     upstream_date = updated.group(1).strip() if updated else "not supplied"
-    content = render_module(rows, args.repository, args.branch, upstream_date)
+    content = render_module(rows, repository, branch, upstream_date)
     coverage, coverage_md = coverage_report(rows, policy, source)
-    current = args.output_dir / "StartupAds.module"
-    args.output_dir.mkdir(parents=True, exist_ok=True)
+    current = output_dir / "StartupAds.module"
+    output_dir.mkdir(parents=True, exist_ok=True)
     changed = not current.exists() or current.read_text(encoding="utf-8") != content
     if changed:
         write_atomic(current, content)
-    write_atomic(args.output_dir / 'Coverage.json', json.dumps(coverage, ensure_ascii=False, indent=2)+'\n')
-    write_atomic(args.output_dir / 'Coverage.md', coverage_md)
+    write_atomic(output_dir / 'Coverage.json', json.dumps(coverage, ensure_ascii=False, indent=2)+'\n')
+    write_atomic(output_dir / 'Coverage.md', coverage_md)
     status = {
         "checked_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "upstream": SOURCE_URL, "upstream_date": upstream_date,
@@ -385,8 +377,7 @@ def main():
         'coverage_summary': coverage['summary'],
         "section_counts": dict(Counter(r['section'] for r in rows)),
         "focus_app_counts": {app:sum(r['app'] == app for r in rows) for app in ('哔哩哔哩','斗鱼直播','微博','知乎')},
-        "supplemental_sources": {"weibo": {"url": EXTRA_SOURCE_URLS['weibo'], "sha256": hashlib.sha256(extra_source.encode()).hexdigest()}},
-        "input_mode": "local-public-fixture" if args.source_file else "public-download",
+        "input_mode": input_mode,
         "app_labels": len({r["app"] for r in rows}),
         "exact_hosts": len({h for r in rows for h in r["hosts"]}),
         'native_exact_ad_domain_rules':sum(r['section']=='Rule' for r in rows),
@@ -395,8 +386,8 @@ def main():
         "skipped": skipped, "regression_cases": len(policy["regression_cases"]),
         **checked,
     }
-    write_atomic(args.output_dir / "UpdateStatus.json", json.dumps(status, ensure_ascii=False, indent=2) + "\n")
-    print(json.dumps(status, ensure_ascii=False))
+    write_atomic(output_dir / "UpdateStatus.json", json.dumps(status, ensure_ascii=False, indent=2) + "\n")
+    return status
 
 
 if __name__ == "__main__":

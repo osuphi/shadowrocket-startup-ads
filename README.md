@@ -51,6 +51,17 @@
 
 Shadowrocket 模块与后台更新设置参考 [LOWERTOP 社区手册](https://github.com/LOWERTOP/Shadowrocket/wiki#自动更新)，该文档不是开发商官方文档。GitHub 定时机制参考 [GitHub Actions 官方说明](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)。
 
+## 自动更新遇到故障时
+
+在 Actions 运行摘要或 [SyncStatus.json](SyncStatus.json) 中可以查看开屏广告、业务分流和广告域名各自的规则数、回退原因和最近一次成功检查时间。现有订阅地址保持不变。
+
+- 定时任务通过 `python sync_all.py` 分别更新三组数据。微博已并入开屏合集。业务分流的 26 份输入来自同一个提交，任一文件损坏时整组回退。
+- 临时下载错误最多尝试三次。遇到 404、格式异常、必要开屏接口缺失，或任一分类比上次发布减少超过一半时，优先使用本仓库上次验证过的对应快照。回退时核对 SHA-256，重新筛选并执行完整校验。
+- 第一次回退当天计为第 1 天，按北京时间跨日累计。同一天重跑不会增加天数。恢复后自动清零。到第 3 天仍未恢复时，工作流会先发布通过校验的资源，再由 `python sync_all.py --check-age` 报错提醒维护者检查上游。
+- 无可用快照、快照校验失败、误拦截或分流保护测试失败、程序异常均阻止整批发布。桌面端配置从本次通过验证的分流配置生成，所有文件以一次提交发布。
+
+`snapshots/` 只存放生成器使用的公开文本，不要将其中的原始文件导入客户端。开屏合集来自 [fmz200](https://github.com/fmz200/wool_scripts)（[GPL v3](LICENSE)），业务分流来自 [blackmatrix7](https://github.com/blackmatrix7/ios_rule_script)（[GPL v2](routing/lists/LICENSE)），广告域名来自 [HaGeZi](https://github.com/hagezi/dns-blocklists)（[GPL v3](routing/ads/LICENSE)）。快照统一使用 UTF-8 和 LF 换行，保留上游署名。
+
 ## 同步范围
 
 ### 2026-11-11.2：分类扩充
@@ -77,7 +88,7 @@ Shadowrocket 模块与后台更新设置参考 [LOWERTOP 社区手册](https://g
 
 - 哔哩哔哩：仅匹配 `app.bilibili.com/x/v2/splash/` 下的 list、show、event/list2，保留响应状态及其他字段，仅清空开屏展示数组。普通视频、直播、账号和会员接口不匹配。
 - 斗鱼：仅匹配 `rtbapi.douyucdn.cn/japi/sign/app/getinfo` 并返回空 JSON；不恢复整域拦截，不处理直播清晰度、播放或检查更新接口。
-- 微博：从同作者的独立 `weibo.srmodule` 中筛选两个明确开屏端点：bootpreload 和 bootrealtime。普通消息、推送、信息流、日志和整域封禁规则不加入。
+- 微博：从 `blockAds.srmodule` 合集中筛选两个开屏端点 bootpreload 和 bootrealtime。普通消息、推送、信息流、日志和整域封禁规则不加入。
 - 知乎：已有 launch_v2 和 real_time_launch_v2 改为保留响应结构，仅将 `img_play_duration`、`launch_timeout` 清零；嵌套 JSON 字符串保持字符串类型。普通推荐流、答案、账号及云配置不处理。
 
 这些是针对上游已知接口的修订，不是对所有当前 App 版本的实测保证。缓存广告、实际使用其他接口、证书固定或客户端未成功改写时，仍可能显示开屏。不能据此声称所有广告已经消失。
@@ -105,7 +116,7 @@ python sync_module.py --repository OWNER/REPOSITORY --branch main
 
 发布环境必须提供 jq，并真正执行全部正文转换夹具：只处理已审核广告字段，保护正常字段、响应结构、异常输入和嵌套 JSON 字符串。当前为 29 项测试，包含 160 个已知请求匹配场景，其中 83 个正常/保护请求。任一检查失败不会发布本次新模块。本地缺少 jq 时会明确跳过三项表达式执行测试；云端发布要求全部执行，不允许跳过。
 
-云端会定期检查两份公开上游，但“检查成功”不等于“规则有新增”。状态中的 `module_changed`、`module_sha256` 和 `revision` 可用于区分；若上游没变化或变动超出审核范围，输出可以保持不变。手机自动后台更新需要另外开启，且 iOS/GitHub 调度可能延迟。
+云端会定期检查三组公开规则，但“检查成功”不等于“规则有新增”。状态中的 `module_changed`、`module_sha256` 和 `revision` 可用于区分；若上游没变化或变动超出审核范围，输出可以保持不变。手机自动后台更新需要另外开启，且 iOS/GitHub 调度可能延迟。
 
 ## 排查与恢复
 

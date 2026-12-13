@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 import tempfile
+import subprocess
 import unittest
 from unittest.mock import Mock, patch
 from urllib.error import HTTPError
@@ -33,6 +34,22 @@ class RoutingBoundaryTests(unittest.TestCase):
                 metadata = sync.download(cache)
             self.assertEqual(metadata['commits'], commits)
             self.assertEqual(metadata, json.loads((cache / 'sources.json').read_text(encoding='utf-8')))
+
+    def test_404_stops_immediately_and_program_errors_escape(self):
+        url = 'https://raw.githubusercontent.com/example/data/main/file'
+        with patch.object(sync, 'urlopen', side_effect=HTTPError(url, 404, 'missing', {}, None)) as get:
+            with self.assertRaisesRegex(sync.SourceError, '404'):
+                sync.fetch(url)
+            self.assertEqual(get.call_count, 1)
+        with patch.object(sync, 'urlopen', side_effect=TypeError('bug')):
+            with self.assertRaises(TypeError):
+                sync.fetch(url)
+
+    def test_ref_timeout_is_retried(self):
+        sha = '1' * 40
+        result = Mock(stdout=sha + '\trefs/heads/main\n')
+        with patch('subprocess.run', side_effect=[subprocess.TimeoutExpired('git', 15), result]), patch('time.sleep'):
+            self.assertEqual(sync.resolve_source_commit(sync.HAGEZI, 'main', Path.cwd()), sha)
 
     def source(self, *hosts):
         return '\n'.join(['filler' + str(i) + '.example.org' for i in range(1001)] + ['googlesyndication.com', 'adnxs.com'] + list(hosts))

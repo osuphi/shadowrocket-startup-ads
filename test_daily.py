@@ -1,0 +1,111 @@
+"""Exercise the scheduled build with real checked inputs and a simulated network."""
+import json
+from pathlib import Path
+import shutil
+import tempfile
+import unittest
+from datetime import datetime, timedelta, timezone
+
+import sync_all as daily
+from routing import sync_routing as r
+
+ROOT = Path(__file__).resolve().parent
+REPO = 'osuphi/shadowrocket-startup-ads'
+
+
+class DailyTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory(dir=ROOT)
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        shutil.copytree(ROOT / 'snapshots', self.root / 'snapshots')
+        for name in ('SyncStatus.json', 'UpdateStatus.json', 'routing/Status.json', 'StartupAds.module'):
+            (self.root / name).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / name, self.root / name)
+        manifest = self.root / 'SyncStatus.json'
+        records = json.loads(manifest.read_bytes())
+        for entry in records.values():
+            entry['fallback_since_utc'] = None
+        manifest.write_bytes(json.dumps(records).encode())
+        self.now = datetime(2030, 1, 1, tzinfo=timezone.utc)
+        self.inputs = {f.name: f.read_text(encoding='utf8') for f in (ROOT / 'snapshots').iterdir()}
+        self.offline = set()
+
+    def load(self, group, cache):
+        if group in self.offline:
+            raise r.SourceError('HTTP 404')
+        return ('a' * 40 if group != 'startup' else None), {name: self.inputs[name] for name in daily.FILES[group]}
+
+    def build(self):
+        return daily.sync(self.root, REPO, 'main', self.now, self.load)
+
+    def test_startup_outage_preserves_weibo_while_ads_update(self):
+        self.build()
+        self.now += timedelta(days=1)
+        self.offline.add('startup')
+        self.inputs['hagezi-light.txt'] += '\nads.new-publisher.example\n'
+        report = self.build()
+        self.assertEqual(report['startup']['state'], 'fallback')
+        self.assertEqual(report['ads']['state'], 'fresh')
+        self.assertIn('ads.new-publisher.example', (self.root / 'routing/ads/ConservativeAds.list').read_text())
+        self.assertEqual(json.loads((self.root / 'UpdateStatus.json').read_bytes())['focus_app_counts']['微博'], 2)
+
+    def test_bad_inputs_only_replace_affected_groups(self):
+        self.inputs['Google.list'] = 'DOMAIN,only.example.org\n'
+        self.inputs['hagezi-light.txt'] = '<html>oops</html>'
+        report = self.build()
+        self.assertEqual(report['startup']['state'], 'fresh')
+        self.assertIn('Google', report['services']['reason'])
+        self.assertIn('Advertising', report['ads']['reason'])
+        self.assertGreater(report['ads']['rules'], 0)
+
+    def test_ad_rule_drop_and_invalid_startup(self):
+        self.inputs['hagezi-light.txt'] = 'googlesyndication.com\n' + ''.join(
+            f'item{i}.example.org\n' for i in range(1200))
+        self.inputs[daily.MODULE] = '#!name=cropped\n[Map Local]\n[URL Rewrite]\n'
+        report = self.build()
+        self.assertIn('ConservativeAds', report['ads']['reason'])
+        self.assertEqual(report['startup']['state'], 'fallback')
+        self.assertEqual(report['services']['state'], 'fresh')
+
+    def test_bad_snapshot_and_missing_manifest_are_fatal(self):
+        self.offline.add('ads')
+        (self.root / 'snapshots/hagezi-light.txt').write_bytes(b'corrupt')
+        with self.assertRaisesRegex(RuntimeError, 'hash mismatch'):
+            self.build()
+        (self.root / 'SyncStatus.json').unlink()
+        with self.assertRaisesRegex(RuntimeError, 'no validated snapshot'):
+            self.build()
+        self.assertFalse((self.root / 'routing/Shadowrocket-Precision.conf').exists())
+
+    def test_outage_escalates_on_third_day_and_recovers(self):
+        self.offline = set(daily.FILES)
+        first = self.build()
+        self.assertFalse(daily.expired(first))
+        self.assertEqual(self.build()['ads']['days'], 1)
+        self.now += timedelta(days=1)
+        self.assertFalse(daily.expired(self.build()))
+        self.now += timedelta(days=1)
+        report = self.build()
+        self.assertTrue(daily.expired(report))
+        self.assertIn('HTTP 404', daily.summary(report))
+        self.assertIn('3 天', daily.summary(report))
+        self.offline.clear()
+        recovered = self.build()
+        self.assertFalse(daily.expired(recovered))
+        self.assertEqual(recovered['ads']['days'], 0)
+        self.assertEqual(recovered['startup']['last_success_utc'], self.now.isoformat())
+
+    def test_bad_target_is_not_eligible_for_fallback(self):
+        original = (self.root / 'SyncStatus.json').read_bytes()
+        with self.assertRaisesRegex(ValueError, 'invalid repository'):
+            daily.sync(self.root, 'invalid', 'main', self.now, self.load)
+        self.assertEqual((self.root / 'SyncStatus.json').read_bytes(), original)
+
+    def test_wrong_route_blocks_all_files_even_with_valid_snapshots(self):
+        self.inputs['AppleProxy.list'] += '\nDOMAIN,www.youtube.com\nDOMAIN,github.com\nDOMAIN,www.google.com\n'
+        before = (self.root / 'SyncStatus.json').read_bytes()
+        with self.assertRaisesRegex(ValueError, 'Route mismatch'):
+            self.build()
+        self.assertEqual((self.root / 'SyncStatus.json').read_bytes(), before)
+        self.assertFalse((self.root / 'routing/Shadowrocket-Precision.conf').exists())
