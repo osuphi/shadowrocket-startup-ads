@@ -1,6 +1,6 @@
 {
   "url": "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt",
-  "source_sha256": "cf438213f0166a97d3e82e70cfff9744d2688ef028c822f463ac37de65da88f3",
+  "source_sha256": "9023ac0d34cc1ceeca8f6ff7ce8dcb5505a4adb9bc622a9c4eca2186ce3b449b",
   "entries": 11904,
   "names": [
     "000c34b44b.1c3139f0ca.com",
@@ -14117,6 +14117,7 @@
     "h-135-207-10-7.net.mydays.de",
     "h-adashx.ut.alibaba.com",
     "h4tmdz92jq.com",
+    "h6h9yzcu9ftohe16vcbxcpw.cfd",
     "hafpmnycfceni.online",
     "hajolxtoruvvps.com",
     "halvepassionglow.com",

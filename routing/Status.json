@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-13T15:55:05.176006+00:00",
+  "checked_at_utc": "2026-12-13T16:23:13.398913+00:00",
   "version": 3,
   "source_metadata": {
     "commits": {
@@ -216,8 +216,8 @@
     "skipped": {
       "not-an-explicit-reviewed-ad-shape": 88996,
       "functional-or-live-protection": 318,
-      "covered-by-reviewed-ad-family": 2,
-      "functional-first-label": 1
+      "functional-first-label": 1,
+      "covered-by-reviewed-ad-family": 2
     }
   },
   "removed_lower_priority_exact_duplicates": [
