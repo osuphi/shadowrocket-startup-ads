@@ -189,6 +189,17 @@ class MainstreamTests(unittest.TestCase):
         self.assertNotIn('[Script]',module)
         self.assertNotIn('DOMAIN-SUFFIX,',module.split('[Rule]')[1].split('[URL Rewrite]')[0])
 
+    def test_coverage_guide_lists_each_app_once_under_its_category(self):
+        report, guide = sync.coverage_report(selected_fixture_rows(), POLICY, '')
+        self.assertIn('[安装与排查](docs/module.md)', guide)
+        for entry in report['apps']:
+            category = entry['category']
+            self.assertIn(f'[{category}](#{category})', guide)
+            section = guide.split(f'## {category}\n', 1)[1].split('\n## ', 1)[0]
+            row = f"| {entry['app']} | {entry['state']} | {entry['active_rule_count']} |"
+            self.assertEqual(guide.count(row), 1)
+            self.assertIn(row, section)
+
     def test_coverage_catalog_does_not_inflate_app_labels_into_device_results(self):
         report,_=sync.coverage_report(selected_fixture_rows(),POLICY,'')
         apps=report['apps']

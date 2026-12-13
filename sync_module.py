@@ -328,17 +328,39 @@ def coverage_report(rows, policy, source):
     report = {'revision':REVISION, 'summary':summary, 'apps':entries,
               'review_candidates':pending,
               'note':'规则与合成响应检查不等于设备实测。已配置、部分接口、待完善分别列示；不将应用标签数当作已验证 App 数量。'}
-    md = ['# 主流应用覆盖清单', '', '修订：'+REVISION, '',
-          f"已专项检查 {len(entries)} 个常用 App，分为 {summary['categories']} 类；其中 {summary['with_configured_rules']} 个有针对性或部分广告规则，{summary['pending_catalog_apps']} 个仍待完善。", '',
-          '**本清单没有把任何应用标为实机验证成功。** 模块包含的其他应用标签另计；所有接口均来自公开源或明确审核的收窄版本。部分规则会拦截广告专用主机上的其他广告，不限开屏。', '',
-          '| 分类 | App | 当前状态 | 生效规则数 | 范围与限制 |', '|---|---|---|---:|---|']
-    for entry in entries:
-        note = entry['scope_note'] or ('具体接口已配置；缓存、应用版本和 TLS 行为需设备验证。' if entry['active_rule_count'] else '没有已采用的可靠开屏接口，未用普通配置、消息或播放接口凑数。')
-        md.append('| '+entry['category']+' | '+entry['app']+' | '+entry['state']+' | '+str(entry['active_rule_count'])+' | '+note.replace('|','/')+' |')
-    md += ['', '## 自动维护范围', '',
-           '每日重新获取上游并生成本表。已审核 App 的有限主机名单内，新增的简单开屏路径可在通过保护检查后自动纳入；未知主机、正文表达式、脚本和混合业务路径继续进入候选清单。Coverage.json 同时保存未采用的启动/开屏候选，不需要等用户点名才发现缺口。', '',
-           '候选存在并不表示已经有可安全采用的实现。自动任务不承诺自行理解新的私有协议或适配所有 App 版本。', '']
-    return report, '\n'.join(md)
+    return report, coverage_markdown(report, catalog['categories'])
+
+
+def coverage_markdown(report, categories):
+    """Render only the public guide. Leave machine-readable coverage unchanged."""
+    entries = report['apps']
+    counts = Counter(e['state'] for e in entries)
+    md = [
+        '# 开屏模块应用清单', '',
+        '[返回首页](README.md) · [安装与排查](docs/module.md) · [查看原始数据](Coverage.json)', '',
+        f"模块修订 {report['revision']}。本页列出 {len(entries)} 个常用 App，"
+        '只统计 `StartupAds.module` 的规则，不含分流配置中的域名拦截。', '',
+        '| 状态 | App 数 | 含义 |', '| --- | ---: | --- |',
+        f"| 已有针对性规则 | {counts['已有针对性规则']} | 已配置对应请求的处理规则 |",
+        f"| 部分广告接口 | {counts['部分广告接口']} | 只处理部分接口或广告主机，仍可能看到开屏广告 |",
+        f"| 待完善 | {counts['待完善']} | 当前模块没有采用该应用的规则 |", '',
+        '**规则数不能代表拦截成功率。** 本清单未做逐个版本的设备实测。缓存、接口变化或证书固定都可能影响效果。', '',
+        ' · '.join(f'[{name}](#{name})' for name in categories), ''
+    ]
+    for category in categories:
+        md.extend([f'## {category}', '', '| App | 状态 | 规则数 | 范围与限制 |',
+                   '| --- | --- | ---: | --- |'])
+        for entry in entries:
+            if entry['category'] != category:
+                continue
+            note = entry['scope_note'] or ('—' if entry['active_rule_count'] else '暂未找到可单独处理的开屏请求。')
+            md.append(f"| {entry['app']} | {entry['state']} | {entry['active_rule_count']} | {note.replace('|', '/')} |")
+        md.append('')
+    md.extend(['## 自动维护范围', '',
+               '同步时，程序只在已审核的应用和主机范围内自动加入符合条件的开屏路径。'
+               '新主机、脚本、正文表达式和与正常业务共用的接口需另行审核。', '',
+               '[候选记录](Coverage.json) 中的 `review_candidates` 供维护者排查，不能据此判断某条规则已生效。', ''])
+    return '\n'.join(md)
 
 
 def main():
