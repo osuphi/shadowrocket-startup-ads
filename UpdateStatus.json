@@ -1,12 +1,12 @@
 {
-  "checked_at_utc": "2026-12-12T15:41:32Z",
+  "checked_at_utc": "2026-12-13T14:56:27Z",
   "upstream": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/blockAds.srmodule",
-  "upstream_date": "2026-11-25 21:36:43",
-  "upstream_sha256": "e1bea58c7ff25f27cca86425427609dbac89dad3c4a41293d0b5df98d222e728",
-  "module_sha256": "ab8d70f81961f758bdd2743449a80a933093e920fc5fcfd84b8d5565afa42049",
-  "module_changed": false,
+  "upstream_date": "2026-12-12 23:23:38",
+  "upstream_sha256": "ba37d01edea6831f54eec8d1aa14b5115a65dcaa63824262b2357adbec948d82",
+  "module_sha256": "3d60a774db7c6efa6986919c16780ca6a84f8067c1d964d22597590444f3b248",
+  "module_changed": true,
   "rules": 163,
-  "revision": "2026-11-11.2",
+  "revision": "2026-12-13.1",
   "coverage_summary": {
     "catalog_apps": 77,
     "categories": 8,
@@ -14,7 +14,7 @@
     "pending_catalog_apps": 17,
     "all_selected_app_labels": 144,
     "app_versions_device_tested": 0,
-    "new_or_unadopted_startup_candidates": 43
+    "new_or_unadopted_startup_candidates": 44
   },
   "section_counts": {
     "Rule": 15,
@@ -28,12 +28,6 @@
     "微博": 2,
     "知乎": 1
   },
-  "supplemental_sources": {
-    "weibo": {
-      "url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/weibo.srmodule",
-      "sha256": "46e570c64e21258cd2c70ec4117d45ca00adbf6e0445a719ee1abd265686c2cc"
-    }
-  },
   "input_mode": "public-download",
   "app_labels": 144,
   "exact_hosts": 178,
@@ -41,8 +35,8 @@
   "pre_reviewed_update_hosts": 267,
   "bounded_updates": 1,
   "skipped": {
-    "native-rule-or-script-source-requires-review": 3161,
-    "app-not-reviewed": 829,
+    "native-rule-or-script-source-requires-review": 3211,
+    "app-not-reviewed": 843,
     "not-explicit-startup-ad": 202,
     "unsupported-new-rule": 28,
     "complex-or-mixed-new-path": 14,
@@ -50,11 +44,8 @@
     "already-covered-by-reviewed-rule": 3,
     "response-preservation-requires-review": 53,
     "action-not-allowed": 3,
-    "body-rewrite-requires-review": 93,
-    "dated-historical-rule": 2,
-    "weibo:native-rule-or-script-source-requires-review": 49,
-    "weibo:app-not-reviewed": 14,
-    "weibo:body-rewrite-requires-review": 2
+    "body-rewrite-requires-review": 95,
+    "dated-historical-rule": 2
   },
   "regression_cases": 160,
   "retired_positive_fixtures": [],

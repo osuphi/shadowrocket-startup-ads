@@ -5,8 +5,8 @@
     "state": "fresh",
     "reason": null,
     "rules": 163,
-    "checked_at_utc": "2026-12-13T14:49:18.738161+00:00",
-    "last_success_utc": "2026-12-13T14:49:18.738161+00:00",
+    "checked_at_utc": "2026-12-13T14:56:26.408659+00:00",
+    "last_success_utc": "2026-12-13T14:56:26.408659+00:00",
     "commit": null,
     "sha256": {
       "blockAds.srmodule.txt": "ba37d01edea6831f54eec8d1aa14b5115a65dcaa63824262b2357adbec948d82"
@@ -18,8 +18,8 @@
     "state": "fresh",
     "reason": null,
     "rules": 7197,
-    "checked_at_utc": "2026-12-13T14:49:18.738161+00:00",
-    "last_success_utc": "2026-12-13T14:49:18.738161+00:00",
+    "checked_at_utc": "2026-12-13T14:56:26.408659+00:00",
+    "last_success_utc": "2026-12-13T14:56:26.408659+00:00",
     "commit": "0b6897dc17e0c513d25449c935a9694818e32f0c",
     "sha256": {
       "YouTube.list": "f764cd91a779982225b3553ece8033c86a6545f4990f5fefd356805de962aee9",
@@ -56,8 +56,8 @@
     "state": "fresh",
     "reason": null,
     "rules": 1696,
-    "checked_at_utc": "2026-12-13T14:49:18.738161+00:00",
-    "last_success_utc": "2026-12-13T14:49:18.738161+00:00",
+    "checked_at_utc": "2026-12-13T14:56:26.408659+00:00",
+    "last_success_utc": "2026-12-13T14:56:26.408659+00:00",
     "commit": "754575bcbb61b2a02208cd339a102fa660d40085",
     "sha256": {
       "hagezi-light.txt": "4928676eac2dc54d572d7815fb071c14b2e898ed3828fbdc924f79d8187f1e65"

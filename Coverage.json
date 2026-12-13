@@ -1,5 +1,5 @@
 {
-  "revision": "2026-11-11.2",
+  "revision": "2026-12-13.1",
   "summary": {
     "catalog_apps": 77,
     "categories": 8,
@@ -7,7 +7,7 @@
     "pending_catalog_apps": 17,
     "all_selected_app_labels": 144,
     "app_versions_device_tested": 0,
-    "new_or_unadopted_startup_candidates": 43
+    "new_or_unadopted_startup_candidates": 44
   },
   "apps": [
     {
@@ -1193,6 +1193,12 @@
       "app": "朴朴超市",
       "section": "Script",
       "declaration_preview": "朴朴超市 = type=http-response, pattern=^https:\\/\\/j1\\.pupuapi\\.com\\/client\\/order\\/orders\\/list\\/v4, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/PupuSplashAds.js, requires-body=true, timeout=60",
+      "status": "发现候选，不代表已启用或实测"
+    },
+    {
+      "app": "微博去广告&净化",
+      "section": "Script",
+      "declaration_preview": "微博去广告以及去除各部分推广模块 = type=http-response, pattern=^https?:\\/\\/(sdk|wb)app\\.uve\\.weibo\\.com(/interface/sdk/sdkad.php|/wbapplua/wbpullad.lua), script-path=https://raw.githubusercontent.com/zmqcherish/proxy-script/main/weibo_launch.js, requires-body=true, timeout=60",
       "status": "发现候选，不代表已启用或实测"
     }
   ],
