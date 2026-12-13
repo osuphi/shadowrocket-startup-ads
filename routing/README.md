@@ -42,25 +42,29 @@ https://raw.githubusercontent.com/osuphi/shadowrocket-startup-ads/main/routing/S
 
 ## 多源广告筛选
 
-兼容版沿用 `ads/ConservativeAds.list`。均衡版和增强版分别引用 `ads/BalancedAds.list` 和 `ads/EnhancedAds.list`。每份配置的自动更新地址都指向它自己的版本。除广告列表外，三份配置共享全部业务规则及顺序，每个版本都执行分流、功能主机和开屏模块联合检查。
+兼容版沿用 `ads/ConservativeAds.list`。均衡版和增强版分别引用 `ads/BalancedAds.list` 和 `ads/EnhancedAds.list`。每份配置的自动更新地址都指向它自己的版本。三份配置保留原有业务规则和顺序，每个版本都执行分流、功能主机和开屏模块联合检查。均衡版和增强版在原有业务规则之后、GEOIP 和最终兜底之前补充 10 个策略组，域名清单见 [extended_policy.json](extended_policy.json)。这些分组使用域名匹配，不能识别仅使用 IP 地址的连接。
 
 | 公开来源 | 处理方式 |
 | --- | --- |
 | [HaGeZi Multi LIGHT](https://github.com/hagezi/dns-blocklists) | 原有兼容版来源，原始域名同时参加额外筛选。 |
 | [EasyList](https://easylist.to/easylist/easylist.txt) 与 [EasyList China](https://easylist-downloads.adblockplus.org/easylistchina.txt) | 仅选明确的完整域名声明。两份列表合计最多一票。 |
+| [AdGuard DNS](https://github.com/AdguardTeam/AdGuardSDNSFilter) | 仅使用 AdGuard 自有广告服务器分区，包括中文和移动广告。忽略其收录的 EasyList、EasyPrivacy 和跟踪器分区的票数，读取全表可识别的放行例外。 |
 | [Peter Lowe](https://pgl.yoyo.org/adservers/) | 使用 hosts 格式，按完整主机名交叉核对。 |
 | [乘风](https://github.com/xinggsf/Adblock-Plus-Rule) | 核对不带条件的域名规则。只接收明确的主机，不把网页路径或脚本转为整域拦截。 |
 
-补充名单由 `ad_profiles.py` 独立生成。候选来自 HaGeZi、EasyList 或 EasyList China。Peter Lowe 和乘风仅作交叉核对，快照只保存主机、例外及例外上级域名的 SHA-256。每个来源单独校验、保存和回退。源计数有重叠，不能直接相加。
+补充名单由 `ad_profiles.py` 独立生成。候选来自 HaGeZi、EasyList、EasyList China 或 AdGuard。Peter Lowe 和乘风仅作交叉核对，快照只保存主机、例外及例外上级域名的 SHA-256。每个来源单独校验、保存和回退。源计数有重叠，不能直接相加。
 
 - **均衡版**要求至少两组来源同时列出同一个完整域名。EasyList 与 EasyList China 合计一组。独立域名和随机名称都可入选，无需以 `ads` 开头。名称明确指向跟踪的主机留给增强版。不同名单可能共享上游。
-- **增强版**包含均衡版，并接受 EasyList 系列中无条件的完整域名规则，如 `||example.org^`。只有 HaGeZi 命中的主机仍须具有明确的广告端点特征。名称明确指向跟踪的主机至少需要两组来源。带路径、资源类型、第三方条件的 EasyList 规则不会变成整站拦截。
-- 新增规则默认用 `DOMAIN` 精确匹配。例如拦截 `example.org` 不会连带拦截 `www.example.org`。只有 `policy.json` 中人工列出的 `reviewed_ad_suffixes` 同时通过均衡版筛选、具备 EasyList 系列的无条件规则，且没有已知受保护的子域，才使用 `DOMAIN-SUFFIX`。一旦出现子域例外，就取消后缀覆盖，重新逐个主机筛选。
+- **增强版**包含均衡版，并接受 EasyList 系列和 AdGuard 广告分区中无条件的完整域名规则，如 `||example.org^`。只有 HaGeZi 命中的主机须具备广告端点特征，或属于已审核的国内 App 专项主机。专项名单不会凭空增加来源票数，失去上游支持时不再加入。名称明确指向跟踪的主机至少需要两组来源。带路径、资源类型、第三方条件的 EasyList 规则不会变成整站拦截。
+- 新增规则默认用 `DOMAIN` 精确匹配。例如拦截 `example.org` 不会连带拦截 `www.example.org`。均衡版只允许审核清单内的独立广告网络扩大为后缀匹配，且至少两组来源确认，其中一组须为 EasyList 系列或 AdGuard。增强版也允许人工核对的 HaGeZi 与 Peter Lowe 共同收录的广告网络，以及多源确认、名称明确指向广告服务器或广告交易网络的独立域名。
+- 发现已知受保护子域或子域例外时，取消对应后缀覆盖，再逐个主机筛选。新策略组内只允许 `service_ad_hosts` 中通过来源筛选的端点加入额外拦截。原兼容版名单不受这些调整影响。
 - 两个版本均跳过模块所需主机、正常请求样例、登录和支付等功能端点、已分组业务域名和可识别的上游例外。国内地理兜底后缀仍可被更具体的广告主机命中。
 - 需要额外保护时，在 `policy.json` 的 `extra_ad_exceptions` 中记录域名和原因。该名单只限制新增规则。若兼容版本身误拦，需修改 `protected_suffixes` 并增加回归样例。
 - [Profiles.json](Profiles.json) 的 `added` 列出相对兼容版增加的域名及来源，`suffixes` 列出其中启用后缀匹配的域名。开屏模块、MITM 范围、DNS 和节点设置不会随版本切换而由本项目扩大。
 
 EasyList 与 EasyList China 的过滤数据来自 The EasyList authors (https://easylist.to/) 及 EasyList China 贡献者，按原始文件标明的[许可](https://easylist.to/pages/licence.html)选择 [GPL v3](ads/LICENSE)。本项目将公开文本筛选、去重并转换为 Shadowrocket 规则。Peter Lowe 与 xinggsf 为交叉核对来源。订阅地址及原始输入的 SHA-256 见仓库根目录 `snapshots` 中各来源的 JSON。
+
+AdGuard DNS 过滤数据按其 [GPL v3 许可](https://github.com/AdguardTeam/AdGuardSDNSFilter/blob/master/LICENSE)筛选、抽样和转换。若来源结构异常、关键分区缺失或大幅缩减，则仅回退这个来源。每日同步还从该文件未参与投票的域名中按 SHA-256 固定抽取约 1/32，排除可识别的放行项后，在 `SyncStatus.json` 的 `ads.sample_hits` 和 `ads.sample_size` 记录命中数和样本量。对照样本可能与其他上游重叠，包含跟踪域名，只用于观察变化，不能推算实际拦截率。
 
 ## 分流优先级和完整性检查
 

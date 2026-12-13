@@ -130,6 +130,8 @@ def sync(root, repo, branch, now, load=download):
                                  commit=sha, sha256=hashes(files))
             if group == 'ads':
                 report[group]['profiles'] = {name: values['rules'] for name, values in editions.items()}
+                report[group]['sample_hits'] = {k: editions[k]['sample_hits'] for k in profiles.EDITIONS}
+                report[group]['sample_size'] = editions['Enhanced']['sample_size']
             for name in FILES[group]:
                 (output / 'snapshots' / name).write_bytes(files[name].encode())
         (output / 'SyncStatus.json').write_bytes((json.dumps(report, indent=2) + '\n').encode())
@@ -154,6 +156,10 @@ def summary(report):
         counts = report['ads']['profiles']
         rows += ['', '新增来源列出筛选后的候选数，各来源之间可能重复。', '',
                  f"兼容版 {counts['Conservative']} 条 · 均衡版 {counts['Balanced']} 条 · 增强版 {counts['Enhanced']} 条"]
+    if 'sample_hits' in report['ads']:
+        hits = report['ads']['sample_hits']
+        rows.append(f"AdGuard 非投票分区抽样 {report['ads']['sample_size']} 个域名，"
+                    f"均衡版命中 {hits['Balanced']} 个，增强版命中 {hits['Enhanced']} 个。此结果不代表真实拦截率。")
     return '\n'.join(rows) + '\n'
 
 

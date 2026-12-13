@@ -14,7 +14,7 @@ for (const subscription of [
   { 'proxy-providers': { demo: { type: 'file', path: 'demo.yaml' } } },
 ]) {
   let current = subscription;
-  let original;
+  let original, extended;
   for (const i of [0, 1, 2, 0]) {
     current = scripts[i](current);
     const providers = current['rule-providers'];
@@ -26,8 +26,21 @@ for (const subscription of [
     assert.ok(providers[ads[0]].path.endsWith('/' + name + '.list'));
     assert.ok(current.rules.some(line => line.startsWith('RULE-SET,' + ads[0] + ',')));
     const normalized = JSON.stringify(current).replaceAll(name, 'ConservativeAds');
-    original ??= normalized;
-    assert.equal(normalized, original);
+    if (i === 0) {
+      original ??= normalized;
+      assert.equal(normalized, original);
+      assert.ok(!current.rules.some(line => line.startsWith('DOMAIN-SUFFIX,netflix.com,')));
+    } else {
+      extended ??= normalized;
+      assert.equal(normalized, extended);
+      const base = JSON.parse(original);
+      const actual = JSON.parse(normalized);
+      assert.deepEqual(actual.rules.slice(0, base.rules.length - 2), base.rules.slice(0, -2));
+      assert.deepEqual(actual.rules.slice(-2), base.rules.slice(-2));
+      assert.ok(actual.rules.includes('DOMAIN-SUFFIX,netflix.com,精细分流 · Netflix'));
+      assert.ok(actual.rules.includes('DOMAIN-SUFFIX,t.me,精细分流 · Telegram'));
+      assert.deepEqual(actual['rule-providers'], base['rule-providers']);
+    }
     assert.equal(JSON.stringify(scripts[i](current)), JSON.stringify(current));
   }
 }
