@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-13T14:56:28.265183+00:00",
+  "checked_at_utc": "2026-12-13T15:17:34.680912+00:00",
   "version": 3,
   "source_metadata": {
     "commits": {
@@ -119,12 +119,12 @@
   },
   "counts": {
     "YouTube": 179,
-    "Google": 679,
+    "Google": 671,
     "GitHub": 29,
     "OneDrive": 14,
     "Bing": 9,
     "AppleProxy": 39,
-    "Apple": 1553,
+    "Apple": 1555,
     "Microsoft": 644,
     "SteamCN": 18,
     "Steam": 54,
@@ -142,7 +142,7 @@
     "ChinaMobile": 36,
     "ChinaTelecom": 82,
     "ChinaUnicom": 33,
-    "ConservativeAds": 1696
+    "ConservativeAds": 1694
   },
   "normalization": {
     "YouTube": {
@@ -162,9 +162,11 @@
       "non-domain-service-rule": 5
     },
     "Apple": {
-      "non-domain-service-rule": 43
+      "non-domain-service-rule": 43,
+      "shared-cdn-suffix": 1
     },
     "Microsoft": {
+      "shared-cdn-suffix": 1,
       "non-domain-service-rule": 7
     },
     "SteamCN": {},
@@ -181,7 +183,8 @@
       "non-domain-service-rule": 1
     },
     "China": {
-      "non-domain-service-rule": 40
+      "non-domain-service-rule": 40,
+      "shared-cdn-suffix": 1
     },
     "OpenAI": {
       "shared-or-unreviewed-ai-host": 19,
@@ -205,14 +208,14 @@
   },
   "ad_filtering": {
     "input_domains": 91034,
-    "exact_hosts": 1694,
+    "exact_hosts": 1692,
     "suffix_families": [
       "adnxs.com",
       "googlesyndication.com"
     ],
     "skipped": {
-      "not-an-explicit-reviewed-ad-shape": 89022,
-      "functional-or-live-protection": 315,
+      "not-an-explicit-reviewed-ad-shape": 89021,
+      "functional-or-live-protection": 318,
       "covered-by-reviewed-ad-family": 2,
       "functional-first-label": 1
     }
@@ -269,6 +272,21 @@
       "removed_from": "Google"
     },
     {
+      "matcher": "DOMAIN-SUFFIX,beacons.gvt2.com",
+      "kept": "main",
+      "removed_from": "Google"
+    },
+    {
+      "matcher": "DOMAIN-SUFFIX,beacons2.gvt2.com",
+      "kept": "main",
+      "removed_from": "Google"
+    },
+    {
+      "matcher": "DOMAIN-SUFFIX,beacons3.gvt2.com",
+      "kept": "main",
+      "removed_from": "Google"
+    },
+    {
       "matcher": "DOMAIN-SUFFIX,crashlytics.com",
       "kept": "main",
       "removed_from": "Google"
@@ -284,12 +302,37 @@
       "removed_from": "Google"
     },
     {
+      "matcher": "DOMAIN-SUFFIX,gcp.gvt2.com",
+      "kept": "main",
+      "removed_from": "Google"
+    },
+    {
       "matcher": "DOMAIN-SUFFIX,googlesyndication.com",
       "kept": "ConservativeAds",
       "removed_from": "Google"
     },
     {
       "matcher": "DOMAIN-SUFFIX,recaptcha.net",
+      "kept": "main",
+      "removed_from": "Google"
+    },
+    {
+      "matcher": "DOMAIN-SUFFIX,redirector.gcpcdn.gvt1.com",
+      "kept": "main",
+      "removed_from": "Google"
+    },
+    {
+      "matcher": "DOMAIN-SUFFIX,redirector.gvt1.com",
+      "kept": "main",
+      "removed_from": "Google"
+    },
+    {
+      "matcher": "DOMAIN-SUFFIX,redirector.offline-maps.gvt1.com",
+      "kept": "main",
+      "removed_from": "Google"
+    },
+    {
+      "matcher": "DOMAIN-SUFFIX,redirector.snap.gvt1.com",
       "kept": "main",
       "removed_from": "Google"
     },
@@ -306,11 +349,6 @@
     {
       "matcher": "DOMAIN-SUFFIX,1drv.ms",
       "kept": "OneDrive",
-      "removed_from": "Microsoft"
-    },
-    {
-      "matcher": "DOMAIN-SUFFIX,akadns.net",
-      "kept": "Apple",
       "removed_from": "Microsoft"
     },
     {
@@ -471,11 +509,6 @@
     {
       "matcher": "DOMAIN-SUFFIX,acgvideo.com",
       "kept": "BiliBili",
-      "removed_from": "China"
-    },
-    {
-      "matcher": "DOMAIN-SUFFIX,akadns.net",
-      "kept": "Apple",
       "removed_from": "China"
     },
     {
@@ -1130,21 +1163,21 @@
     }
   ],
   "file_sha256": {
-    "Shadowrocket-Precision.conf": "fc478c4c5ea14163fc7964c0f87a9a1f53993cac7e830160a9278fc1782125fd",
+    "Shadowrocket-Precision.conf": "58ceb431a1811173ef650bca225230c0fe3d9bee45d37a7a1e9044b6d93e801e",
     "lists/YouTube.list": "f05d91e4630e08c5e262f30881c75a503f104ebe3e6a402b994fd66d4d2d01b6",
-    "lists/Google.list": "1366d742a271f82508a1ccb7b1ec3aa1fd4d8e97b4af418503053d651458e047",
+    "lists/Google.list": "3c732a0a1cfb5adab9e2b1b17303815f5abf84d0e308e8af2cadf15e7c2dbdf7",
     "lists/GitHub.list": "e42251e1530d5a2eef8dcdcd4954fb1c29dd9b55d54e70cc09d6bdab8c13a42f",
     "lists/OneDrive.list": "8b5cffa93f614b624a403e812159b596a3172dab5f79dbd143a052f29bac51e6",
     "lists/Bing.list": "abe47150a1122df42997b3d8af00564b38ffd9ea9c5f1f1bb494d22a4268ea9d",
     "lists/AppleProxy.list": "bdafb2ce3fd33f740b871bd9ae388b850e35096b4996273f5ef7fdcf0bf7f7eb",
-    "lists/Apple.list": "072750622b1c82935dcbac0597291b070757b27aaf9743759f7000e1b2b93bc7",
+    "lists/Apple.list": "a83017953d1cb37adc243715778d784389d06dd7c2e10bb0404b66067bcc4d0b",
     "lists/Microsoft.list": "110ee473e37967248f5a46a99434a3ee6f66f7b1aff74ca77740fcd38096cce3",
     "lists/SteamCN.list": "725a6d14789e0465a84cd4aa64213bc7116dcf2e89b4ca48c477e31bf5df740c",
     "lists/Steam.list": "3a7ca50f2ab98639a69fac2e94cf1f02f5071fe76340326f2fb8c8448f44891e",
     "lists/BiliBili.list": "745fcc43407fca55681b2c989ef5673aa9244e1bf3c11a0100b06a4aad3a69bd",
     "lists/iQIYI.list": "8fcf5affaad9303c59617b3c79938005a71d7a783145f778de419c8b2d5d0cc5",
     "lists/Bahamut.list": "f99f169f5ebf24657880188417b5b8d9920d172cc93580a20113a929737b58db",
-    "lists/China.list": "3fd40ca8e41d147912b3f3e506fbc751b35621b8ddc61e687482707a05dbc020",
+    "lists/China.list": "0b8f9a61ce26e4ce2c456b9d3e153ba025e3d02b0fe364d2474a51ff87d43a66",
     "lists/OpenAI.list": "2c4852e1913255e83d28d91c1883b40f5d281c3b6196003244e15c74ca3065be",
     "lists/Douyu.list": "2ac654ba53867fb7f9f53eebba8367f6cafd5c1ea614c263b789bb81d491ae4e",
     "lists/HuYa.list": "082b4e52f4ff360b35f922be6b249945c37eda3a6711d1f3cff036f80a1a036b",
@@ -1155,16 +1188,82 @@
     "lists/ChinaMobile.list": "b9ed6fac991a32cf4f6f9012bb8faf3174eebb5ecf77ad417d434351440c6e9f",
     "lists/ChinaTelecom.list": "ecc6585df3a1fb655554b6f4aaf1f0699311122ec1b1e3cef344a5365bf289ae",
     "lists/ChinaUnicom.list": "555cbdebabd99942d72108a7739275b0ecd88a2199d1090b74003b39e1e47acd",
-    "ads/ConservativeAds.list": "7cf139e5fa704beebf02fa94a34e543933837ad1839af3fb1f2745ae2985d67d"
+    "ads/ConservativeAds.list": "d0e6bf9474574dd008ad79c5384f12219f17c17399befc747ad677bcbdd16423"
   },
   "validation": {
+    "shadowed_domains": [
+      {
+        "host": "ad.cmvideo.cn",
+        "source": "ConservativeAds",
+        "winner": "ChinaMobile",
+        "suffix": "cmvideo.cn",
+        "policy": "📱 运营商服务",
+        "requested": "🛑 拦截广告",
+        "reviewed": true
+      },
+      {
+        "host": "ads.cup.com.cn",
+        "source": "ConservativeAds",
+        "winner": "UnionPay",
+        "suffix": "cup.com.cn",
+        "policy": "💳 国内支付",
+        "requested": "🛑 拦截广告",
+        "reviewed": true
+      },
+      {
+        "host": "cdn-ali.content.steamchina.com",
+        "source": "Steam",
+        "winner": "SteamCN",
+        "suffix": "steamchina.com",
+        "policy": "🎮 Steam 登录/下载",
+        "requested": "🎮 Steam 商店/社区",
+        "reviewed": true
+      },
+      {
+        "host": "cdn-qc.content.steamchina.com",
+        "source": "Steam",
+        "winner": "SteamCN",
+        "suffix": "steamchina.com",
+        "policy": "🎮 Steam 登录/下载",
+        "requested": "🎮 Steam 商店/社区",
+        "reviewed": true
+      },
+      {
+        "host": "cdn-ws.content.steamchina.com",
+        "source": "Steam",
+        "winner": "SteamCN",
+        "suffix": "steamchina.com",
+        "policy": "🎮 Steam 登录/下载",
+        "requested": "🎮 Steam 商店/社区",
+        "reviewed": true
+      },
+      {
+        "host": "steamcommunity-a.akamaihd.net",
+        "source": "China",
+        "winner": "Steam",
+        "suffix": "steamcommunity-a.akamaihd.net",
+        "policy": "🎮 Steam 商店/社区",
+        "requested": "🇨🇳 国内网站",
+        "reviewed": true
+      },
+      {
+        "host": "weixin.com",
+        "source": "China",
+        "winner": "WeChat",
+        "suffix": "weixin.com",
+        "policy": "💬 国内通讯",
+        "requested": "🇨🇳 国内网站",
+        "reviewed": true
+      }
+    ],
+    "module_hosts_checked": 226,
     "groups": 29,
-    "main_rules": 155,
+    "main_rules": 163,
     "remote_resources": 25,
     "expanded_exact_duplicate_matchers": 0,
-    "route_cases_passed": 112,
-    "functional_hosts_protected": 28,
-    "synthetic_update_protection_cases_passed": 28,
+    "route_cases_passed": 128,
+    "functional_hosts_protected": 29,
+    "synthetic_update_protection_cases_passed": 29,
     "cases": [
       {
         "host": "localhost",
@@ -2293,6 +2392,166 @@
           "policy": "🐟 漏网之鱼",
           "origin": "main",
           "match": "FINAL"
+        },
+        "pass": true
+      },
+      {
+        "host": "beacons.gvt2.com",
+        "expected": "🔎 Google",
+        "actual": {
+          "policy": "🔎 Google",
+          "origin": "main",
+          "match": "DOMAIN-SUFFIX,beacons.gvt2.com"
+        },
+        "pass": true
+      },
+      {
+        "host": "beacons2.gvt2.com",
+        "expected": "🔎 Google",
+        "actual": {
+          "policy": "🔎 Google",
+          "origin": "main",
+          "match": "DOMAIN-SUFFIX,beacons2.gvt2.com"
+        },
+        "pass": true
+      },
+      {
+        "host": "beacons3.gvt2.com",
+        "expected": "🔎 Google",
+        "actual": {
+          "policy": "🔎 Google",
+          "origin": "main",
+          "match": "DOMAIN-SUFFIX,beacons3.gvt2.com"
+        },
+        "pass": true
+      },
+      {
+        "host": "gcp.gvt2.com",
+        "expected": "🔎 Google",
+        "actual": {
+          "policy": "🔎 Google",
+          "origin": "main",
+          "match": "DOMAIN-SUFFIX,gcp.gvt2.com"
+        },
+        "pass": true
+      },
+      {
+        "host": "redirector.gcpcdn.gvt1.com",
+        "expected": "🔎 Google",
+        "actual": {
+          "policy": "🔎 Google",
+          "origin": "main",
+          "match": "DOMAIN-SUFFIX,redirector.gcpcdn.gvt1.com"
+        },
+        "pass": true
+      },
+      {
+        "host": "redirector.gvt1.com",
+        "expected": "🔎 Google",
+        "actual": {
+          "policy": "🔎 Google",
+          "origin": "main",
+          "match": "DOMAIN-SUFFIX,redirector.gvt1.com"
+        },
+        "pass": true
+      },
+      {
+        "host": "redirector.offline-maps.gvt1.com",
+        "expected": "🔎 Google",
+        "actual": {
+          "policy": "🔎 Google",
+          "origin": "main",
+          "match": "DOMAIN-SUFFIX,redirector.offline-maps.gvt1.com"
+        },
+        "pass": true
+      },
+      {
+        "host": "redirector.snap.gvt1.com",
+        "expected": "🔎 Google",
+        "actual": {
+          "policy": "🔎 Google",
+          "origin": "main",
+          "match": "DOMAIN-SUFFIX,redirector.snap.gvt1.com"
+        },
+        "pass": true
+      },
+      {
+        "host": "ad.12306.cn",
+        "expected": "🇨🇳 国内网站",
+        "actual": {
+          "policy": "🇨🇳 国内网站",
+          "origin": "China",
+          "match": "DOMAIN-SUFFIX,cn"
+        },
+        "pass": true
+      },
+      {
+        "host": "avatars.githubusercontent.com",
+        "expected": "🐙 GitHub",
+        "actual": {
+          "policy": "🐙 GitHub",
+          "origin": "GitHub",
+          "match": "DOMAIN-SUFFIX,githubusercontent.com"
+        },
+        "pass": true
+      },
+      {
+        "host": "objects.githubusercontent.com",
+        "expected": "🐙 GitHub",
+        "actual": {
+          "policy": "🐙 GitHub",
+          "origin": "GitHub",
+          "match": "DOMAIN-SUFFIX,githubusercontent.com"
+        },
+        "pass": true
+      },
+      {
+        "host": "wx.gtimg.com",
+        "expected": "💬 国内通讯",
+        "actual": {
+          "policy": "💬 国内通讯",
+          "origin": "WeChat",
+          "match": "DOMAIN-SUFFIX,wx.gtimg.com"
+        },
+        "pass": true
+      },
+      {
+        "host": "lbs.gtimg.com",
+        "expected": "💬 国内通讯",
+        "actual": {
+          "policy": "💬 国内通讯",
+          "origin": "WeChat",
+          "match": "DOMAIN-SUFFIX,lbs.gtimg.com"
+        },
+        "pass": true
+      },
+      {
+        "host": "apple.com.akadns.net",
+        "expected": "🍎 Apple",
+        "actual": {
+          "policy": "🍎 Apple",
+          "origin": "Apple",
+          "match": "DOMAIN-SUFFIX,apple.com.akadns.net"
+        },
+        "pass": true
+      },
+      {
+        "host": "cdn.example.akadns.net",
+        "expected": "🐟 漏网之鱼",
+        "actual": {
+          "policy": "🐟 漏网之鱼",
+          "origin": "main",
+          "match": "FINAL"
+        },
+        "pass": true
+      },
+      {
+        "host": "cache.gvt1.com",
+        "expected": "▶️ YouTube",
+        "actual": {
+          "policy": "▶️ YouTube",
+          "origin": "YouTube",
+          "match": "DOMAIN-SUFFIX,gvt1.com"
         },
         "pass": true
       }

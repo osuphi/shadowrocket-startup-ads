@@ -1,13 +1,13 @@
 {
-  "revision": "2026-12-13.1",
+  "revision": "2026-12-13.2",
   "summary": {
-    "catalog_apps": 77,
+    "catalog_apps": 78,
     "categories": 8,
-    "with_configured_rules": 60,
+    "with_configured_rules": 61,
     "pending_catalog_apps": 17,
-    "all_selected_app_labels": 144,
+    "all_selected_app_labels": 145,
     "app_versions_device_tested": 0,
-    "new_or_unadopted_startup_candidates": 44
+    "new_or_unadopted_startup_candidates": 42
   },
   "apps": [
     {
@@ -208,7 +208,7 @@
       "source_apps": [
         "QQ音乐"
       ],
-      "scope_note": "",
+      "scope_note": "只匹配 y.gtimg.cn 上的开屏素材目录，不匹配任意域名或 IP。",
       "partial": false,
       "state": "已有针对性规则",
       "active_rule_count": 1,
@@ -388,7 +388,7 @@
       "source_apps": [
         "什么值得买"
       ],
-      "scope_note": "",
+      "scope_note": "仅在成功响应中移除 data.splash，保留其他字段。",
       "partial": false,
       "state": "已有针对性规则",
       "active_rule_count": 1,
@@ -496,7 +496,7 @@
       "source_apps": [
         "瑞幸咖啡"
       ],
-      "scope_note": "",
+      "scope_note": "仅在成功响应中移除 data.ad，保留其他字段。",
       "partial": false,
       "state": "已有针对性规则",
       "active_rule_count": 1,
@@ -934,21 +934,21 @@
       "state": "已有针对性规则",
       "active_rule_count": 1,
       "device_tested": false
+    },
+    {
+      "app": "CSDN",
+      "category": "资讯阅读",
+      "source_apps": [
+        "CSDN"
+      ],
+      "scope_note": "仅处理两个开屏广告接口，保留文章、推荐和设置请求。",
+      "partial": true,
+      "state": "部分广告接口",
+      "active_rule_count": 2,
+      "device_tested": false
     }
   ],
   "review_candidates": [
-    {
-      "app": "CSDN",
-      "section": "URL Rewrite",
-      "declaration_preview": "^https?:\\/\\/app-gw\\.csdn\\.net\\/silkroad-api\\/api\\/v\\d\\/assemble\\/list\\/pub\\/channel\\/app_open_screen_ad - reject",
-      "status": "发现候选，不代表已启用或实测"
-    },
-    {
-      "app": "CSDN",
-      "section": "URL Rewrite",
-      "declaration_preview": "^https?:\\/\\/gw\\.csdn\\.net\\/cms-app\\/v\\d+\\/home_page\\/open_advertisement - reject",
-      "status": "发现候选，不代表已启用或实测"
-    },
     {
       "app": "航旅纵横",
       "section": "URL Rewrite",
