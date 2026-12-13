@@ -1,4 +1,4 @@
-"""Filter public lists as data. Extra editions add exact hosts to the checked base."""
+"""Filter public lists as data. Preserve the checked base and service routes."""
 import hashlib
 import json
 from pathlib import Path
@@ -10,7 +10,7 @@ HERE = Path(__file__).resolve().parent
 FEEDS = routing.FILTER_URLS
 LABELS = {'easylist': 'EasyList', 'china': 'EasyList China',
           'lowe': 'Peter Lowe', 'chengfeng': '乘风'}
-MINIMUM = {'easylist': 15000, 'china': 1500, 'lowe': 1000, 'chengfeng': 15}
+MINIMUM = {'easylist': 25000, 'china': 2800, 'lowe': 1750, 'chengfeng': 15}
 CONFIRM_ONLY = {'lowe', 'chengfeng'}
 ABP = re.compile(r'^\|\|([a-z0-9.-]+)\^$')
 EXCEPTION = re.compile(r'^@@(?:\|\||\|?https?://)(?:\*\.)?([a-z0-9.-]+)')
@@ -20,6 +20,15 @@ AD = re.compile(r'(?:ads?|adservers?|adserv(?:ices?)?|adcdn|advertising|adclick|
                 r'adpush|advertisement|adx|advert|adsense|ad-api|ad-delivery|admedia|adtracking|'
                 r'adtrack|adstats|adbanner|adshow|adfeed|adroll|adverts|adv)\d*')
 TRACKER = re.compile(r'(?:analytics|tracking|pixel|beacon|tracker|trackingpixel|sbeacon)\d*')
+# These safeguards apply only to additions. Never infer an entire ad network
+# from the spelling or label count of a host.
+FUNCTIONAL = frozenset('login auth oauth sso accounts account payment pay checkout api captcha push '
+                       'mail smtp imap dns ns ocsp crl download upload update updates cdn www '
+                       'secure passport session gateway static assets sdk support'.split())
+SHARED_ROOTS = {'cloudfront.net', 'amazonaws.com', 'azureedge.net', 'cloudflare.com',
+                'github.io', 'pages.dev', 'workers.dev', 'appspot.com', 'alicdn.com',
+                'aliyuncs.com', 'akamaized.net', 'akamaihd.net', 'fastly.net', 'vercel.app'}
+REGISTRY = re.compile(r'(?:co|com|net|org|edu|gov|ac|or|ne|go|mil|gob)\.[a-z]{2}')
 EDITIONS = ('Balanced', 'Enhanced')
 
 
@@ -62,15 +71,19 @@ def parse(key, text):
 
 
 def kind(host):
-    first, _, rest = host.partition('.')
-    if '.' not in rest or re.fullmatch(r'(?:co|com|net|org|edu|gov|ac)\.[a-z]+', rest):
+    if (not domain(host) or host.endswith(('.local', '.lan', '.internal', '.onion', '.arpa', '.localhost'))
+            or host in SHARED_ROOTS or REGISTRY.fullmatch(host)):
         return None
-    if AD.fullmatch(first) and domain(host):
-        return 'ad'
-    if TRACKER.fullmatch(first) and domain(host):
+    labels = host.split('.')
+    if any(label.rstrip('0123456789') in FUNCTIONAL for label in labels[:-1]):
+        return None
+    if TRACKER.fullmatch(labels[0]):
         return 'tracker'
-    return None
-    return None
+    # A generic label such as "ads" at the registration level is not
+    # sufficient evidence for a HaGeZi-only addition.
+    if len(labels) >= 3 and AD.fullmatch(labels[0]) and not REGISTRY.fullmatch(host.partition('.')[2]):
+        return 'ad'
+    return 'other'
 
 
 def snapshot(key, text):
@@ -88,16 +101,17 @@ def snapshot(key, text):
         if not count or int(count[1]) != rows:
             raise routing.SourceError('Peter Lowe entry count mismatch')
     # Only store evidence that the selector can use, never arbitrary ABP text.
-    names = {h for h in hits if kind(h)}
+    names = hits
     if key in ('easylist', 'china') and len(veto) < 100:
         raise routing.SourceError('Missing filter exceptions')
-    if not names:
-        raise routing.SourceError('No recognized candidate hosts')
+    exception_parents = set()
     if key in CONFIRM_ONLY:
         names = {digest(h) for h in names}
+        exception_parents = {digest(p) for h in veto for p in suffixes(h) if p != h}
         veto = {digest(h) for h in veto}
     return json.dumps(dict(url=FEEDS[key], source_sha256=digest(text), entries=len(hits),
-                           names=sorted(names), exceptions=sorted(veto)), indent=2) + '\n'
+                           names=sorted(names), exceptions=sorted(veto),
+                           exception_parents=sorted(exception_parents)), indent=2) + '\n'
 
 
 def download(key):
@@ -111,39 +125,60 @@ def suffixes(host):
     return ('.'.join(parts[i:]) for i in range(len(parts) - 1))
 
 
-def select(data, blocked, protected, hashed_exceptions=()):
+def select(data, blocked, protected, hashed_exceptions=(), labels=()):
     balanced, enhanced = {}, {}
-    for host in sorted(data['hagezi'] | data['easylist'] | data['china']):
+    filters = data['easylist'] | data['china']
+    labels = set(labels)
+    for host in sorted(data['hagezi'] | filters):
+        if host in blocked or (labels and any(part.rstrip('0123456789') in labels for part in host.split('.'))):
+            continue
         category = kind(host)
-        if not category or host in blocked:
+        if not category:
+            continue
+        key = digest(host)
+        sources = [k for k in ('hagezi', 'easylist', 'china') if host in data[k]]
+        sources.extend(k for k in sorted(CONFIRM_ONLY) if key in data[k])
+        families = {'easylist' if k == 'china' else k for k in sources}
+        consensus = len(families) >= 2
+        # HaGeZi also lists non-ad telemetry. Keep its single-source gate,
+        # and require corroboration for explicitly named tracking endpoints.
+        if not consensus and (category == 'tracker' or (host not in filters and category != 'ad')):
             continue
         if any(s in protected or digest(s) in hashed_exceptions for s in suffixes(host)):
             continue
-        sources = [k for k in ('hagezi', 'easylist', 'china') if host in data[k]]
-        sources.extend(k for k in sorted(CONFIRM_ONLY) if digest(host) in data[k])
-        families = {'easylist' if k == 'china' else k for k in sources}
-        if len(families) >= 2 and category == 'ad':
+        if consensus and category != 'tracker':
             balanced[host] = sources
-        if category == 'ad' or len(families) >= 2:
-            enhanced[host] = sources
+        enhanced[host] = sources
     return balanced, enhanced
+
+
+def safe_suffixes(balanced, reviewed, excluded, hashed_parents):
+    # Only a manually reviewed root with an unconditional ABP rule and
+    # consensus can cover subdomains. A single child exception vetoes expansion.
+    return {root for root in reviewed if root in balanced
+            and {'easylist', 'china'}.intersection(balanced[root])
+            and {'hagezi', *CONFIRM_ONLY}.intersection(balanced[root])
+            and digest(root) not in hashed_parents
+            and not any(routing.inside(h, root) for h in excluded)}
 
 
 def decode(key, text, previous_count=0):
     try:
         data = json.loads(text)
         names, exceptions = data['names'], data['exceptions']
+        parents = data['exception_parents']
         if (data['url'] != FEEDS[key] or data['entries'] < MINIMUM[key]
-                or not names or len(names) * 2 < previous_count
-                or not isinstance(names, list) or not isinstance(exceptions, list)
-                or not all(isinstance(h, str) for h in names + exceptions)
+                or not all(isinstance(seq, list) for seq in (names, exceptions, parents))
+                or len(set(names)) != data['entries'] or len(names) != data['entries']
+                or len(names) * 2 < previous_count
+                or not all(isinstance(h, str) for h in names + exceptions + parents)
                 or not re.fullmatch('[a-f0-9]{64}', data['source_sha256'])
                 or (key in ('easylist', 'china') and len(exceptions) < 100)):
             raise ValueError
         if key in CONFIRM_ONLY:
-            if not all(re.fullmatch('[a-f0-9]{64}', h) for h in names + exceptions):
+            if not all(re.fullmatch('[a-f0-9]{64}', h) for h in names + exceptions + parents):
                 raise ValueError
-        elif not all(kind(h) for h in names) or not all(domain(h) for h in exceptions):
+        elif parents or not all(domain(h) for h in names + exceptions):
             raise ValueError
         return data
     except (KeyError, TypeError, ValueError) as error:
@@ -157,24 +192,33 @@ def additions(config, lists, policy, module_hosts, raw_ads, feeds):
     protected.update(policy['extra_ad_exceptions'])
     # Keep all explicit services, exact destinations and existing ad families.
     # China is the final geographic fallback; its broad suffixes include .cn.
+    geographic = set()
     for atom, _, origin in routing.expand(config, lists):
         if atom[0] == 'DOMAIN':
             blocked.add(atom[1])
-        elif atom[0] == 'DOMAIN-SUFFIX' and origin != 'China':
-            protected.add(atom[1])
-    hashed = set()
-    data = {'hagezi': {h for h in raw_ads.splitlines() if kind(h)}}
+        elif atom[0] == 'DOMAIN-SUFFIX':
+            (geographic if origin == 'China' else protected).add(atom[1])
+    hashed, parents = set(), set()
+    data = {'hagezi': {h.strip().lower() for h in raw_ads.splitlines()
+                       if h.strip() and not h.lstrip().startswith(('#', '!'))}}
     for name, item in feeds.items():
         data[name] = set(item['names'])
         (hashed if name in CONFIRM_ONLY else protected).update(item['exceptions'])
-    result = select(data, blocked, protected, hashed)
-    # Apply functional-label exclusions only to the candidates, never modify the base.
-    labels = set(policy['ad_protected_first_labels'])
-    for entries in result:
-        for host in list(entries):
-            if set(host.split('.')) & labels:
-                del entries[host]
-    return result
+        parents.update(item['exception_parents'])
+    balanced, enhanced = select(data, blocked | geographic, protected, hashed,
+                                policy['ad_protected_first_labels'])
+    reviewed = set(policy['reviewed_ad_suffixes'])
+    excluded = blocked | geographic | protected
+    # A known functional child in the inputs must also prevent promotion.
+    for source in ('hagezi', 'easylist', 'china'):
+        excluded.update(h for h in data[source] if h not in enhanced)
+    promoted = safe_suffixes(balanced, reviewed, excluded, parents)
+    if promoted:
+        for h in list(enhanced):
+            if any(h.endswith('.' + root) for root in promoted):
+                enhanced.pop(h)
+                balanced.pop(h, None)
+    return (balanced, enhanced), promoted
 
 
 def build(folder, repo, module_hosts, raw_ads, feeds):
@@ -183,7 +227,7 @@ def build(folder, repo, module_hosts, raw_ads, feeds):
     lists = {name: routing.parse_bm7((folder / 'lists' / (name + '.list')).read_text(encoding='utf8'))
              for name in routing.SOURCES}
     base = routing.parse_bm7((folder / 'ads/ConservativeAds.list').read_text(encoding='utf8'))
-    versions = additions(config, {**lists, 'ConservativeAds': base}, policy, module_hosts, raw_ads, feeds)
+    versions, promoted = additions(config, {**lists, 'ConservativeAds': base}, policy, module_hosts, raw_ads, feeds)
     if not versions[0].keys() < versions[1].keys() or not versions[0]:
         raise ValueError('Expected distinct and strictly nested ad profiles')
     report = {'Conservative': {'rules': len(base)}}
@@ -194,11 +238,11 @@ def build(folder, repo, module_hosts, raw_ads, feeds):
                    .replace('ConservativeAds.list', name + '.list')
                    .replace('compatibility-first routing', edition + ' routing')
                    .replace('conservative exact-endpoint subset of HaGeZi Multi LIGHT, not the complete list.',
-                            'verified base plus exact hosts. See routing/Profiles.json.')
+                            'verified base plus exact hosts and reviewed ad networks. See routing/Profiles.json.')
                    .replace('# Conservative ad endpoints;', '# ' + edition + ' ad endpoints;'))
         if variant.count('/' + filename) != 1 or variant.count('/' + name + '.list') != 1:
             raise ValueError('Wrong update URL or ad list for ' + edition)
-        atoms = base + [('DOMAIN', h) for h in entries]
+        atoms = base + [('DOMAIN-SUFFIX' if h in promoted else 'DOMAIN', h) for h in entries]
         validation = routing.validate(variant, {**lists, name: atoms}, policy, repo, module_hosts, name)
         content = '\n'.join([
             '# Precision v3 / ' + edition + ' / GPL-3.0',
@@ -211,6 +255,10 @@ def build(folder, repo, module_hosts, raw_ads, feeds):
                                route_cases_passed=validation['route_cases_passed'],
                                module_hosts_checked=validation['module_hosts_checked'],
                                functional_hosts_protected=validation['functional_hosts_protected'],
-                               added=entries)
-    (folder / 'Profiles.json').write_bytes((json.dumps(report, indent=2) + '\n').encode())
+                               suffixes=sorted(promoted), added=entries)
+    # Keep one evidence record per line for small, readable daily diffs.
+    output = json.dumps(report, indent=2)
+    output = re.sub(r'\[\s+("[a-z]+"(?:,\s+"[a-z]+")*)\s+\]',
+                    lambda m: '[' + ' '.join(m[1].split()) + ']', output)
+    (folder / 'Profiles.json').write_bytes((output + '\n').encode())
     return report

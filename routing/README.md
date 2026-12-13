@@ -51,12 +51,14 @@ https://raw.githubusercontent.com/osuphi/shadowrocket-startup-ads/main/routing/S
 | [Peter Lowe](https://pgl.yoyo.org/adservers/) | 使用 hosts 格式，按完整主机名交叉核对。 |
 | [乘风](https://github.com/xinggsf/Adblock-Plus-Rule) | 核对不带条件的域名规则。只接收明确的主机，不把网页路径或脚本转为整域拦截。 |
 
-补充名单由 `ad_profiles.py` 独立生成，所有新增规则均为精确的 `DOMAIN`。候选必须来自 HaGeZi、EasyList 或 EasyList China。Peter Lowe 和乘风只提供交叉核对，快照保存候选与例外主机的 SHA-256，不保存原文。每个来源单独检查、保存和回退。计数为筛选后的候选数，各来源会有重叠，不能相加当作实际拦截数。
+补充名单由 `ad_profiles.py` 独立生成。候选来自 HaGeZi、EasyList 或 EasyList China。Peter Lowe 和乘风仅作交叉核对，快照只保存主机、例外及例外上级域名的 SHA-256。每个来源单独校验、保存和回退。源计数有重叠，不能直接相加。
 
-- 均衡版要求明确的广告主机名且至少两组来源支持。不同名单可能共享上游，票数仅用于筛选。
-- 增强版对明确的广告主机允许单组来源，对跟踪主机仍要求至少两组。两个版本均跳过模块使用的主机、正常请求样例、功能保护范围、已分组业务域名和可识别的上游例外。国内地理兜底后缀仍可被更具体的广告主机命中。
+- **均衡版**要求至少两组来源同时列出同一个完整域名。EasyList 与 EasyList China 合计一组。独立域名和随机名称都可入选，无需以 `ads` 开头。名称明确指向跟踪的主机留给增强版。不同名单可能共享上游。
+- **增强版**包含均衡版，并接受 EasyList 系列中无条件的完整域名规则，如 `||example.org^`。只有 HaGeZi 命中的主机仍须具有明确的广告端点特征。名称明确指向跟踪的主机至少需要两组来源。带路径、资源类型、第三方条件的 EasyList 规则不会变成整站拦截。
+- 新增规则默认用 `DOMAIN` 精确匹配。例如拦截 `example.org` 不会连带拦截 `www.example.org`。只有 `policy.json` 中人工列出的 `reviewed_ad_suffixes` 同时通过均衡版筛选、具备 EasyList 系列的无条件规则，且没有已知受保护的子域，才使用 `DOMAIN-SUFFIX`。一旦出现子域例外，就取消后缀覆盖，重新逐个主机筛选。
+- 两个版本均跳过模块所需主机、正常请求样例、登录和支付等功能端点、已分组业务域名和可识别的上游例外。国内地理兜底后缀仍可被更具体的广告主机命中。
 - 需要额外保护时，在 `policy.json` 的 `extra_ad_exceptions` 中记录域名和原因。该名单只限制新增规则。若兼容版本身误拦，需修改 `protected_suffixes` 并增加回归样例。
-- [Profiles.json](Profiles.json) 的 `added` 列出相对兼容版增加的域名及来源。开屏模块、MITM 范围、DNS 和节点设置不会随版本切换而由本项目扩大。
+- [Profiles.json](Profiles.json) 的 `added` 列出相对兼容版增加的域名及来源，`suffixes` 列出其中启用后缀匹配的域名。开屏模块、MITM 范围、DNS 和节点设置不会随版本切换而由本项目扩大。
 
 EasyList 与 EasyList China 的过滤数据来自 The EasyList authors (https://easylist.to/) 及 EasyList China 贡献者，按原始文件标明的[许可](https://easylist.to/pages/licence.html)选择 [GPL v3](ads/LICENSE)。本项目将公开文本筛选、去重并转换为 Shadowrocket 规则。Peter Lowe 与 xinggsf 为交叉核对来源。订阅地址及原始输入的 SHA-256 见仓库根目录 `snapshots` 中各来源的 JSON。
 

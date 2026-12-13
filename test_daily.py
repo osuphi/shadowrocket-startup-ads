@@ -170,7 +170,13 @@ class DailyTests(unittest.TestCase):
         compatible = names('Conservative')
         balanced, enhanced = names('Balanced'), names('Enhanced')
         self.assertTrue(compatible < balanced < enhanced)
-        self.assertTrue(all(atom[0] == 'DOMAIN' for atom in enhanced - compatible))
+        reviewed = set(json.loads((ROOT / 'routing/policy.json').read_bytes())['reviewed_ad_suffixes'])
+        promoted = {host for kind, host in enhanced - compatible if kind == 'DOMAIN-SUFFIX'}
+        self.assertLessEqual(promoted, reviewed)
+        self.assertTrue(all(kind == 'DOMAIN' or host in promoted for kind, host in enhanced - compatible))
+        for host in promoted:
+            self.assertIn(('DOMAIN-SUFFIX', host), balanced)
+            self.assertFalse(any(h.endswith('.' + host) for _, h in enhanced))
         for edition in ('Balanced', 'Enhanced'):
             config = (folder / f'Shadowrocket-{edition}.conf').read_text(encoding='utf8')
             self.assertIn(f'update-url = https://raw.githubusercontent.com/{REPO}/main/routing/Shadowrocket-{edition}.conf', config)

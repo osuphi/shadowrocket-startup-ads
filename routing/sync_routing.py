@@ -403,19 +403,26 @@ def validate(config, lists, policy, repo, module_hosts=(), ads_name='Conservativ
     assert len(urls) == len(set(urls))
     assert len(urls) == len(lists)
     records = expand(config, lists)
+    # Skip only exact matches that cannot match any probe. Preserve the
+    # relative order of all suffixes, CIDRs, fallback and relevant hosts.
+    probes = set(module_hosts) | set(policy['protected_test_hosts'])
+    probes.update(entry['host'] for entry in policy['test_cases'])
+    probes = {h.lower().rstrip('.') for h in probes}
+    probe_records = [row for row in records if row[0][0] != 'DOMAIN' or row[0][1] in probes]
     for host in sorted(module_hosts):
-        match = route(records, host)
+        match = route(probe_records, host)
         if match['origin'] == ads_name or match['policy'] in ('REJECT', '🛑 拦截广告'):
             raise ValueError('Whole-host block overrides a protected module request: ' + host)
     matcher_keys = [atom[:2] for atom, _, _ in records if atom[0] != 'FINAL']
     assert len(matcher_keys) == len(set(matcher_keys)), 'Duplicate expanded exact matcher'
     cases = []
     for entry in policy['test_cases']:
-        actual = route(records, entry['host'], **entry.get('context', {}))
+        actual = route(probe_records, entry['host'], **entry.get('context', {}))
         if actual['policy'] != entry['expected']:
             raise ValueError('Route mismatch: ' + entry['host'] + ': ' + str(actual))
         cases.append({**entry, 'actual': actual, 'pass': True})
-    ad_records = [(atom, 'REJECT', 'ads') for atom in lists[ads_name]] + [(('FINAL',), 'PASS', 'fallback')]
+    ad_records = [(atom, 'REJECT', 'ads') for atom in lists[ads_name]
+                  if atom[0] != 'DOMAIN' or atom[1] in probes] + [(('FINAL',), 'PASS', 'fallback')]
     for host in policy['protected_test_hosts']:
         assert route(ad_records, host)['policy'] == 'PASS', 'Protected host blocked: ' + host
     # Update simulation: newly listed functional hosts must still be excluded by the builder.
