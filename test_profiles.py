@@ -26,9 +26,56 @@ example.com##.ad
         hits, _ = ads.parse('lowe', '127.0.0.1 ads.publisher.org\n0.0.0.0 tracker.invalid.com')
         self.assertEqual(hits, {'ads.publisher.org', 'tracker.invalid.com'})
 
-    def test_non_ad_names_and_country_registrations(self):
-        for host in ('ad4.com.cn', 'ads.co.uk', 'ad.com', 'address.example.com', 'ads.local', 'ads.0.1'):
-            self.assertIsNone(ads.kind(host))
+    def test_opaque_names_and_country_registrations(self):
+        supported = {'opaque.net', 'ad4.com.cn', 'ads.co.uk', 'xyz.site.example'}
+        singles = {'single.net', 'tracking.one.net', 'ads.publisher.org'}
+        unsafe = {'login.example.org', 'ads.local', 'ads.0.1', 'co.uk', 'com.cn',
+                  'cloudfront.net', 'login.ads.example.net', 'pay.example.net',
+                  'static.shared.example', 'api2.example.net'}
+        data = {key: set() for key in ads.FEEDS}
+        data.update(easylist=supported | unsafe | {'single.net', 'tracking.one.net'},
+                    china={'single.net'}, hagezi=supported | unsafe | {'address.example.com', 'ads.publisher.org'})
+        balanced, enhanced = ads.select(data, set(), set())
+        self.assertEqual(set(balanced), supported)
+        self.assertEqual(set(enhanced), supported | (singles - {'tracking.one.net'}))
+
+    def test_suffix_requires_review_consensus_and_no_protected_descendant(self):
+        root = 'popads.net'
+        entries = {root: ['hagezi', 'easylist'], 'unreviewed.net': ['hagezi', 'easylist']}
+        def accepted(protected=(), hashed=()):
+            return ads.safe_suffixes(entries, {root}, protected, hashed)
+        self.assertEqual(accepted(), {root})
+        self.assertEqual(accepted({'help.popads.net'}), set())
+        self.assertEqual(accepted({'notpopads.net'}), {root})
+        self.assertEqual(accepted(hashed={ads.digest(root)}), set())
+        entries[root] = ['easylist', 'china']
+        self.assertEqual(accepted(), set())
+        entries[root] = ['hagezi', 'lowe']
+        self.assertEqual(accepted(), set())
+
+    def test_suffix_and_exact_additions_respect_all_service_routes_and_exceptions(self):
+        config = """[Rule]
+RULE-SET,https://example.org/Service.list,PROXY
+RULE-SET,https://example.org/China.list,DIRECT
+FINAL,PROXY"""
+        lists = {'Service': [('DOMAIN-SUFFIX', 'service.net'), ('DOMAIN', 'keep.business.net')],
+                 'China': [('DOMAIN-SUFFIX', 'cn')]}
+        policy = dict(protected_test_hosts=[], test_cases=[], protected_suffixes=[],
+                      excluded_shared_suffixes=[], extra_ad_exceptions=[], ad_protected_first_labels=['msg'],
+                      reviewed_ad_suffixes=['business.net', 'popads.net', 'popcash.net', 'ad-delivery.net'])
+        candidates = ['business.net', 'popads.net', 'popcash.net', 'ad-delivery.net', 'a.popads.net',
+                      'shop.service.net', 'keep.business.net', 'msg1.example.org', 'creative.cn']
+        feeds = {k: dict(names=[], exceptions=[], exception_parents=[]) for k in ads.FEEDS}
+        feeds['easylist']['names'] = candidates
+        feeds['china']['exceptions'] = ['allow.popcash.net']
+        feeds['chengfeng']['exception_parents'] = [ads.digest('ad-delivery.net')]
+        def build(hosts):
+            return ads.additions(config, lists, policy, hosts, '\n'.join(candidates), feeds)
+        (balanced, enhanced), promoted = build(set())
+        self.assertEqual(promoted, {'popads.net'})
+        self.assertEqual(set(balanced), {'business.net', 'popads.net', 'popcash.net', 'ad-delivery.net', 'creative.cn'})
+        self.assertEqual(balanced, enhanced)
+        self.assertFalse(build({'module.popads.net'})[1])
 
     def test_reject_incomplete_or_wrong_source(self):
         for key in ads.FEEDS:

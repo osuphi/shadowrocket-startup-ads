@@ -1065,5 +1065,11 @@
     "qq.com": "保护通讯、登录和支付服务",
     "jd.com": "保护京东启动响应与购物流程",
     "taobao.com": "保护淘宝启动响应与购物流程"
-  }
+  },
+  "reviewed_ad_suffixes": [
+    "ad-delivery.net",
+    "popads.net",
+    "popcash.net",
+    "propellerads.com"
+  ]
 }

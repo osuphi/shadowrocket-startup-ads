@@ -7,8 +7,10 @@
 | 版本 | 广告过滤方式 | Shadowrocket 远程配置 | FlClash 扩展脚本 |
 | --- | --- | --- | --- |
 | 兼容版 | 原有 HaGeZi 精选名单，优先保证正常使用 | [复制配置链接](https://raw.githubusercontent.com/osuphi/shadowrocket-startup-ads/main/routing/Shadowrocket-Precision.conf) | [下载脚本](https://raw.githubusercontent.com/osuphi/shadowrocket-startup-ads/main/desktop/Desktop-Routing.js) |
-| 均衡版 | 在兼容版基础上，增加至少两组来源同时收录的明确广告主机 | [复制配置链接](https://raw.githubusercontent.com/osuphi/shadowrocket-startup-ads/main/routing/Shadowrocket-Balanced.conf) | [下载脚本](https://raw.githubusercontent.com/osuphi/shadowrocket-startup-ads/main/desktop/Desktop-Routing-Balanced.js) |
-| 增强版 | 包含均衡版，另加特征明确的单源广告主机和多源确认的跟踪主机，误拦风险较高 | [复制配置链接](https://raw.githubusercontent.com/osuphi/shadowrocket-startup-ads/main/routing/Shadowrocket-Enhanced.conf) | [下载脚本](https://raw.githubusercontent.com/osuphi/shadowrocket-startup-ads/main/desktop/Desktop-Routing-Enhanced.js) |
+| 均衡版 | 在兼容版基础上，增加至少两组来源同时收录的域名，包括没有广告前缀的独立域名 | [复制配置链接](https://raw.githubusercontent.com/osuphi/shadowrocket-startup-ads/main/routing/Shadowrocket-Balanced.conf) | [下载脚本](https://raw.githubusercontent.com/osuphi/shadowrocket-startup-ads/main/desktop/Desktop-Routing-Balanced.js) |
+| 增强版 | 包含均衡版，扩大到 EasyList 系列单源域名、明确的广告端点和多源确认的跟踪主机，误拦风险较高 | [复制配置链接](https://raw.githubusercontent.com/osuphi/shadowrocket-startup-ads/main/routing/Shadowrocket-Enhanced.conf) | [下载脚本](https://raw.githubusercontent.com/osuphi/shadowrocket-startup-ads/main/desktop/Desktop-Routing-Enhanced.js) |
+
+每日规则数见 [SyncStatus.json](SyncStatus.json) 的 `ads.profiles`。建议先用均衡版。若登录、支付或播放异常，可切回兼容版对照。规则数不代表实际拦截率。
 
 **iPhone** 在「配置」中添加表内一个远程地址并启用。如果需要去开屏广告，三个版本都可以单独安装同一份 [StartupAds.module](https://raw.githubusercontent.com/osuphi/shadowrocket-startup-ads/main/StartupAds.module)。切换版本时请核对本地扩展配置、解密和模块状态。详见[手机分流说明](routing/README.md)。
 
