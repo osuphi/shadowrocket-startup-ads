@@ -2,18 +2,24 @@
 
 ## 下载与导入
 
-按设备和用途选择链接。三个文件都有各自的导入入口。已有节点订阅继续在原客户端使用。
+三个版本共用同一套业务分流、策略组和开屏模块。每台设备选一个分流版本即可。已有订阅地址保持兼容版，切换版本时无需更换节点订阅。
 
-| 设备和用途 | 下载地址 | 导入入口 | 自动更新范围 |
+| 版本 | 广告过滤方式 | Shadowrocket 远程配置 | FlClash 扩展脚本 |
 | --- | --- | --- | --- |
-| iPhone · Shadowrocket 主分流 | [Shadowrocket-Precision.conf](https://raw.githubusercontent.com/osuphi/shadowrocket-startup-ads/main/routing/Shadowrocket-Precision.conf) | 在「配置」页添加远程配置，下载后点「使用配置」 | 在「设置 → 配置」开启自动后台更新后，刷新远程 `.conf` 及其引用的 `.list` 规则。详见[手机分流说明](routing/README.md)。 |
-| iPhone · Shadowrocket 开屏去广告 | [StartupAds.module](https://raw.githubusercontent.com/osuphi/shadowrocket-startup-ads/main/StartupAds.module) | 在「配置 → 模块 → +」粘贴链接并启用 | 在「设置 → 模块」开启自动后台更新后，刷新 `.module`。首次启用见下方的证书和解密说明。 |
-| 电脑 · FlClash 分流 | [下载 Desktop-Routing.js](https://raw.githubusercontent.com/osuphi/shadowrocket-startup-ads/main/desktop/Desktop-Routing.js) | 下载 `.js` 文件，导入当前节点订阅的「扩展 → 脚本」 | Mihomo 运行时每 24 小时尝试刷新本仓库的 `.list` 规则集。分组或规则顺序有变化时，下载并替换 `.js`。 |
+| 兼容版 | 原有 HaGeZi 精选名单，优先保证正常使用 | [复制配置链接](https://raw.githubusercontent.com/osuphi/shadowrocket-startup-ads/main/routing/Shadowrocket-Precision.conf) | [下载脚本](https://raw.githubusercontent.com/osuphi/shadowrocket-startup-ads/main/desktop/Desktop-Routing.js) |
+| 均衡版 | 在兼容版基础上，增加至少两组来源同时收录的明确广告主机 | [复制配置链接](https://raw.githubusercontent.com/osuphi/shadowrocket-startup-ads/main/routing/Shadowrocket-Balanced.conf) | [下载脚本](https://raw.githubusercontent.com/osuphi/shadowrocket-startup-ads/main/desktop/Desktop-Routing-Balanced.js) |
+| 增强版 | 包含均衡版，另加特征明确的单源广告主机和多源确认的跟踪主机，误拦风险较高 | [复制配置链接](https://raw.githubusercontent.com/osuphi/shadowrocket-startup-ads/main/routing/Shadowrocket-Enhanced.conf) | [下载脚本](https://raw.githubusercontent.com/osuphi/shadowrocket-startup-ads/main/desktop/Desktop-Routing-Enhanced.js) |
+
+**iPhone** 在「配置」中添加表内一个远程地址并启用。如果需要去开屏广告，三个版本都可以单独安装同一份 [StartupAds.module](https://raw.githubusercontent.com/osuphi/shadowrocket-startup-ads/main/StartupAds.module)。切换版本时请核对本地扩展配置、解密和模块状态。详见[手机分流说明](routing/README.md)。
+
+**电脑** 下载所选版本的脚本，按下方步骤应用。当前脚本会定期刷新选定版本的规则集。切换版本时请替换扩展脚本。
+
+[各版本实际条数及新增域名来源](routing/Profiles.json) · [每个上游最近检查及回退状态](SyncStatus.json)。如果出现功能异常，可先切回兼容版，再单独停用开屏模块进行对比。
 
 ### FlClash 电脑分流
 
 1. 在「配置」页打开当前节点订阅的卡片菜单，选择「扩展」。
-2. 扩展模式选「脚本」，点「前往配置脚本」，再通过 `+ → 通过文件导入` 选择下载的 `Desktop-Routing.js`。已经绑定旧版时，可以用新版文件的全部内容替换原脚本。
+2. 扩展模式选「脚本」，点「前往配置脚本」，再通过 `+ → 通过文件导入` 选择下载的对应版本 `.js` 文件。已经绑定旧版时，可以用新版文件的全部内容替换原脚本。
 3. 返回扩展页选中脚本，点「立即应用」，保持「规则」模式。在「精细分流 · 节点选择」里选一个可用节点。
 
 桌面 v4 按手机配置已校验的规则顺序生成，并自动刷新同一套业务和广告名单。国内直播、通讯、支付、运营商及 Steam 国内下载的规则优先于广告名单。已观察到的 Steam 下载跳转主机 `xz.sycontroller.com` 只按完整域名加入下载组。`push.apple.com` 及其子域优先直连。DNS 和 TUN 由客户端设置管理。
@@ -53,14 +59,14 @@ Shadowrocket 模块与后台更新设置参考 [LOWERTOP 社区手册](https://g
 
 ## 自动更新遇到故障时
 
-在 Actions 运行摘要或 [SyncStatus.json](SyncStatus.json) 中可以查看开屏广告、业务分流和广告域名各自的规则数、回退原因和最近一次成功检查时间。现有订阅地址保持不变。
+在 Actions 运行摘要或 [SyncStatus.json](SyncStatus.json) 中可以查看各上游的规则数或筛选后的候选数、回退原因和最近一次成功检查时间。现有订阅地址保持不变。
 
-- 定时任务通过 `python sync_all.py` 分别更新三组数据。微博已并入开屏合集。业务分流的 26 份输入来自同一个提交，任一文件损坏时整组回退。
+- 定时任务通过 `python sync_all.py` 分别更新开屏模块、业务分类及五个广告来源。微博已并入开屏合集。业务分流的 26 份输入来自同一个提交，任一文件损坏时整组回退。
 - 临时下载错误最多尝试三次。遇到 404、格式异常、必要开屏接口缺失，或任一分类比上次发布减少超过一半时，优先使用本仓库上次验证过的对应快照。回退时核对 SHA-256，重新筛选并执行完整校验。
 - 第一次回退当天计为第 1 天，按北京时间跨日累计。同一天重跑不会增加天数。恢复后自动清零。到第 3 天仍未恢复时，工作流会先发布通过校验的资源，再由 `python sync_all.py --check-age` 报错提醒维护者检查上游。
 - 无可用快照、快照校验失败、误拦截或分流保护测试失败、程序异常均阻止整批发布。桌面端配置从本次通过验证的分流配置生成，所有文件以一次提交发布。
 
-`snapshots/` 只存放生成器使用的公开文本，不要将其中的原始文件导入客户端。开屏合集来自 [fmz200](https://github.com/fmz200/wool_scripts)（[GPL v3](LICENSE)），业务分流来自 [blackmatrix7](https://github.com/blackmatrix7/ios_rule_script)（[GPL v2](routing/lists/LICENSE)），广告域名来自 [HaGeZi](https://github.com/hagezi/dns-blocklists)（[GPL v3](routing/ads/LICENSE)）。快照统一使用 UTF-8 和 LF 换行，保留上游署名。
+`snapshots/` 只存放生成器使用的公开文本，不要将其中的原始文件导入客户端。开屏合集来自 [fmz200](https://github.com/fmz200/wool_scripts)（[GPL v3](LICENSE)），业务分流来自 [blackmatrix7](https://github.com/blackmatrix7/ios_rule_script)（[GPL v2](routing/lists/LICENSE)），广告域名来自 [HaGeZi](https://github.com/hagezi/dns-blocklists)（[GPL v3](routing/ads/LICENSE)）。快照统一使用 UTF-8 和 LF 换行。四个补充来源只保存筛选后的数据或匹配摘要，详见[来源和筛选方式](routing/README.md#多源广告筛选)。
 
 ## 同步范围
 
@@ -123,7 +129,7 @@ python sync_module.py --repository OWNER/REPOSITORY --branch main
 
 发布环境必须提供 jq，并真正执行全部正文转换夹具：只处理已审核广告字段，保护正常字段、响应结构、异常输入和嵌套 JSON 字符串。请求样例保存在 `reviewed_rules.json` 中，最新校验数量见 `UpdateStatus.json`。任一检查失败不会发布本次新模块。本地缺少 jq 时会明确跳过三项表达式执行测试；云端发布要求全部执行，不允许跳过。
 
-云端会定期检查三组公开规则，但“检查成功”不等于“规则有新增”。状态中的 `module_changed`、`module_sha256` 和 `revision` 可用于区分；若上游没变化或变动超出审核范围，输出可以保持不变。手机自动后台更新需要另外开启，且 iOS/GitHub 调度可能延迟。
+云端会定期检查公开规则，但“检查成功”不等于“规则有新增”。状态中的 `module_changed`、`module_sha256` 和 `revision` 可用于区分；若上游没变化或变动超出审核范围，输出可以保持不变。手机自动后台更新需要另外开启，且 iOS/GitHub 调度可能延迟。
 
 ## 排查与恢复
 

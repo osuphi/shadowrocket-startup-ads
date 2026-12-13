@@ -1,0 +1,1356 @@
+{
+  "Conservative": {
+    "rules": 1694
+  },
+  "Balanced": {
+    "rules": 1736,
+    "config_sha256": "207e910671e26aac44ad44cffbcec72f2cfae93e8bb534719e861b81aa86cb75",
+    "ads_sha256": "db5f673f15395da46832e0c4b8601a14c97f09775322f5d532cdf2ea8cd870f7",
+    "route_cases_passed": 128,
+    "module_hosts_checked": 226,
+    "functional_hosts_protected": 29,
+    "added": {
+      "ad-api.gl-inet.com": [
+        "hagezi",
+        "easylist"
+      ],
+      "ad.bitmedia.io": [
+        "easylist",
+        "lowe"
+      ],
+      "ad.lgappstv.com": [
+        "easylist",
+        "lowe"
+      ],
+      "ad.missena.io": [
+        "easylist",
+        "lowe"
+      ],
+      "ad.nettvservices.com": [
+        "easylist",
+        "lowe"
+      ],
+      "ad0.bigmir.net": [
+        "hagezi",
+        "lowe"
+      ],
+      "ad01.mediacorpsingapore.com": [
+        "hagezi",
+        "lowe"
+      ],
+      "ad1.emule-project.org": [
+        "hagezi",
+        "lowe"
+      ],
+      "ad1.kde.cz": [
+        "hagezi",
+        "lowe"
+      ],
+      "ad2.iinfo.cz": [
+        "hagezi",
+        "lowe"
+      ],
+      "ad2.lupa.cz": [
+        "hagezi",
+        "lowe"
+      ],
+      "ad3.iinfo.cz": [
+        "hagezi",
+        "lowe"
+      ],
+      "adimg1.chosun.com": [
+        "hagezi",
+        "lowe"
+      ],
+      "admanager.btopenworld.com": [
+        "hagezi",
+        "lowe"
+      ],
+      "admanager.carsoup.com": [
+        "hagezi",
+        "lowe"
+      ],
+      "ads.samsung.com": [
+        "easylist",
+        "lowe"
+      ],
+      "ads.saymedia.com": [
+        "easylist",
+        "lowe"
+      ],
+      "ads.servebom.com": [
+        "easylist",
+        "lowe"
+      ],
+      "ads1.virtual-nights.com": [
+        "hagezi",
+        "lowe"
+      ],
+      "ads10.speedbit.com": [
+        "hagezi",
+        "lowe"
+      ],
+      "ads2.gamecity.net": [
+        "hagezi",
+        "lowe"
+      ],
+      "ads2.virtual-nights.com": [
+        "hagezi",
+        "lowe"
+      ],
+      "ads2.xnet.cz": [
+        "hagezi",
+        "lowe"
+      ],
+      "ads2004.treiberupdate.de": [
+        "hagezi",
+        "lowe"
+      ],
+      "ads3.gamecity.net": [
+        "hagezi",
+        "lowe"
+      ],
+      "ads3.virtual-nights.com": [
+        "hagezi",
+        "lowe"
+      ],
+      "ads4.gamecity.net": [
+        "hagezi",
+        "lowe"
+      ],
+      "ads4.virtual-nights.com": [
+        "hagezi",
+        "lowe"
+      ],
+      "ads5.virtual-nights.com": [
+        "hagezi",
+        "lowe"
+      ],
+      "ads6.gamecity.net": [
+        "hagezi",
+        "lowe"
+      ],
+      "ads7.gamecity.net": [
+        "hagezi",
+        "lowe"
+      ],
+      "adserver1.backbeatmedia.com": [
+        "hagezi",
+        "easylist",
+        "lowe"
+      ],
+      "adtag.sphdigital.com": [
+        "hagezi",
+        "easylist"
+      ],
+      "adtrack.voicestar.com": [
+        "hagezi",
+        "lowe"
+      ],
+      "adv.freeonline.it": [
+        "hagezi",
+        "lowe"
+      ],
+      "adv.hwupgrade.it": [
+        "hagezi",
+        "lowe"
+      ],
+      "adv.webmd.com": [
+        "hagezi",
+        "lowe"
+      ],
+      "adv.wp.pl": [
+        "hagezi",
+        "lowe"
+      ],
+      "adv.yo.cz": [
+        "hagezi",
+        "lowe"
+      ],
+      "adx.gayboy.at": [
+        "hagezi",
+        "lowe"
+      ],
+      "adx.mala.cn": [
+        "hagezi",
+        "china"
+      ],
+      "adx.opera.com": [
+        "hagezi",
+        "easylist"
+      ]
+    }
+  },
+  "Enhanced": {
+    "rules": 2056,
+    "config_sha256": "45659bdd69c33648fb4f7c672aacca19aaf6ecee98acaff578c3d48a3779263d",
+    "ads_sha256": "82cc7597c108b9f196e9d1cb7344749612e9f3e22a8486c8af1c157ddfabe7af",
+    "route_cases_passed": 128,
+    "module_hosts_checked": 226,
+    "functional_hosts_protected": 29,
+    "added": {
+      "ad-api.cnblogs.com": [
+        "china"
+      ],
+      "ad-api.gl-inet.com": [
+        "hagezi",
+        "easylist"
+      ],
+      "ad-api.maxnapps.com": [
+        "hagezi"
+      ],
+      "ad-api.revoaidapp.com": [
+        "hagezi"
+      ],
+      "ad-api.trendcleanapp.com": [
+        "hagezi"
+      ],
+      "ad.360yield-basic.com": [
+        "easylist"
+      ],
+      "ad.animehub.ac": [
+        "easylist"
+      ],
+      "ad.bitmedia.io": [
+        "easylist",
+        "lowe"
+      ],
+      "ad.bobi.tw": [
+        "china"
+      ],
+      "ad.byfuh.com": [
+        "china"
+      ],
+      "ad.ccement.com": [
+        "china"
+      ],
+      "ad.cdnjm.cn": [
+        "china"
+      ],
+      "ad.cpcstar.com": [
+        "easylist"
+      ],
+      "ad.edugram.com": [
+        "easylist"
+      ],
+      "ad.fx168api.com": [
+        "china"
+      ],
+      "ad.gmw.cn": [
+        "china"
+      ],
+      "ad.imp.joins.com": [
+        "easylist"
+      ],
+      "ad.kimcartoon.si": [
+        "easylist"
+      ],
+      "ad.kissanime.co": [
+        "easylist"
+      ],
+      "ad.kissanime.com.ru": [
+        "easylist"
+      ],
+      "ad.kissanime.sx": [
+        "easylist"
+      ],
+      "ad.kisscartoon.nz": [
+        "easylist"
+      ],
+      "ad.kisscartoon.sh": [
+        "easylist"
+      ],
+      "ad.kisstvshow.ru": [
+        "easylist"
+      ],
+      "ad.l2b.co.za": [
+        "easylist"
+      ],
+      "ad.lgappstv.com": [
+        "easylist",
+        "lowe"
+      ],
+      "ad.missena.io": [
+        "easylist",
+        "lowe"
+      ],
+      "ad.moe.video": [
+        "easylist"
+      ],
+      "ad.mox.tv": [
+        "easylist"
+      ],
+      "ad.netmedia.hu": [
+        "easylist"
+      ],
+      "ad.nettvservices.com": [
+        "easylist",
+        "lowe"
+      ],
+      "ad.norfolkbroads.com": [
+        "easylist"
+      ],
+      "ad.szhsx.net": [
+        "china"
+      ],
+      "ad.tradertimerz.media": [
+        "easylist"
+      ],
+      "ad.walkgame.com": [
+        "china"
+      ],
+      "ad.wsod.com": [
+        "easylist"
+      ],
+      "ad.wurangxian.top": [
+        "china"
+      ],
+      "ad.xxam.org": [
+        "easylist"
+      ],
+      "ad.ymcdn.org": [
+        "easylist"
+      ],
+      "ad0.bigmir.net": [
+        "hagezi",
+        "lowe"
+      ],
+      "ad0.haynet.com": [
+        "hagezi"
+      ],
+      "ad005.hcmfg.net": [
+        "hagezi"
+      ],
+      "ad006029.dynamic.ppp.asahi-net.or.jp": [
+        "hagezi"
+      ],
+      "ad01.mediacorpsingapore.com": [
+        "hagezi",
+        "lowe"
+      ],
+      "ad01.tmgrup.com.tr": [
+        "hagezi"
+      ],
+      "ad01.unizar.es": [
+        "hagezi"
+      ],
+      "ad010081.dynamic.ppp.asahi-net.or.jp": [
+        "hagezi"
+      ],
+      "ad02.unizar.es": [
+        "hagezi"
+      ],
+      "ad048110.dynamic.ppp.asahi-net.or.jp": [
+        "hagezi"
+      ],
+      "ad054175.dynamic.ppp.asahi-net.or.jp": [
+        "hagezi"
+      ],
+      "ad069.fetishlv.com": [
+        "hagezi"
+      ],
+      "ad08.restosducoeur.org": [
+        "hagezi"
+      ],
+      "ad09100.apotune-booking.de": [
+        "hagezi"
+      ],
+      "ad1.arixo.shop": [
+        "hagezi"
+      ],
+      "ad1.beareyes.com.cn": [
+        "hagezi"
+      ],
+      "ad1.bzppv.top": [
+        "hagezi"
+      ],
+      "ad1.emule-project.org": [
+        "hagezi",
+        "lowe"
+      ],
+      "ad1.izdatel.com": [
+        "hagezi"
+      ],
+      "ad1.joyaiot.com": [
+        "hagezi"
+      ],
+      "ad1.kde.cz": [
+        "hagezi",
+        "lowe"
+      ],
+      "ad1.medipeace.org": [
+        "hagezi"
+      ],
+      "ad1.motivation-letter.net": [
+        "hagezi"
+      ],
+      "ad1.sibnet.ru": [
+        "hagezi"
+      ],
+      "ad1.speedbit.com": [
+        "hagezi"
+      ],
+      "ad1.tinterface.com": [
+        "hagezi"
+      ],
+      "ad1.vibio.tv": [
+        "hagezi"
+      ],
+      "ad1.zhivida.xyz": [
+        "hagezi"
+      ],
+      "ad10.dl.mz.de": [
+        "hagezi"
+      ],
+      "ad10.speedbit.com": [
+        "hagezi"
+      ],
+      "ad10579.apotune-booking.de": [
+        "hagezi"
+      ],
+      "ad10706.apotune-booking.de": [
+        "hagezi"
+      ],
+      "ad1113.7daklolb.info": [
+        "hagezi"
+      ],
+      "ad11248.apotune-booking.de": [
+        "hagezi"
+      ],
+      "ad11466.apotune-booking.de": [
+        "hagezi"
+      ],
+      "ad11683.apotune-booking.de": [
+        "hagezi"
+      ],
+      "ad11684.apotune-booking.de": [
+        "hagezi"
+      ],
+      "ad11685.apotune-booking.de": [
+        "hagezi"
+      ],
+      "ad123.ynet.com": [
+        "china"
+      ],
+      "ad16.elaine-asp.de": [
+        "hagezi"
+      ],
+      "ad1666.wargamer.pl": [
+        "hagezi"
+      ],
+      "ad19.dl.mz.de": [
+        "hagezi"
+      ],
+      "ad2.839.mwp.accessdomain.com": [
+        "hagezi"
+      ],
+      "ad2.firehousezone.com": [
+        "hagezi"
+      ],
+      "ad2.fiuma.top": [
+        "hagezi"
+      ],
+      "ad2.freeasianmovies.cam": [
+        "easylist"
+      ],
+      "ad2.gamepeak777.com": [
+        "hagezi"
+      ],
+      "ad2.hotels.com": [
+        "hagezi"
+      ],
+      "ad2.iinfo.cz": [
+        "hagezi",
+        "lowe"
+      ],
+      "ad2.joyaiot.com": [
+        "hagezi"
+      ],
+      "ad2.linxcz.cz": [
+        "hagezi"
+      ],
+      "ad2.lupa.cz": [
+        "hagezi",
+        "lowe"
+      ],
+      "ad2.moreto.net": [
+        "hagezi"
+      ],
+      "ad2.motivation-letter.net": [
+        "hagezi"
+      ],
+      "ad2.ognjisce.si": [
+        "hagezi"
+      ],
+      "ad2.promotionads.org": [
+        "hagezi"
+      ],
+      "ad2.savid.store": [
+        "hagezi"
+      ],
+      "ad2.speedbit.com": [
+        "hagezi"
+      ],
+      "ad2.tinterface.com": [
+        "hagezi"
+      ],
+      "ad2.ufanet.ru": [
+        "hagezi"
+      ],
+      "ad2.wqgec.top": [
+        "hagezi"
+      ],
+      "ad202.166.110.242.magix.com.sg": [
+        "hagezi"
+      ],
+      "ad202.166.94.134.magix.com.sg": [
+        "hagezi"
+      ],
+      "ad206.7dakloliq.info": [
+        "hagezi"
+      ],
+      "ad227.tomanet.ds.cust.gts.sk": [
+        "hagezi"
+      ],
+      "ad23.dl.volksstimme.de": [
+        "hagezi"
+      ],
+      "ad245.itcomp.pl": [
+        "hagezi"
+      ],
+      "ad25.dl.mz.de": [
+        "hagezi"
+      ],
+      "ad26.tag.score-media.de": [
+        "hagezi"
+      ],
+      "ad3.bzppv.top": [
+        "hagezi"
+      ],
+      "ad3.iinfo.cz": [
+        "hagezi",
+        "lowe"
+      ],
+      "ad3.motivation-letter.net": [
+        "hagezi"
+      ],
+      "ad3.speedbit.com": [
+        "hagezi"
+      ],
+      "ad3368.radiantlock.org": [
+        "hagezi"
+      ],
+      "ad35.restosducoeur.org": [
+        "hagezi"
+      ],
+      "ad4.bigmir.net": [
+        "hagezi"
+      ],
+      "ad4.bzppv.top": [
+        "hagezi"
+      ],
+      "ad4.gameshub.mobi": [
+        "hagezi"
+      ],
+      "ad4.motivation-letter.net": [
+        "hagezi"
+      ],
+      "ad4.speedbit.com": [
+        "hagezi"
+      ],
+      "ad407.tdum.alibaba.com": [
+        "hagezi"
+      ],
+      "ad4989.xcache.kinxcdn.com": [
+        "hagezi"
+      ],
+      "ad5.on.cc": [
+        "hagezi"
+      ],
+      "ad5.speedbit.com": [
+        "hagezi"
+      ],
+      "ad513966.sibforms.com": [
+        "hagezi"
+      ],
+      "ad564.playfabapi.com": [
+        "hagezi"
+      ],
+      "ad6.arixo.shop": [
+        "hagezi"
+      ],
+      "ad6.on.cc": [
+        "hagezi"
+      ],
+      "ad6.speedbit.com": [
+        "hagezi"
+      ],
+      "ad7.cuteasianvideos.store": [
+        "easylist"
+      ],
+      "ad7.on.cc": [
+        "hagezi"
+      ],
+      "ad7.speedbit.com": [
+        "hagezi"
+      ],
+      "ad7.traveloffset.com": [
+        "hagezi"
+      ],
+      "ad72.arde.com": [
+        "hagezi"
+      ],
+      "ad75.restosducoeur.org": [
+        "hagezi"
+      ],
+      "ad8.hottestasians.pics": [
+        "easylist"
+      ],
+      "ad8.profilegrafix.com": [
+        "hagezi"
+      ],
+      "ad8.speedbit.com": [
+        "hagezi"
+      ],
+      "ad9.speedbit.com": [
+        "hagezi"
+      ],
+      "ad92.restosducoeur.org": [
+        "hagezi"
+      ],
+      "ad93.bandcamp.com": [
+        "hagezi"
+      ],
+      "adapi.boomplaymusic.com": [
+        "hagezi"
+      ],
+      "adapi.izuiyou.com": [
+        "hagezi"
+      ],
+      "adapi.tuyensinh247.com": [
+        "hagezi"
+      ],
+      "adapi1.boomplaymusic.com": [
+        "hagezi"
+      ],
+      "adapi2.boomplaymusic.com": [
+        "hagezi"
+      ],
+      "adapi3.boomplaymusic.com": [
+        "hagezi"
+      ],
+      "adimg.liba.com": [
+        "china"
+      ],
+      "adimg1.chosun.com": [
+        "hagezi",
+        "lowe"
+      ],
+      "adimg3.search.naver.net": [
+        "hagezi"
+      ],
+      "adlog.e.kuaishou.com": [
+        "hagezi"
+      ],
+      "adlog.vivo.com": [
+        "hagezi"
+      ],
+      "adlog.vivo.com.cn": [
+        "hagezi"
+      ],
+      "admanager.btopenworld.com": [
+        "hagezi",
+        "lowe"
+      ],
+      "admanager.carsoup.com": [
+        "hagezi",
+        "lowe"
+      ],
+      "admanager.magyarhirlap.hu": [
+        "hagezi"
+      ],
+      "adnetwork.fullservices.com.ar": [
+        "hagezi"
+      ],
+      "ads-api.production.nebula-drupal.stuff.co.nz": [
+        "easylist"
+      ],
+      "ads.kelkoo.com": [
+        "easylist"
+      ],
+      "ads.lemmatechnologies.com": [
+        "easylist"
+      ],
+      "ads.samsung.com": [
+        "easylist",
+        "lowe"
+      ],
+      "ads.saymedia.com": [
+        "easylist",
+        "lowe"
+      ],
+      "ads.servebom.com": [
+        "easylist",
+        "lowe"
+      ],
+      "ads.tvmnews.mt": [
+        "easylist"
+      ],
+      "ads.twdcgrid.com": [
+        "easylist"
+      ],
+      "ads.viralize.tv": [
+        "easylist"
+      ],
+      "ads.yeeyi.com": [
+        "china"
+      ],
+      "ads0.textra.me": [
+        "hagezi"
+      ],
+      "ads01.gutknecht-net.com": [
+        "hagezi"
+      ],
+      "ads01.saya-vip-reg.com": [
+        "hagezi"
+      ],
+      "ads02.saya-vip-regis.com": [
+        "hagezi"
+      ],
+      "ads02.soar-media.com": [
+        "hagezi"
+      ],
+      "ads1.canoe.ca": [
+        "hagezi"
+      ],
+      "ads1.knxs.net": [
+        "hagezi"
+      ],
+      "ads1.masters.bg": [
+        "hagezi"
+      ],
+      "ads1.njuskalo.hr": [
+        "hagezi"
+      ],
+      "ads1.opensubtitles.org": [
+        "hagezi"
+      ],
+      "ads1.opoka.org.pl": [
+        "hagezi"
+      ],
+      "ads1.promotionbasis.de": [
+        "hagezi"
+      ],
+      "ads1.rne.com": [
+        "hagezi"
+      ],
+      "ads1.societe.com": [
+        "hagezi"
+      ],
+      "ads1.textra.me": [
+        "hagezi"
+      ],
+      "ads1.virtual-nights.com": [
+        "hagezi",
+        "lowe"
+      ],
+      "ads10.speedbit.com": [
+        "hagezi",
+        "lowe"
+      ],
+      "ads10.textra.me": [
+        "hagezi"
+      ],
+      "ads11.textra.me": [
+        "hagezi"
+      ],
+      "ads12.textra.me": [
+        "hagezi"
+      ],
+      "ads122.routingsrvr.com": [
+        "hagezi"
+      ],
+      "ads13.textra.me": [
+        "hagezi"
+      ],
+      "ads14.lapdee88.com": [
+        "hagezi"
+      ],
+      "ads14.textra.me": [
+        "hagezi"
+      ],
+      "ads15.textra.me": [
+        "hagezi"
+      ],
+      "ads16.chompsms.com": [
+        "hagezi"
+      ],
+      "ads2.aksam.com.tr": [
+        "hagezi"
+      ],
+      "ads2.chompsms.com": [
+        "hagezi"
+      ],
+      "ads2.crcl.media": [
+        "hagezi"
+      ],
+      "ads2.duen.hu": [
+        "hagezi"
+      ],
+      "ads2.gamecity.net": [
+        "hagezi",
+        "lowe"
+      ],
+      "ads2.gelsen.net": [
+        "hagezi"
+      ],
+      "ads2.hsoub.com": [
+        "easylist"
+      ],
+      "ads2.iid.jp": [
+        "hagezi"
+      ],
+      "ads2.imv.az": [
+        "hagezi"
+      ],
+      "ads2.indeksonline.net": [
+        "hagezi"
+      ],
+      "ads2.jenite.bg": [
+        "hagezi"
+      ],
+      "ads2.jubii.dk": [
+        "hagezi"
+      ],
+      "ads2.kompas.com": [
+        "hagezi"
+      ],
+      "ads2.naszdziennik.pl": [
+        "hagezi"
+      ],
+      "ads2.nocorspolicy.com": [
+        "hagezi"
+      ],
+      "ads2.panorama.com.al": [
+        "hagezi"
+      ],
+      "ads2.porndux.com": [
+        "hagezi"
+      ],
+      "ads2.pulkitkejriwal.com": [
+        "hagezi"
+      ],
+      "ads2.rne.com": [
+        "hagezi"
+      ],
+      "ads2.smartlytechs.com": [
+        "hagezi"
+      ],
+      "ads2.star.com.tr": [
+        "hagezi"
+      ],
+      "ads2.textra.me": [
+        "hagezi"
+      ],
+      "ads2.videy.co": [
+        "easylist"
+      ],
+      "ads2.virtual-nights.com": [
+        "hagezi",
+        "lowe"
+      ],
+      "ads2.xnet.cz": [
+        "hagezi",
+        "lowe"
+      ],
+      "ads2004.treiberupdate.de": [
+        "hagezi",
+        "lowe"
+      ],
+      "ads22.host-cdn.net": [
+        "hagezi"
+      ],
+      "ads27.playdee99.app": [
+        "hagezi"
+      ],
+      "ads281.routingsrvr.com": [
+        "hagezi"
+      ],
+      "ads290.routingsrvr.com": [
+        "hagezi"
+      ],
+      "ads291.routingsrvr.com": [
+        "hagezi"
+      ],
+      "ads292.routingsrvr.com": [
+        "hagezi"
+      ],
+      "ads298.routingsrvr.com": [
+        "hagezi"
+      ],
+      "ads3.bangkokpost.co.th": [
+        "hagezi"
+      ],
+      "ads3.chompsms.com": [
+        "hagezi"
+      ],
+      "ads3.gamecity.net": [
+        "hagezi",
+        "lowe"
+      ],
+      "ads3.textra.me": [
+        "hagezi"
+      ],
+      "ads3.videy.co": [
+        "easylist"
+      ],
+      "ads3.virtual-nights.com": [
+        "hagezi",
+        "lowe"
+      ],
+      "ads3.welocal.cloud": [
+        "hagezi"
+      ],
+      "ads360.details.ch": [
+        "hagezi"
+      ],
+      "ads4.chompsms.com": [
+        "hagezi"
+      ],
+      "ads4.gamecity.net": [
+        "hagezi",
+        "lowe"
+      ],
+      "ads4.production-public.tubi.io": [
+        "hagezi"
+      ],
+      "ads4.textra.me": [
+        "hagezi"
+      ],
+      "ads4.virtual-nights.com": [
+        "hagezi",
+        "lowe"
+      ],
+      "ads43.routingsrvr.com": [
+        "hagezi"
+      ],
+      "ads49.globaldigital.com.ua": [
+        "hagezi"
+      ],
+      "ads5.canoe.ca": [
+        "hagezi"
+      ],
+      "ads5.textra.me": [
+        "hagezi"
+      ],
+      "ads5.virtual-nights.com": [
+        "hagezi",
+        "lowe"
+      ],
+      "ads5.xpertstudio.hu": [
+        "hagezi"
+      ],
+      "ads6.gamecity.net": [
+        "hagezi",
+        "lowe"
+      ],
+      "ads6.textra.me": [
+        "hagezi"
+      ],
+      "ads6.xpertstudio.hu": [
+        "hagezi"
+      ],
+      "ads7.chompsms.com": [
+        "hagezi"
+      ],
+      "ads7.gamecity.net": [
+        "hagezi",
+        "lowe"
+      ],
+      "ads7.textra.me": [
+        "hagezi"
+      ],
+      "ads7.xpertstudio.hu": [
+        "hagezi"
+      ],
+      "ads8.presscities.com": [
+        "hagezi"
+      ],
+      "ads8.textra.me": [
+        "hagezi"
+      ],
+      "ads9.chompsms.com": [
+        "hagezi"
+      ],
+      "ads9.textra.me": [
+        "hagezi"
+      ],
+      "ads92.radioonlinehd.com": [
+        "hagezi"
+      ],
+      "ads99.io.vn": [
+        "hagezi"
+      ],
+      "adserv2.suumo.jp": [
+        "hagezi"
+      ],
+      "adserver1.backbeatmedia.com": [
+        "hagezi",
+        "easylist",
+        "lowe"
+      ],
+      "adserver10.novobanner.com": [
+        "hagezi"
+      ],
+      "adserver3.bigapis.net": [
+        "hagezi"
+      ],
+      "adserver3.bigpress.es": [
+        "hagezi"
+      ],
+      "adserver3.mconet.hu": [
+        "hagezi"
+      ],
+      "adserver9.conspyre.tv": [
+        "hagezi"
+      ],
+      "adstats.tencentmusic.com": [
+        "hagezi"
+      ],
+      "adtag.sphdigital.com": [
+        "hagezi",
+        "easylist"
+      ],
+      "adtech.abs-cbn.com": [
+        "hagezi"
+      ],
+      "adtech.cheggcdn.com": [
+        "hagezi"
+      ],
+      "adtech.coingecko.com": [
+        "hagezi"
+      ],
+      "adtech.vivimedia.it": [
+        "hagezi"
+      ],
+      "adtech.wynk.in": [
+        "hagezi"
+      ],
+      "adtech.yahooinc.com": [
+        "hagezi"
+      ],
+      "adtrack.e.kuaishou.com": [
+        "hagezi"
+      ],
+      "adtrack.quark.cn": [
+        "hagezi"
+      ],
+      "adtrack.ucweb.com": [
+        "hagezi"
+      ],
+      "adtrack.voicestar.com": [
+        "hagezi",
+        "lowe"
+      ],
+      "adtrack.xiaojukeji.com": [
+        "hagezi"
+      ],
+      "adv.aryel.io": [
+        "hagezi"
+      ],
+      "adv.bandi.so": [
+        "hagezi"
+      ],
+      "adv.ci.cz": [
+        "hagezi"
+      ],
+      "adv.drtuber.com": [
+        "hagezi"
+      ],
+      "adv.eltiempo.digital": [
+        "hagezi"
+      ],
+      "adv.everyeye.it": [
+        "hagezi"
+      ],
+      "adv.freeonline.it": [
+        "hagezi",
+        "lowe"
+      ],
+      "adv.gin.freefiremobile.com": [
+        "hagezi"
+      ],
+      "adv.herocraft.com": [
+        "hagezi"
+      ],
+      "adv.hwupgrade.it": [
+        "hagezi",
+        "lowe"
+      ],
+      "adv.ilpost.it": [
+        "hagezi"
+      ],
+      "adv.khan.co.kr": [
+        "hagezi"
+      ],
+      "adv.lihkg.com": [
+        "hagezi"
+      ],
+      "adv.mxmcdn.net": [
+        "hagezi"
+      ],
+      "adv.noi.md": [
+        "hagezi"
+      ],
+      "adv.pravmir.ru": [
+        "hagezi"
+      ],
+      "adv.presscommtech.com": [
+        "hagezi"
+      ],
+      "adv.r7.com": [
+        "hagezi"
+      ],
+      "adv.riza.it": [
+        "hagezi"
+      ],
+      "adv.rustore.ru": [
+        "hagezi"
+      ],
+      "adv.sec.intl.miui.com": [
+        "hagezi"
+      ],
+      "adv.sec.miui.com": [
+        "hagezi"
+      ],
+      "adv.ukrinform.com": [
+        "hagezi"
+      ],
+      "adv.vivere.srl": [
+        "hagezi"
+      ],
+      "adv.webmd.com": [
+        "hagezi",
+        "lowe"
+      ],
+      "adv.wp.pl": [
+        "hagezi",
+        "lowe"
+      ],
+      "adv.xossip.com": [
+        "hagezi"
+      ],
+      "adv.yo.cz": [
+        "hagezi",
+        "lowe"
+      ],
+      "adv2.rcspubblicita.it": [
+        "hagezi"
+      ],
+      "adv6.grupopreferente.com": [
+        "hagezi"
+      ],
+      "advert4.livesportmedia.eu": [
+        "hagezi"
+      ],
+      "advert5.livesportmedia.eu": [
+        "hagezi"
+      ],
+      "advertisement2.bizedge.com": [
+        "hagezi"
+      ],
+      "adverts.sharedeals.de": [
+        "hagezi"
+      ],
+      "adverts.vonneumann.me": [
+        "hagezi"
+      ],
+      "adx.4strokemedia.com": [
+        "hagezi"
+      ],
+      "adx.adform.net": [
+        "hagezi"
+      ],
+      "adx.apicgate.com": [
+        "hagezi"
+      ],
+      "adx.caseking.de": [
+        "hagezi"
+      ],
+      "adx.cda.pl": [
+        "hagezi"
+      ],
+      "adx.fulcrum.com.fj": [
+        "easylist"
+      ],
+      "adx.gayboy.at": [
+        "hagezi",
+        "lowe"
+      ],
+      "adx.hupu.com": [
+        "hagezi"
+      ],
+      "adx.mala.cn": [
+        "hagezi",
+        "china"
+      ],
+      "adx.maplehaze.cn": [
+        "hagezi"
+      ],
+      "adx.opera.com": [
+        "hagezi",
+        "easylist"
+      ],
+      "adx.shvoong.co.il": [
+        "hagezi"
+      ],
+      "adx.xemvtv.net": [
+        "hagezi"
+      ],
+      "adx.xtv.vn": [
+        "hagezi"
+      ],
+      "adx.y-one.co.jp": [
+        "hagezi"
+      ],
+      "adx2.adform.net": [
+        "hagezi"
+      ],
+      "adx3.adform.net": [
+        "hagezi"
+      ],
+      "analytics.algoepico.net": [
+        "hagezi",
+        "lowe"
+      ],
+      "analytics.bitrix.info": [
+        "hagezi",
+        "lowe"
+      ],
+      "analytics.cloudron.io": [
+        "hagezi",
+        "lowe"
+      ],
+      "analytics.csasecurityapp.com": [
+        "hagezi",
+        "lowe"
+      ],
+      "analytics.falais.com": [
+        "hagezi",
+        "lowe"
+      ],
+      "analytics.htmedia.in": [
+        "hagezi",
+        "lowe"
+      ],
+      "analytics.inlinemanual.com": [
+        "hagezi",
+        "lowe"
+      ],
+      "analytics.lucid.app": [
+        "hagezi",
+        "lowe"
+      ],
+      "analytics.mailmunch.co": [
+        "hagezi",
+        "lowe"
+      ],
+      "analytics.mobile.yandex.net": [
+        "hagezi",
+        "lowe"
+      ],
+      "analytics.org.coveo.com": [
+        "hagezi",
+        "lowe"
+      ],
+      "analytics.ostr.io": [
+        "hagezi",
+        "lowe"
+      ],
+      "analytics.picsart.com": [
+        "hagezi",
+        "lowe"
+      ],
+      "analytics.pointdrive.linkedin.com": [
+        "hagezi",
+        "lowe"
+      ],
+      "analytics.santander.co.uk": [
+        "hagezi",
+        "lowe"
+      ],
+      "analytics.swiggy.com": [
+        "hagezi",
+        "lowe"
+      ],
+      "analytics.tempy.email": [
+        "hagezi",
+        "lowe"
+      ],
+      "analytics.xelondigital.com": [
+        "hagezi",
+        "lowe"
+      ],
+      "analytics.yahoo.com": [
+        "hagezi",
+        "lowe"
+      ],
+      "beacon.viafoura.io": [
+        "hagezi",
+        "lowe"
+      ],
+      "pixel.sojern.com": [
+        "hagezi",
+        "lowe"
+      ],
+      "tracker.icerocket.com": [
+        "hagezi",
+        "lowe"
+      ],
+      "tracker.metricool.com": [
+        "hagezi",
+        "lowe"
+      ],
+      "tracker.samplicio.us": [
+        "hagezi",
+        "lowe"
+      ],
+      "tracking.cybertips.uk": [
+        "hagezi",
+        "lowe"
+      ],
+      "tracking.effinity.fr": [
+        "hagezi",
+        "lowe"
+      ],
+      "tracking.hostgator.com": [
+        "hagezi",
+        "lowe"
+      ],
+      "tracking.hyros.com": [
+        "hagezi",
+        "lowe"
+      ],
+      "tracking.intentsify.io": [
+        "hagezi",
+        "lowe"
+      ],
+      "tracking.intl.miui.com": [
+        "hagezi",
+        "lowe"
+      ],
+      "tracking.markethero.io": [
+        "hagezi",
+        "lowe"
+      ],
+      "tracking.miui.com": [
+        "hagezi",
+        "lowe"
+      ],
+      "tracking.olx-st.com": [
+        "hagezi",
+        "lowe"
+      ]
+    }
+  }
+}
