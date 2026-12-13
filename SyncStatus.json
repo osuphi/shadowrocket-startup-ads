@@ -1,0 +1,66 @@
+{
+  "startup": {
+    "days": 0,
+    "fallback_since_utc": null,
+    "state": "fresh",
+    "reason": null,
+    "rules": 163,
+    "checked_at_utc": "2026-12-13T14:49:18.738161+00:00",
+    "last_success_utc": "2026-12-13T14:49:18.738161+00:00",
+    "commit": null,
+    "sha256": {
+      "blockAds.srmodule.txt": "ba37d01edea6831f54eec8d1aa14b5115a65dcaa63824262b2357adbec948d82"
+    }
+  },
+  "services": {
+    "days": 0,
+    "fallback_since_utc": null,
+    "state": "fresh",
+    "reason": null,
+    "rules": 7197,
+    "checked_at_utc": "2026-12-13T14:49:18.738161+00:00",
+    "last_success_utc": "2026-12-13T14:49:18.738161+00:00",
+    "commit": "0b6897dc17e0c513d25449c935a9694818e32f0c",
+    "sha256": {
+      "YouTube.list": "f764cd91a779982225b3553ece8033c86a6545f4990f5fefd356805de962aee9",
+      "Google.list": "c6efe08ab4c0a12ddba20f5e75abfba2dd63a42b810f8cb5c303433a38e93b73",
+      "GitHub.list": "ced8ab0ecda5775d04ec8ee6a57b282181108565331a6a1d85e9a26fee25d79b",
+      "OneDrive.list": "9352a648b6a170ec902f4683a9002634e66e776c8362334757bb5ba115f6d3b6",
+      "Bing.list": "4b9fe5e5f0cef4c4b09a2e109ca4db00f1cc67ec45aae5c50fca3bdb72b61968",
+      "AppleProxy.list": "a26977a1a3fc2529f7ea05a31fbb693ab7d2b5cd4100ae60082cf795f58ce068",
+      "Apple.list": "438384889951117d5f432b600c4b3009583f466de7e87bbe2db865a2ac732a0c",
+      "Microsoft.list": "22df1a1017ad5d41755bf020ca8eb9afeedc7bdc2c649ed2074b255227a7ed8e",
+      "SteamCN.list": "82c144434e9199c524d95caa8e3659c9f6f1de9fd23b223a58b5d3c821923936",
+      "Steam.list": "290ebccc4be56defc7d36f85d8c9777101548a4f2147ca29fe50b794c6a8dec7",
+      "BiliBili.list": "9b22a7bdf97792346bf480771841b6cd1097ec7ad034b34528c14f3798107854",
+      "iQIYI.list": "9c1f49df5c05fa7cc16e17b08c4e731259a9f0ebec6dcb49964a31106acada69",
+      "Bahamut.list": "5c6618ac00734921dae209bb812c1b61cc88523e158b856548153d1d3d8df2fd",
+      "China.list": "65477cd1e2917a8ca09ba08132e9d9131c54c0d9e1cfcba0be2eaa8ea1a04b75",
+      "OpenAI.list": "6f4047cdbf6953cf5d9b38c4ccd6da7bc6f1acb91b7a87134f25d5b8f5d2408b",
+      "Douyu.list": "e29d67bbbd3734756e5bfe5db9764cd02313b9397c38b4609a69aba6ced1c393",
+      "HuYa.list": "9889627e10e5adebd648c1015f92da25f904f00b6705e114a8ff294a76268bff",
+      "WeChat.list": "c48cebb11ccc41a56a22560b83c64bf0efdf9c598128da3771f36fe591a0924e",
+      "DingTalk.list": "7945176ffad14aeaa1d5f2ebfa787e25af9e72dd3950435870ad2bdf8d9f5c2f",
+      "AliPay.list": "23d7ca5404f4795d485b4ea700f45e1d94f2dbf0f2871eeca5298cfce81ff5be",
+      "UnionPay.list": "cf603ac5ee90f5869a4a119cec8b90eab865c6388858be4d97d196bff9a38187",
+      "ChinaMobile.list": "8aa8078a08299feee81b6927c4f0ac82b91df9c1ed96012dc5c1e78fa324c8fb",
+      "ChinaTelecom.list": "b804b6a6b87a3b0ab250445b205a735a394acd6e0d9c6c4c77fd21ebac854027",
+      "ChinaUnicom.list": "ece90d6c9bbd29377e65a7aa1301e47c77b62f2fe9ba0955c938faf2976768dd",
+      "Apple_Domain.list": "f1074adb086fd44a95db76e9dcc96fc1133f0ec4c29b15d6f2346686deb25d00",
+      "China_Domain.list": "d35eec789ae09a6d2b6dd48ed2c52d6d811f433b1e73a92b2f9246b778fa7923"
+    }
+  },
+  "ads": {
+    "days": 0,
+    "fallback_since_utc": null,
+    "state": "fresh",
+    "reason": null,
+    "rules": 1696,
+    "checked_at_utc": "2026-12-13T14:49:18.738161+00:00",
+    "last_success_utc": "2026-12-13T14:49:18.738161+00:00",
+    "commit": "754575bcbb61b2a02208cd339a102fa660d40085",
+    "sha256": {
+      "hagezi-light.txt": "4928676eac2dc54d572d7815fb071c14b2e898ed3828fbdc924f79d8187f1e65"
+    }
+  }
+}

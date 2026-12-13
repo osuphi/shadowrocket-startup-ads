@@ -6,6 +6,10 @@ on:
   workflow_dispatch:
   push:
     paths:
+      - sync_all.py
+      - test_daily.py
+      - snapshots/**
+      - SyncStatus.json
       - sync_module.py
       - reviewed_rules.json
       - test_sync.py
@@ -41,12 +45,12 @@ jobs:
         run: python -m unittest -v test_sync.py test_focus_apps.py test_mainstream.py
       - name: Test routing and functional protection boundaries
         run: python -m unittest discover -s routing -p test_routing.py -v
-      - name: Regenerate reviewed startup module
+      - name: Test outages, recovery and publication safeguards
+        run: python -m unittest -v test_daily.py
+      - name: Refresh and validate each public source
         env:
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
-        run: python sync_module.py --repository "$GITHUB_REPOSITORY" --branch "$DEFAULT_BRANCH"
-      - name: Regenerate and validate precision routing
-        run: python routing/sync_routing.py --repository "$GITHUB_REPOSITORY"
+        run: python sync_all.py --repository "$GITHUB_REPOSITORY" --branch "$DEFAULT_BRANCH"
       - name: Generate desktop extension from the checked routing configuration
         run: |
           python -m desktop.generate
@@ -56,8 +60,10 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- StartupAds.module UpdateStatus.json Coverage.json Coverage.md routing/Shadowrocket-Precision.conf routing/Status.json routing/lists/*.list routing/ads/ConservativeAds.list desktop/Desktop-Routing.js
+          git add -- snapshots/ SyncStatus.json StartupAds.module UpdateStatus.json Coverage.json Coverage.md routing/Shadowrocket-Precision.conf routing/Status.json routing/lists/*.list routing/ads/ConservativeAds.list desktop/Desktop-Routing.js
           if ! git diff --cached --quiet; then
             git commit -m 'Update checked module and precision routing'
             git push
           fi
+      - name: Report prolonged outages after publishing validated updates
+        run: python sync_all.py --check-age
