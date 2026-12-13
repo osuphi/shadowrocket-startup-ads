@@ -1,10 +1,10 @@
 {
-  "checked_at_utc": "2026-12-13T15:17:34.680912+00:00",
+  "checked_at_utc": "2026-12-13T15:41:49.858464+00:00",
   "version": 3,
   "source_metadata": {
     "commits": {
       "blackmatrix7/ios_rule_script": "0b6897dc17e0c513d25449c935a9694818e32f0c",
-      "hagezi/dns-blocklists": "754575bcbb61b2a02208cd339a102fa660d40085"
+      "hagezi/dns-blocklists": "5762b9e986cafb3bb7131de60af5bfaa2629e531"
     },
     "sources": {
       "YouTube.list": {
@@ -112,8 +112,8 @@
         "sha256": "d35eec789ae09a6d2b6dd48ed2c52d6d811f433b1e73a92b2f9246b778fa7923"
       },
       "hagezi-light.txt": {
-        "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/754575bcbb61b2a02208cd339a102fa660d40085/wildcard/light-onlydomains.txt",
-        "sha256": "4928676eac2dc54d572d7815fb071c14b2e898ed3828fbdc924f79d8187f1e65"
+        "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/5762b9e986cafb3bb7131de60af5bfaa2629e531/wildcard/light-onlydomains.txt",
+        "sha256": "05413d9b21b142ac19bed4da4c85e42d86755a32507c6cb039c23b365310e5c5"
       }
     }
   },
@@ -207,14 +207,14 @@
     }
   },
   "ad_filtering": {
-    "input_domains": 91034,
+    "input_domains": 91009,
     "exact_hosts": 1692,
     "suffix_families": [
       "adnxs.com",
       "googlesyndication.com"
     ],
     "skipped": {
-      "not-an-explicit-reviewed-ad-shape": 89021,
+      "not-an-explicit-reviewed-ad-shape": 88996,
       "functional-or-live-protection": 318,
       "covered-by-reviewed-ad-family": 2,
       "functional-first-label": 1
