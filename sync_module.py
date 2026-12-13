@@ -18,7 +18,7 @@ from re import _parser as parser, _constants as sc
 from routing.sync_routing import SourceError, fetch
 
 SOURCE_URL = "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/blockAds.srmodule"
-REVISION = '2026-12-13.1'
+REVISION = '2026-12-13.2'
 ROOT = Path(__file__).resolve().parent
 BODY_TRANSFORMS = {
     'taobao-splash': 'def clean: if type == "array" then map(clean) elif type == "object" then with_entries(if .key == "taobao-splash" and (.value | type) == "object" then .value |= (if (.data | type) == "array" then .data = [] else . end) else .value |= clean end) else . end; clean',
@@ -26,9 +26,9 @@ BODY_TRANSFORMS = {
     'xhs-splash': 'if type == "object" then if (.data | type) == "object" then (if (.data.ads_groups | type) == "array" then .data.ads_groups = [] else . end) | del(.data.splash, .data.loading_img) else . end else . end',
     'iqiyi-ad': 'if type == "object" then if .errorCode == 0 then del(.adSlots, .splashLottieFile, .splashUiConfig) else . end else . end',
     'youku-ad': 'if type == "object" then if (.data | type) == "object" then if (.data.data | type) == "object" then del(.data.data.ad, .data.data.ykad) else . end else . end else . end',
-    'smzdm-loading': 'if type == "object" then del(.data) else . end',
+    'smzdm-loading': 'if type == "object" and .code == 0 and (.data | type) == "object" then del(.data.splash) else . end',
     'rail-ad': 'if type == "object" then (if (.materialsList | type) == "array" then .materialsList = [] else . end) | (if (.advertParam | type) == "object" and (.advertParam.skipTime | type) == "number" then .advertParam.skipTime = 0 else . end) else . end',
-    'luckin-ad': 'if type == "object" then {status:"SUCCESS"} else . end',
+    'luckin-ad': 'if type == "object" and .status == "SUCCESS" and (.data | type) == "object" then del(.data.ad) else . end',
     "bilibili-splash": 'if type == "object" then if (.data | type) == "object" then .data |= with_entries(if (.key == "show" or .key == "event_list" or .key == "list") and (.value | type) == "array" then .value = [] else . end) else . end else . end',
     "zhihu-launch": 'def clean: if type == "array" then map(clean) elif type == "object" then with_entries(.value |= clean) | (if has("img_play_duration") and (.img_play_duration | type) == "number" then .img_play_duration = 0 else . end) | (if has("launch_timeout") and (.launch_timeout | type) == "number" then .launch_timeout = 0 else . end) elif type == "string" and (contains("img_play_duration") or contains("launch_timeout")) then . as $original | try (fromjson | clean | tojson) catch $original else . end; clean',
 }
@@ -134,7 +134,8 @@ def select_rules(source, policy):
     seeds = {(r.get("source_section", r["section"]), r["source_rule"]): r for r in policy["reviewed_rules"]}
     allowed = defaultdict(set)
     for row in policy["reviewed_rules"]:
-        allowed[row["app"]].update(row["hosts"])
+        if not row.get("manual_only"):
+            allowed[row["app"]].update(row["hosts"])
     for app, hosts in policy.get('auto_update_hosts', {}).items():
         allowed[app].update(hosts)
     upstream_rows = parse_source(source)
@@ -166,7 +167,7 @@ def select_rules(source, policy):
                     skipped["action-not-allowed"] += 1
                     continue
                 canonical, hosts, path = authority(pattern)
-                if canonical in active_reviewed_patterns:
+                if canonical in active_reviewed_patterns or canonical + r'(?:/|\?|$)' in active_reviewed_patterns:
                     skipped["already-covered-by-reviewed-rule"] += 1
                     continue
                 if not set(hosts) <= allowed[upstream["app"]]:
@@ -179,6 +180,9 @@ def select_rules(source, policy):
                 if dated and int(dated.group(1)) < datetime.now(timezone.utc).year:
                     skipped["dated-historical-rule"] += 1
                     continue
+                if '.*' in path or '.+' in path:
+                    skipped["wildcard-path-requires-review"] += 1
+                    continue
                 if len(canonical) > 600 or "|" in path or "(?" in path or re.search(r"\\[1-9]", path):
                     skipped["complex-or-mixed-new-path"] += 1
                     continue
@@ -186,7 +190,10 @@ def select_rules(source, policy):
                     skipped["not-explicit-startup-ad"] += 1
                     continue
                 if re.search(r'(?<!\\)[A-Za-z0-9_]$', canonical):
-                    canonical += r'(?:/|\?|$)'
+                    if r'\?' in path:
+                        canonical += r'(?:&|$)' if '=' in path.split(r'\?')[-1] else r'(?:=|&|$)'
+                    else:
+                        canonical += r'(?:/|\?|$)'
                 row = {"app": upstream["app"], "section": upstream["section"], "pattern": canonical,
                        "action": action, "hosts": hosts, "selection": "bounded-upstream-update"}
             except (ValueError, re.error):
@@ -379,6 +386,7 @@ def generate(source, repository, branch, output_dir, input_mode, policy):
         "focus_app_counts": {app:sum(r['app'] == app for r in rows) for app in ('哔哩哔哩','斗鱼直播','微博','知乎')},
         "input_mode": input_mode,
         "app_labels": len({r["app"] for r in rows}),
+        "rewrite_hosts": sorted({host for row in rows for host in row["hosts"]}),
         "exact_hosts": len({h for r in rows for h in r["hosts"]}),
         'native_exact_ad_domain_rules':sum(r['section']=='Rule' for r in rows),
         'pre_reviewed_update_hosts':len({h for hs in policy.get('auto_update_hosts',{}).values() for h in hs}),

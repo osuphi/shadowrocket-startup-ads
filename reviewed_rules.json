@@ -15,7 +15,7 @@
     {
       "app": "百度",
       "section": "URL Rewrite",
-      "pattern": "^https?://baichuan\\.baidu\\.com/rs/adpmobile/launch",
+      "pattern": "^https?://baichuan\\.baidu\\.com/rs/adpmobile/launch(?:/|\\?|$)",
       "action": "- reject",
       "hosts": [
         "baichuan.baidu.com"
@@ -25,7 +25,7 @@
     {
       "app": "刺猬猫阅读",
       "section": "URL Rewrite",
-      "pattern": "^https?://app\\.hbooker\\.com/setting/get_startpage_url_list",
+      "pattern": "^https?://app\\.hbooker\\.com/setting/get_startpage_url_list(?:/|\\?|$)",
       "action": "- reject",
       "hosts": [
         "app.hbooker.com"
@@ -35,7 +35,7 @@
     {
       "app": "当当阅读",
       "section": "URL Rewrite",
-      "pattern": "^https?://e\\.dangdang\\.com/media/api.+\\?action=getDeviceStartPage",
+      "pattern": "^https?://e\\.dangdang\\.com/media/api[^?#]*\\?(?:[^#]*&)?action=getDeviceStartPage(?:&|$)",
       "action": "- reject",
       "hosts": [
         "e.dangdang.com"
@@ -45,7 +45,7 @@
     {
       "app": "当当阅读",
       "section": "URL Rewrite",
-      "pattern": "^https?://e\\.dangdang\\.com/.+?getDeviceStartPage",
+      "pattern": "^https?://e\\.dangdang\\.com/(?:[^/?#]+/)*getDeviceStartPage/?(?:\\?|$)",
       "action": "- reject",
       "hosts": [
         "e.dangdang.com"
@@ -55,7 +55,7 @@
     {
       "app": "大众点评",
       "section": "URL Rewrite",
-      "pattern": "^https?://mapi\\.dianping\\.com/mapi/operating/loadsplashconfig",
+      "pattern": "^https?://mapi\\.dianping\\.com/mapi/operating/loadsplashconfig(?:/|\\?|$)",
       "action": "- reject",
       "hosts": [
         "mapi.dianping.com"
@@ -65,7 +65,7 @@
     {
       "app": "得物",
       "section": "URL Rewrite",
-      "pattern": "^https?://app\\.dewu\\.com/api/v1/app/advertisement",
+      "pattern": "^https?://app\\.dewu\\.com/api/v1/app/advertisement(?:/|\\?|$)",
       "action": "- reject",
       "hosts": [
         "app.dewu.com"
@@ -85,7 +85,7 @@
     {
       "app": "DLabel云标签",
       "section": "URL Rewrite",
-      "pattern": "^https://imagepc\\.ctaiot\\.com/dlabel/0/startpage",
+      "pattern": "^https://imagepc\\.ctaiot\\.com/dlabel/0/startpage(?:/|\\?|$)",
       "action": "- reject",
       "hosts": [
         "imagepc.ctaiot.com"
@@ -95,7 +95,7 @@
     {
       "app": "DLabel云标签",
       "section": "URL Rewrite",
-      "pattern": "^https://dudian\\-oss\\.oss\\-cn\\-shenzhen\\.aliyuncs\\.com/dlabel/1/startpage",
+      "pattern": "^https://dudian\\-oss\\.oss\\-cn\\-shenzhen\\.aliyuncs\\.com/dlabel/1/startpage(?:/|\\?|$)",
       "action": "- reject",
       "hosts": [
         "dudian-oss.oss-cn-shenzhen.aliyuncs.com"
@@ -105,7 +105,7 @@
     {
       "app": "盖得排行",
       "section": "URL Rewrite",
-      "pattern": "^https?://zone\\.guiderank\\-app\\.com/guiderank-web/app/ad/listLaunchADByCity\\.do",
+      "pattern": "^https?://zone\\.guiderank\\-app\\.com/guiderank-web/app/ad/listLaunchADByCity\\.do(?:/|\\?|$)",
       "action": "- reject",
       "hosts": [
         "zone.guiderank-app.com"
@@ -115,7 +115,7 @@
     {
       "app": "高德地图",
       "section": "URL Rewrite",
-      "pattern": "^https?://amap\\-aos\\-info\\-nogw\\.amap\\.com/ws/aos/alimama/splash_screen_rt",
+      "pattern": "^https?://amap\\-aos\\-info\\-nogw\\.amap\\.com/ws/aos/alimama/splash_screen_rt(?:/|\\?|$)",
       "action": "- reject",
       "hosts": [
         "amap-aos-info-nogw.amap.com"
@@ -125,7 +125,7 @@
     {
       "app": "杭州公交",
       "section": "URL Rewrite",
-      "pattern": "^https?://m\\.ibuscloud\\.com/v\\d/app/getStartPage",
+      "pattern": "^https?://m\\.ibuscloud\\.com/v\\d/app/getStartPage(?:/|\\?|$)",
       "action": "- reject",
       "hosts": [
         "m.ibuscloud.com"
@@ -145,7 +145,7 @@
     {
       "app": "驾校一点通",
       "section": "URL Rewrite",
-      "pattern": "^https?://richmanrules\\.ksedt\\.com/intellectWaterfall(Bidding)?/find",
+      "pattern": "^https?://richmanrules\\.ksedt\\.com/intellectWaterfall(Bidding)?/find(?:/|\\?|$)",
       "action": "- reject",
       "hosts": [
         "richmanrules.ksedt.com"
@@ -155,7 +155,7 @@
     {
       "app": "Keep",
       "section": "URL Rewrite",
-      "pattern": "^https?://kad\\.gotokeep\\.com/op-engine-webapp/v\\d/ad",
+      "pattern": "^https?://kad\\.gotokeep\\.com/op-engine-webapp/v\\d/ad/?(?:\\?|$)",
       "action": "- reject",
       "hosts": [
         "kad.gotokeep.com"
@@ -165,7 +165,7 @@
     {
       "app": "两步路",
       "section": "URL Rewrite",
-      "pattern": "^https?://helper\\.2bulu\\.com/getSplash",
+      "pattern": "^https?://helper\\.2bulu\\.com/getSplash(?:/|\\?|$)",
       "action": "- reject",
       "hosts": [
         "helper.2bulu.com"
@@ -175,7 +175,7 @@
     {
       "app": "linxi",
       "section": "URL Rewrite",
-      "pattern": "^https?://api\\.internetofcity\\.cn/api/resource/anon/popups/getSplashList",
+      "pattern": "^https?://api\\.internetofcity\\.cn/api/resource/anon/popups/getSplashList(?:/|\\?|$)",
       "action": "- reject",
       "hosts": [
         "api.internetofcity.cn"
@@ -185,7 +185,7 @@
     {
       "app": "漫画人",
       "section": "URL Rewrite",
-      "pattern": "^https?://mangaapi\\.manhuaren\\.com/v\\d/public/getStartPageAds",
+      "pattern": "^https?://mangaapi\\.manhuaren\\.com/v\\d/public/getStartPageAds(?:/|\\?|$)",
       "action": "- reject",
       "hosts": [
         "mangaapi.manhuaren.com"
@@ -205,7 +205,7 @@
     {
       "app": "拼多多",
       "section": "URL Rewrite",
-      "pattern": "^https?://(?:api\\.pinduoduo\\.com|api\\.yangkeduo\\.com)/api/cappuccino/splash",
+      "pattern": "^https?://(?:api\\.pinduoduo\\.com|api\\.yangkeduo\\.com)/api/cappuccino/splash(?:/|\\?|$)",
       "action": "- reject",
       "hosts": [
         "api.pinduoduo.com",
@@ -216,7 +216,7 @@
     {
       "app": "前程无忧 51Job",
       "section": "URL Rewrite",
-      "pattern": "^https?://(?:appapi\\.51job\\.com|appapi\\.51jobapp\\.com)/api/market/get_launch",
+      "pattern": "^https?://(?:appapi\\.51job\\.com|appapi\\.51jobapp\\.com)/api/market/get_launch(?:/|\\?|$)",
       "action": "- reject",
       "hosts": [
         "appapi.51job.com",
@@ -227,7 +227,7 @@
     {
       "app": "起点读书",
       "section": "URL Rewrite",
-      "pattern": "^https?://mage\\.if\\.qidian\\.com/argus/api/v\\d/client/getsplashscreen",
+      "pattern": "^https?://mage\\.if\\.qidian\\.com/argus/api/v\\d/client/getsplashscreen(?:/|\\?|$)",
       "action": "- reject",
       "hosts": [
         "mage.if.qidian.com"
@@ -257,7 +257,7 @@
     {
       "app": "去哪儿",
       "section": "URL Rewrite",
-      "pattern": "^https?://client\\.qunar\\.com/pitcher-proxy\\?qrt=p_splashAd",
+      "pattern": "^https?://client\\.qunar\\.com/pitcher-proxy\\?qrt=p_splashAd(?:&|$)",
       "action": "- reject",
       "hosts": [
         "client.qunar.com"
@@ -267,7 +267,7 @@
     {
       "app": "神马",
       "section": "URL Rewrite",
-      "pattern": "^https?://editor\\.sm\\.cn/launch_picture",
+      "pattern": "^https?://editor\\.sm\\.cn/launch_picture(?:/|\\?|$)",
       "action": "- reject",
       "hosts": [
         "editor.sm.cn"
@@ -277,7 +277,7 @@
     {
       "app": "识货",
       "section": "URL Rewrite",
-      "pattern": "^https?://sh\\-gateway\\.shihuo\\.cn/v\\d/services/sh-adapi/home/screen",
+      "pattern": "^https?://sh\\-gateway\\.shihuo\\.cn/v\\d/services/sh-adapi/home/screen(?:/|\\?|$)",
       "action": "- reject",
       "hosts": [
         "sh-gateway.shihuo.cn"
@@ -297,7 +297,7 @@
     {
       "app": "腾讯新闻",
       "section": "URL Rewrite",
-      "pattern": "^https?://r\\.inews\\.qq\\.com/getSplash",
+      "pattern": "^https?://r\\.inews\\.qq\\.com/getSplash(?:/|\\?|$)",
       "action": "- reject",
       "hosts": [
         "r.inews.qq.com"
@@ -307,7 +307,7 @@
     {
       "app": "腾讯游戏",
       "section": "URL Rewrite",
-      "pattern": "^https?://qt\\.qq\\.com/lua/mengyou/get_splash_screen_info",
+      "pattern": "^https?://qt\\.qq\\.com/lua/mengyou/get_splash_screen_info(?:/|\\?|$)",
       "action": "- reject",
       "hosts": [
         "qt.qq.com"
@@ -337,7 +337,7 @@
     {
       "app": "完美世界电竞",
       "section": "URL Rewrite",
-      "pattern": "^https?://api\\.wmpvp\\.com/api/v\\d/config/promote",
+      "pattern": "^https?://api\\.wmpvp\\.com/api/v\\d/config/promote(?:/|\\?|$)",
       "action": "- reject",
       "hosts": [
         "api.wmpvp.com"
@@ -347,7 +347,7 @@
     {
       "app": "西窗烛",
       "section": "URL Rewrite",
-      "pattern": "^https?://lchttpapi\\.xczim\\.com/1\\.1/functions/getLaunchImageForIOS",
+      "pattern": "^https?://lchttpapi\\.xczim\\.com/1\\.1/functions/getLaunchImageForIOS(?:/|\\?|$)",
       "action": "- reject",
       "hosts": [
         "lchttpapi.xczim.com"
@@ -376,7 +376,7 @@
     {
       "app": "医考帮",
       "section": "URL Rewrite",
-      "pattern": "^https?://api\\.yikaobang\\.com\\.cn/index\\.php/Client/main/startPage",
+      "pattern": "^https?://api\\.yikaobang\\.com\\.cn/index\\.php/Client/main/startPage(?:/|\\?|$)",
       "action": "- reject",
       "hosts": [
         "api.yikaobang.com.cn"
@@ -386,7 +386,7 @@
     {
       "app": "一起考教师",
       "section": "URL Rewrite",
-      "pattern": "^https?://api\\.17kjs\\.com/meta/ads_targets",
+      "pattern": "^https?://api\\.17kjs\\.com/meta/ads_targets(?:/|\\?|$)",
       "action": "- reject",
       "hosts": [
         "api.17kjs.com"
@@ -396,7 +396,7 @@
     {
       "app": "指点天下",
       "section": "URL Rewrite",
-      "pattern": "^https?://zua\\.zhidiantianxia\\.cn/api/adverts",
+      "pattern": "^https?://zua\\.zhidiantianxia\\.cn/api/adverts(?:/|\\?|$)",
       "action": "- reject",
       "hosts": [
         "zua.zhidiantianxia.cn"
@@ -426,7 +426,7 @@
     {
       "app": "爱牵挂care",
       "section": "Map Local",
-      "pattern": "^https?://manager\\.aiqiangua\\.com:8080/AqgNews/api/start_ad\\.do",
+      "pattern": "^https?://manager\\.aiqiangua\\.com:8080/AqgNews/api/start_ad\\.do(?:/|\\?|$)",
       "action": "data-type=text data=\"{}\" header=\"Content-Type:application/json\"",
       "hosts": [
         "manager.aiqiangua.com"
@@ -436,7 +436,7 @@
     {
       "app": "爱桐乡",
       "section": "Map Local",
-      "pattern": "^https?://mapi\\.txcmapp\\.com/api/open/atx2/ad\\.php",
+      "pattern": "^https?://mapi\\.txcmapp\\.com/api/open/atx2/ad\\.php(?:/|\\?|$)",
       "action": "data-type=text data=\" \"",
       "hosts": [
         "mapi.txcmapp.com"
@@ -446,7 +446,7 @@
     {
       "app": "百度输入法",
       "section": "Map Local",
-      "pattern": "^https?://mime\\.baidu\\.com/v5/start_screen_ads/list",
+      "pattern": "^https?://mime\\.baidu\\.com/v5/start_screen_ads/list(?:/|\\?|$)",
       "action": "data-type=text data=\"{}\" header=\"Content-Type:application/json\"",
       "hosts": [
         "mime.baidu.com"
@@ -456,7 +456,7 @@
     {
       "app": "半月谈",
       "section": "Map Local",
-      "pattern": "^https?://www\\.banyuetanapp\\.com/byt-api/ad/getAdvertList\\?adSpaceId=100000002",
+      "pattern": "^https?://www\\.banyuetanapp\\.com/byt-api/ad/getAdvertList\\?adSpaceId=100000002(?:&|$)",
       "action": "data-type=text data=\" \"",
       "hosts": [
         "www.banyuetanapp.com"
@@ -466,7 +466,7 @@
     {
       "app": "乐刻",
       "section": "Map Local",
-      "pattern": "^https?://lens\\.leoao\\.com/lens/conduct/app/rpc/v2/com\\.lefit\\.dubbo\\.cms\\.api\\.front\\.AppAdvertisingFrontService/getAppAdvertisingNew",
+      "pattern": "^https?://lens\\.leoao\\.com/lens/conduct/app/rpc/v2/com\\.lefit\\.dubbo\\.cms\\.api\\.front\\.AppAdvertisingFrontService/getAppAdvertisingNew(?:/|\\?|$)",
       "action": "data-type=text data=\"{}\" header=\"Content-Type:application/json\"",
       "hosts": [
         "lens.leoao.com"
@@ -476,7 +476,7 @@
     {
       "app": "达达骑士版",
       "section": "Map Local",
-      "pattern": "^https?://delivery\\-api\\.imdada\\.cn/v2_0/dada/promote/imax\\?privacyParam",
+      "pattern": "^https?://delivery\\-api\\.imdada\\.cn/v2_0/dada/promote/imax\\?privacyParam(?:=|&|$)",
       "action": "data-type=text data=\"{}\" header=\"Content-Type:application/json\"",
       "hosts": [
         "delivery-api.imdada.cn"
@@ -486,7 +486,7 @@
     {
       "app": "大疆商城",
       "section": "Map Local",
-      "pattern": "^https://se\\-api\\.djiits\\.com/api/components/launch_ad\\.json\\?abbrv_url=1&country=cn&language=zh-CN",
+      "pattern": "^https://se\\-api\\.djiits\\.com/api/components/launch_ad\\.json\\?abbrv_url=1&country=cn&language=zh-CN(?:&|$)",
       "action": "data-type=text data=\"{}\" header=\"Content-Type:application/json\"",
       "hosts": [
         "se-api.djiits.com"
@@ -506,7 +506,7 @@
     {
       "app": "返利网",
       "section": "Map Local",
-      "pattern": "^https?://(?:l0\\.51fanli\\.net|l1\\.51fanli\\.net|l2\\.51fanli\\.net|l3\\.51fanli\\.net|l4\\.51fanli\\.net|l5\\.51fanli\\.net|l6\\.51fanli\\.net|l7\\.51fanli\\.net|l8\\.51fanli\\.net|l9\\.51fanli\\.net)/app/images/splash/202\\d{1}/\\d{2}/.*.jpg",
+      "pattern": "^https?://(?:l0\\.51fanli\\.net|l1\\.51fanli\\.net|l2\\.51fanli\\.net|l3\\.51fanli\\.net|l4\\.51fanli\\.net|l5\\.51fanli\\.net|l6\\.51fanli\\.net|l7\\.51fanli\\.net|l8\\.51fanli\\.net|l9\\.51fanli\\.net)/app/images/splash/202\\d{1}/\\d{2}/[^?#]+\\.jpg/?(?:\\?|$)",
       "action": "data-type=text data=\" \"",
       "hosts": [
         "l0.51fanli.net",
@@ -525,7 +525,7 @@
     {
       "app": "凤凰秀",
       "section": "Map Local",
-      "pattern": "^https?://api\\.fengshows\\.com/api/launchAD",
+      "pattern": "^https?://api\\.fengshows\\.com/api/launchAD(?:/|\\?|$)",
       "action": "data-type=tiny-gif",
       "hosts": [
         "api.fengshows.com"
@@ -545,7 +545,7 @@
     {
       "app": "广汽传祺",
       "section": "Map Local",
-      "pattern": "^https?://gsp\\.gacmotor\\.com/gateway/webapi/baseinfo/advertise/getAdvertiseByPositionCode\\?positionCode=1",
+      "pattern": "^https?://gsp\\.gacmotor\\.com/gateway/webapi/baseinfo/advertise/getAdvertiseByPositionCode\\?positionCode=1(?:&|$)",
       "action": "data-type=text data=\"{}\" header=\"Content-Type:application/json\"",
       "hosts": [
         "gsp.gacmotor.com"
@@ -555,7 +555,7 @@
     {
       "app": "故宫博物馆小程序",
       "section": "Map Local",
-      "pattern": "^https?://gugongmini\\.dpm\\.org\\.cn/gugong_applet/open-screen",
+      "pattern": "^https?://gugongmini\\.dpm\\.org\\.cn/gugong_applet/open-screen(?:/|\\?|$)",
       "action": "data-type=text data=\"{}\" header=\"Content-Type:application/json\"",
       "hosts": [
         "gugongmini.dpm.org.cn"
@@ -565,7 +565,7 @@
     {
       "app": "嗨学",
       "section": "Map Local",
-      "pattern": "^https://www\\.haixue\\.com/advert/app/adInfo/v1/queryAdByPositionCode",
+      "pattern": "^https://www\\.haixue\\.com/advert/app/adInfo/v1/queryAdByPositionCode(?:/|\\?|$)",
       "action": "data-type=text data=\"{}\" header=\"Content-Type:application/json\"",
       "hosts": [
         "www.haixue.com"
@@ -575,7 +575,7 @@
     {
       "app": "机核网",
       "section": "Map Local",
-      "pattern": "^https?://www\\.gcores\\.com/gapi/v1/app-start-pages\\?page",
+      "pattern": "^https?://www\\.gcores\\.com/gapi/v1/app-start-pages\\?page(?:=|&|$)",
       "action": "data-type=text data=\"{}\" header=\"Content-Type:application/json\"",
       "hosts": [
         "www.gcores.com"
@@ -585,7 +585,7 @@
     {
       "app": "京东云无线宝",
       "section": "Map Local",
-      "pattern": "^https?://router\\-app\\-api\\.jdcloud\\.com/v\\d/board/routerAppSplash",
+      "pattern": "^https?://router\\-app\\-api\\.jdcloud\\.com/v\\d/board/routerAppSplash(?:/|\\?|$)",
       "action": "data-type=text data=\" \"",
       "hosts": [
         "router-app-api.jdcloud.com"
@@ -595,7 +595,7 @@
     {
       "app": "开源中国",
       "section": "Map Local",
-      "pattern": "^https?://www\\.oschina\\.net/action/apiv2/get_launcher",
+      "pattern": "^https?://www\\.oschina\\.net/action/apiv2/get_launcher(?:/|\\?|$)",
       "action": "data-type=tiny-gif",
       "hosts": [
         "www.oschina.net"
@@ -605,7 +605,7 @@
     {
       "app": "看东方（百视TV）",
       "section": "Map Local",
-      "pattern": "^https://bp\\-api\\.bestv\\.com\\.cn/cms/api/free/open/advertisingV2",
+      "pattern": "^https://bp\\-api\\.bestv\\.com\\.cn/cms/api/free/open/advertisingV2(?:/|\\?|$)",
       "action": "data-type=text data=\"{}\" header=\"Content-Type:application/json\"",
       "hosts": [
         "bp-api.bestv.com.cn"
@@ -615,7 +615,7 @@
     {
       "app": "乐堡潮玩馆小程序",
       "section": "Map Local",
-      "pattern": "^https?://tbgapplet\\.carlsberg\\.asia/tuborg/banner/loading",
+      "pattern": "^https?://tbgapplet\\.carlsberg\\.asia/tuborg/banner/loading(?:/|\\?|$)",
       "action": "data-type=text data=\"{}\" header=\"Content-Type:application/json\"",
       "hosts": [
         "tbgapplet.carlsberg.asia"
@@ -625,7 +625,7 @@
     {
       "app": "联想至像打印",
       "section": "Map Local",
-      "pattern": "^https://abcapi\\.lenovoimage\\.com/v1/promote/startup",
+      "pattern": "^https://abcapi\\.lenovoimage\\.com/v1/promote/startup(?:/|\\?|$)",
       "action": "data-type=text data=\"{}\" header=\"Content-Type:application/json\"",
       "hosts": [
         "abcapi.lenovoimage.com"
@@ -635,7 +635,7 @@
     {
       "app": "lofter",
       "section": "Map Local",
-      "pattern": "^https?://ad\\.lofter\\.com/v1\\.1/yitou/madr",
+      "pattern": "^https?://ad\\.lofter\\.com/v1\\.1/yitou/madr(?:/|\\?|$)",
       "action": "data-type=text data=\" \"",
       "hosts": [
         "ad.lofter.com"
@@ -655,7 +655,7 @@
     {
       "app": "马达出行",
       "section": "Map Local",
-      "pattern": "^https://mada\\-travel\\.17u\\.cn/mdapi/config/ads",
+      "pattern": "^https://mada\\-travel\\.17u\\.cn/mdapi/config/ads(?:/|\\?|$)",
       "action": "data-type=text data=\"{}\" header=\"Content-Type:application/json\"",
       "hosts": [
         "mada-travel.17u.cn"
@@ -665,7 +665,7 @@
     {
       "app": "麦当劳",
       "section": "Map Local",
-      "pattern": "^https?://api\\.mcd\\.cn/bff/portal/home/splash",
+      "pattern": "^https?://api\\.mcd\\.cn/bff/portal/home/splash/?(?:\\?|$)",
       "action": "data-type=text data=\" \"",
       "hosts": [
         "api.mcd.cn"
@@ -706,7 +706,7 @@
     {
       "app": "牛听听",
       "section": "Map Local",
-      "pattern": "^https://gateway\\.benewtech\\.cn/resources-app/app/startup/prepage",
+      "pattern": "^https://gateway\\.benewtech\\.cn/resources-app/app/startup/prepage(?:/|\\?|$)",
       "action": "data-type=text data=\"{}\" header=\"Content-Type:application/json\"",
       "hosts": [
         "gateway.benewtech.cn"
@@ -716,7 +716,7 @@
     {
       "app": "ONE",
       "section": "Map Local",
-      "pattern": "^https?://v3\\.wufazhuce\\.com:8000/api/adpreloadlist",
+      "pattern": "^https?://v3\\.wufazhuce\\.com:8000/api/adpreloadlist(?:/|\\?|$)",
       "action": "data-type=text data=\"{}\" header=\"Content-Type:application/json\"",
       "hosts": [
         "v3.wufazhuce.com"
@@ -766,7 +766,7 @@
     {
       "app": "去哪儿",
       "section": "Map Local",
-      "pattern": "^https?://homefront\\.qunar\\.com/front/splash/ad",
+      "pattern": "^https?://homefront\\.qunar\\.com/front/splash/ad(?:/|\\?|$)",
       "action": "data-type=text data=\"{}\" header=\"Content-Type:application/json\"",
       "hosts": [
         "homefront.qunar.com"
@@ -776,7 +776,7 @@
     {
       "app": "日产智联",
       "section": "Map Local",
-      "pattern": "^https?://oneapph5\\.dongfeng\\-nissan\\.com\\.cn/mb-gw/vmsp-discover/rest/business-service/v1/advert/advertinfo",
+      "pattern": "^https?://oneapph5\\.dongfeng\\-nissan\\.com\\.cn/mb-gw/vmsp-discover/rest/business-service/v1/advert/advertinfo(?:/|\\?|$)",
       "action": "data-type=text data=\"{}\" header=\"Content-Type:application/json\"",
       "hosts": [
         "oneapph5.dongfeng-nissan.com.cn"
@@ -786,7 +786,7 @@
     {
       "app": "日淘任意门",
       "section": "Map Local",
-      "pattern": "^https?://app\\.meruki\\.cn/\\?n=Sig\\.Front\\.AppFront\\.GetOpenAdDoorzo",
+      "pattern": "^https?://app\\.meruki\\.cn/\\?n=Sig\\.Front\\.AppFront\\.GetOpenAdDoorzo(?:&|$)",
       "action": "data-type=text data=\"{}\" header=\"Content-Type:application/json\"",
       "hosts": [
         "app.meruki.cn"
@@ -796,7 +796,7 @@
     {
       "app": "省省回头车",
       "section": "Map Local",
-      "pattern": "^https://www\\.ymm56\\.com/short-distance-match-app/openAppAd",
+      "pattern": "^https://www\\.ymm56\\.com/short-distance-match-app/openAppAd(?:/|\\?|$)",
       "action": "data-type=text data=\"{}\" header=\"Content-Type:application/json\"",
       "hosts": [
         "www.ymm56.com"
@@ -806,7 +806,7 @@
     {
       "app": "苏e行",
       "section": "Map Local",
-      "pattern": "^https?://api\\.bwton\\.com/bas/ad",
+      "pattern": "^https?://api\\.bwton\\.com/bas/ad/?(?:\\?|$)",
       "action": "data-type=text data=\" \"",
       "hosts": [
         "api.bwton.com"
@@ -816,7 +816,7 @@
     {
       "app": "太平洋知科技",
       "section": "Map Local",
-      "pattern": "^https?://mrobot\\.pconline\\.com\\.cn/s-900/onlineinfo/cms/launch",
+      "pattern": "^https?://mrobot\\.pconline\\.com\\.cn/s-900/onlineinfo/cms/launch(?:/|\\?|$)",
       "action": "data-type=text data=\" \"",
       "hosts": [
         "mrobot.pconline.com.cn"
@@ -826,7 +826,7 @@
     {
       "app": "一淘",
       "section": "Map Local",
-      "pattern": "^https?://acs\\.m\\.taobao\\.com/gw/mtop\\.etao\\.noah\\.query/.+tao_splash",
+      "pattern": "^https?://acs\\.m\\.taobao\\.com/gw/mtop\\.etao\\.noah\\.query/[^?#]+tao_splash(?:/|\\?|$)",
       "action": "data-type=text data=\"{}\" header=\"Content-Type:application/json\"",
       "hosts": [
         "acs.m.taobao.com"
@@ -876,7 +876,7 @@
     {
       "app": "微店",
       "section": "Map Local",
-      "pattern": "^https?://thor\\.weidian\\.com/ares/home\\.splash",
+      "pattern": "^https?://thor\\.weidian\\.com/ares/home\\.splash(?:/|\\?|$)",
       "action": "data-type=text data=\" \"",
       "hosts": [
         "thor.weidian.com"
@@ -886,7 +886,7 @@
     {
       "app": "向日葵",
       "section": "Map Local",
-      "pattern": "^https?://client\\-api\\-v2\\.oray\\.com/materials/SLCC_IOS_STARTUP",
+      "pattern": "^https?://client\\-api\\-v2\\.oray\\.com/materials/SLCC_IOS_STARTUP(?:/|\\?|$)",
       "action": "data-type=text data=\"{}\" header=\"Content-Type:application/json\"",
       "hosts": [
         "client-api-v2.oray.com"
@@ -896,7 +896,7 @@
     {
       "app": "闲鱼",
       "section": "Map Local",
-      "pattern": "^https://acs\\.m\\.goofish\\.com/gw/mtop\\.taobao\\.idlecommerce\\.splash\\.ads",
+      "pattern": "^https://acs\\.m\\.goofish\\.com/gw/mtop\\.taobao\\.idlecommerce\\.splash\\.ads(?:/|\\?|$)",
       "action": "data-type=text data=\"{}\" header=\"Content-Type:application/json\"",
       "hosts": [
         "acs.m.goofish.com"
@@ -906,7 +906,7 @@
     {
       "app": "小Biu智家",
       "section": "Map Local",
-      "pattern": "^https?://shcss\\.suning\\.com/shcss-web/api/appImage/queryAppImage\\.do",
+      "pattern": "^https?://shcss\\.suning\\.com/shcss-web/api/appImage/queryAppImage\\.do(?:/|\\?|$)",
       "action": "data-type=text data=\" \"",
       "hosts": [
         "shcss.suning.com"
@@ -926,7 +926,7 @@
     {
       "app": "小米打印",
       "section": "Map Local",
-      "pattern": "^https?://api\\-miprint\\.hannto\\.com/v1/c/res/app/ad/\\?app_version",
+      "pattern": "^https?://api\\-miprint\\.hannto\\.com/v1/c/res/app/ad/\\?app_version(?:=|&|$)",
       "action": "data-type=text data=\"{}\" header=\"Content-Type:application/json\"",
       "hosts": [
         "api-miprint.hannto.com"
@@ -936,7 +936,7 @@
     {
       "app": "小象超市",
       "section": "Map Local",
-      "pattern": "^https?://mall\\.meituan\\.com/api/c/homepage/splash",
+      "pattern": "^https?://mall\\.meituan\\.com/api/c/homepage/splash(?:/|\\?|$)",
       "action": "data-type=text data=\"{}\" header=\"Content-Type:application/json\"",
       "hosts": [
         "mall.meituan.com"
@@ -946,7 +946,7 @@
     {
       "app": "小宇宙",
       "section": "Map Local",
-      "pattern": "^https?://api\\.xiaoyuzhoufm\\.com/v\\d/flash",
+      "pattern": "^https?://api\\.xiaoyuzhoufm\\.com/v\\d/flash(?:/|\\?|$)",
       "action": "data-type=text data=\"{}\" header=\"Content-Type:application/json\"",
       "hosts": [
         "api.xiaoyuzhoufm.com"
@@ -956,7 +956,7 @@
     {
       "app": "希尔顿",
       "section": "Map Local",
-      "pattern": "^https?://wcprd\\.hilton\\.com\\.cn/app-middleware/graphql\\?type=splashAd",
+      "pattern": "^https?://wcprd\\.hilton\\.com\\.cn/app-middleware/graphql\\?type=splashAd(?:&|$)",
       "action": "data-type=text data=\" \"",
       "hosts": [
         "wcprd.hilton.com.cn"
@@ -966,7 +966,7 @@
     {
       "app": "迅游加速器",
       "section": "Map Local",
-      "pattern": "^https?://portal\\-xunyou\\.qingcdn\\.com/api/v\\d/ios/configs/splash_ad",
+      "pattern": "^https?://portal\\-xunyou\\.qingcdn\\.com/api/v\\d/ios/configs/splash_ad(?:/|\\?|$)",
       "action": "data-type=text data=\" \"",
       "hosts": [
         "portal-xunyou.qingcdn.com"
@@ -976,7 +976,7 @@
     {
       "app": "亚朵开屏",
       "section": "Map Local",
-      "pattern": "^https?://api2\\.yaduo\\.com/atourlife/activity/appLaunch",
+      "pattern": "^https?://api2\\.yaduo\\.com/atourlife/activity/appLaunch(?:/|\\?|$)",
       "action": "data-type=text data=\"{}\" header=\"Content-Type:application/json\"",
       "hosts": [
         "api2.yaduo.com"
@@ -986,7 +986,7 @@
     {
       "app": "永安行",
       "section": "Map Local",
-      "pattern": "^https://api5\\.youonbike\\.com/ibike-rest-service/user/fun_IBF_GetAdvert",
+      "pattern": "^https://api5\\.youonbike\\.com/ibike-rest-service/user/fun_IBF_GetAdvert(?:/|\\?|$)",
       "action": "data-type=text data=\"{}\" header=\"Content-Type:application/json\"",
       "hosts": [
         "api5.youonbike.com"
@@ -1006,7 +1006,7 @@
     {
       "app": "猿辅导",
       "section": "Map Local",
-      "pattern": "^https?://xyst\\.yuanfudao\\.com/iphone/splashesV\\d",
+      "pattern": "^https?://xyst\\.yuanfudao\\.com/iphone/splashesV\\d(?:/|\\?|$)",
       "action": "data-type=text data=\" \"",
       "hosts": [
         "xyst.yuanfudao.com"
@@ -1016,7 +1016,7 @@
     {
       "app": "掌上鹿城",
       "section": "Map Local",
-      "pattern": "^https?://vapp\\.tmuyun\\.com/api/app_start_page/list/new",
+      "pattern": "^https?://vapp\\.tmuyun\\.com/api/app_start_page/list/new(?:/|\\?|$)",
       "action": "data-type=text data=\"{}\" header=\"Content-Type:application/json\"",
       "hosts": [
         "vapp.tmuyun.com"
@@ -1026,7 +1026,7 @@
     {
       "app": "掌上英雄联盟",
       "section": "Map Local",
-      "pattern": "^https?://us\\.l\\.qq\\.com/exapp",
+      "pattern": "^https?://us\\.l\\.qq\\.com/exapp(?:/|\\?|$)",
       "action": "data-type=text data=\" \"",
       "hosts": [
         "us.l.qq.com"
@@ -1047,7 +1047,7 @@
     {
       "app": "中关村在线",
       "section": "Map Local",
-      "pattern": "^https?://apicloud\\.zol\\.com\\.cn/Article/WapLaunchLogo",
+      "pattern": "^https?://apicloud\\.zol\\.com\\.cn/Article/WapLaunchLogo(?:/|\\?|$)",
       "action": "data-type=text data=\"{}\" header=\"Content-Type:application/json\"",
       "hosts": [
         "apicloud.zol.com.cn"
@@ -1057,7 +1057,7 @@
     {
       "app": "住这儿",
       "section": "Map Local",
-      "pattern": "^https?://z\\.onewo\\.com/passer/api/ads/v1/8/list",
+      "pattern": "^https?://z\\.onewo\\.com/passer/api/ads/v1/8/list(?:/|\\?|$)",
       "action": "data-type=text data=\" \"",
       "hosts": [
         "z.onewo.com"
@@ -1171,7 +1171,7 @@
       "app": "什么值得买",
       "section": "Body Rewrite",
       "pattern": "^https?://app\\-api\\.smzdm\\.com/util/loading(?:\\?|$)",
-      "action": "'if type == \"object\" then del(.data) else . end'",
+      "action": "'if type == \"object\" and .code == 0 and (.data | type) == \"object\" then del(.data.splash) else . end'",
       "hosts": [
         "app-api.smzdm.com"
       ],
@@ -1195,7 +1195,7 @@
       "app": "瑞幸咖啡",
       "section": "Body Rewrite",
       "pattern": "^https?://capi\\.lkcoffee\\.com/resource/m/sys/app/adposNew(?:\\?|$)",
-      "action": "'if type == \"object\" then {status:\"SUCCESS\"} else . end'",
+      "action": "'if type == \"object\" and .status == \"SUCCESS\" and (.data | type) == \"object\" then del(.data.ad) else . end'",
       "hosts": [
         "capi.lkcoffee.com"
       ],
@@ -1691,6 +1691,28 @@
       ],
       "source_rule": "^https?:\\/\\/api\\.k\\.sohu\\.com\\/api\\/news\\/adsense data-type=text data=\" \"",
       "review_note": "Reviewed dedicated splash/advertisement endpoint only; no ordinary product, content, feed, account or playback endpoint."
+    },
+    {
+      "app": "CSDN",
+      "section": "URL Rewrite",
+      "pattern": "^https?://app\\-gw\\.csdn\\.net/silkroad-api/api/v\\d/assemble/list/pub/channel/app_open_screen_ad/?(?:\\?|$)",
+      "action": "- reject",
+      "hosts": [
+        "app-gw.csdn.net"
+      ],
+      "source_rule": "^https?:\\/\\/app-gw\\.csdn\\.net\\/silkroad-api\\/api\\/v\\d\\/assemble\\/list\\/pub\\/channel\\/app_open_screen_ad - reject",
+      "manual_only": true
+    },
+    {
+      "app": "CSDN",
+      "section": "URL Rewrite",
+      "pattern": "^https?://gw\\.csdn\\.net/cms-app/v\\d+/home_page/open_advertisement/?(?:\\?|$)",
+      "action": "- reject",
+      "hosts": [
+        "gw.csdn.net"
+      ],
+      "source_rule": "^https?:\\/\\/gw\\.csdn\\.net\\/cms-app\\/v\\d+\\/home_page\\/open_advertisement - reject",
+      "manual_only": true
     }
   ],
   "regression_cases": [
@@ -2333,6 +2355,82 @@
     {
       "url": "https://api.k.sohu.com/api/news/detail/123",
       "expected_section": null
+    },
+    {
+      "url": "https://app-gw.csdn.net/silkroad-api/api/v1/assemble/list/pub/channel/app_open_screen_ad?platform=ios",
+      "expected_section": "URL Rewrite"
+    },
+    {
+      "url": "https://app-gw.csdn.net/silkroad-api/api/v1/assemble/list/pub/channel/app_open_screen_ad_settings",
+      "expected_section": null
+    },
+    {
+      "url": "https://gw.csdn.net/cms-app/v12/home_page/open_advertisement?platform=ios",
+      "expected_section": "URL Rewrite"
+    },
+    {
+      "url": "https://gw.csdn.net/cms-app/v12/home_page/open_advertisement_settings",
+      "expected_section": null
+    },
+    {
+      "url": "https://kad.gotokeep.com/op-engine-webapp/v1/address",
+      "expected_section": null
+    },
+    {
+      "url": "https://api.bwton.com/bas/address",
+      "expected_section": null
+    },
+    {
+      "url": "https://api.mcd.cn/bff/portal/home/splash_config",
+      "expected_section": null
+    },
+    {
+      "url": "https://e.dangdang.com/book/detail?ref=getDeviceStartPage",
+      "expected_section": null
+    },
+    {
+      "url": "https://gsp.gacmotor.com/gateway/webapi/baseinfo/advertise/getAdvertiseByPositionCode?positionCode=10",
+      "expected_section": null
+    },
+    {
+      "url": "https://app-gw.csdn.net/silkroad-api/api/v1/assemble/list/pub/channel/article",
+      "expected_section": null
+    },
+    {
+      "url": "https://gw.csdn.net/cms-app/v1/home_page/feed",
+      "expected_section": null
+    },
+    {
+      "url": "https://startup.umetrip.com/gateway/api/umetrip/native",
+      "expected_section": null
+    },
+    {
+      "url": "https://apissl.gifshow.com/rest/system/startup?ios=1",
+      "expected_section": null
+    },
+    {
+      "url": "https://example.org/music/common/upload/t_splash_info/test.jpg",
+      "expected_section": null
+    },
+    {
+      "url": "https://kad.gotokeep.com/op-engine-webapp/v1/ad?ios=1",
+      "expected_section": "URL Rewrite"
+    },
+    {
+      "url": "https://api.bwton.com/bas/ad",
+      "expected_section": "Map Local"
+    },
+    {
+      "url": "https://gsp.gacmotor.com/gateway/webapi/baseinfo/advertise/getAdvertiseByPositionCode?positionCode=1&lang=zh",
+      "expected_section": "Map Local"
+    },
+    {
+      "url": "https://e.dangdang.com/media/api.php?action=getDeviceStartPage&v=2",
+      "expected_section": "URL Rewrite"
+    },
+    {
+      "url": "https://e.dangdang.com/reader/getDeviceStartPage",
+      "expected_section": "URL Rewrite"
     }
   ],
   "required_focus_urls": [
@@ -2399,7 +2497,7 @@
     "https://c.m.163.com/nc/gl/startup",
     "https://api.k.sohu.com/api/news/adsense?client=ios"
   ],
-  "review_revision": "2026-11-11.2",
+  "review_revision": "2026-12-13.2",
   "dedicated_splash_domain_allowlist": [
     "splashqqlive.gtimg.com",
     "ads.service.kugou.com",
