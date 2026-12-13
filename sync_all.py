@@ -11,16 +11,20 @@ import tempfile
 from urllib.parse import urlsplit
 
 import sync_module as startup
+from routing import ad_profiles as profiles
 from routing import sync_routing as routing
 
 LOCAL = timezone(timedelta(hours=8))
 ROOT = Path(__file__).resolve().parent
 MODULE = 'blockAds.srmodule.txt'
 FILES = {'startup': [MODULE], 'services': routing.SERVICE_FILES, 'ads': ['hagezi-light.txt']}
+FILES.update({key: [key + '.json'] for key in profiles.FEEDS})
 REPOS = {'services': routing.BM7, 'ads': routing.HAGEZI}
 
 
 def download(group, cache):
+    if group in profiles.FEEDS:
+        return profiles.download(group)
     if group == 'startup':
         return None, {MODULE: startup.download()}
     return routing.download_group(REPOS[group], cache)
@@ -60,7 +64,7 @@ def sync(root, repo, branch, now, load=download):
             selected[group] = restore(root, group, previous)
             failures[group] = str(error)
 
-        with ThreadPoolExecutor(max_workers=3) as pool:
+        with ThreadPoolExecutor(max_workers=len(FILES)) as pool:
             pending = {key: pool.submit(load, key, cache) for key in FILES}
             for group, future in pending.items():
                 try:
@@ -94,9 +98,21 @@ def sync(root, repo, branch, now, load=download):
         for item in routes['validation']['shadowed_domains']:
             if not item['reviewed']:
                 print(f"::warning::{item['host']} ({item['source']}) covered by {item['winner']}")
+        feeds = {}
+        for key in profiles.FEEDS:
+            while True:
+                try:
+                    text = selected[key][1][key + '.json']
+                    feeds[key] = profiles.decode(key, text, previous.get(key, {}).get('rules', 0))
+                    break
+                except routing.SourceError as error:
+                    fallback(key, error)
+        editions = profiles.build(output / 'routing', repo, module_hosts,
+                                  selected['ads'][1]['hagezi-light.txt'], feeds)
         counts = routes['counts']
         totals = {'startup': module['rules'], 'ads': counts['ConservativeAds'],
                   'services': sum(counts[name] for name in routing.SOURCES)}
+        totals.update({key: len(data['names']) for key, data in feeds.items()})
         report = {}
         (output / 'snapshots').mkdir()
         for group, (sha, files) in selected.items():
@@ -112,6 +128,8 @@ def sync(root, repo, branch, now, load=download):
                                  reason=failures.get(group), rules=totals[group],
                                  checked_at_utc=now.isoformat(), last_success_utc=last,
                                  commit=sha, sha256=hashes(files))
+            if group == 'ads':
+                report[group]['profiles'] = {name: values['rules'] for name, values in editions.items()}
             for name in FILES[group]:
                 (output / 'snapshots' / name).write_bytes(files[name].encode())
         (output / 'SyncStatus.json').write_bytes((json.dumps(report, indent=2) + '\n').encode())
@@ -124,7 +142,7 @@ def expired(report):
 
 
 def summary(report):
-    labels = {'startup': '开屏广告 · fmz200', 'services': '业务分流 · blackmatrix7', 'ads': '广告域名 · HaGeZi'}
+    labels = {'startup': '开屏广告 · fmz200', 'services': '业务分流 · blackmatrix7', 'ads': '广告域名 · HaGeZi', **profiles.LABELS}
     rows = ['## 规则同步', '', '| 数据源 | 状态 | 规则数 | 最近成功检查（北京时间） | 原因 |',
             '|---|---|---:|---|---|']
     for group, item in report.items():
@@ -132,6 +150,10 @@ def summary(report):
         days = item['days']
         state = '正常' if not days else f'回退第 {days} 天'
         rows.append(f"| {labels[group]} | {state} | {item['rules']} | {last:%Y-%m-%d %H:%M} | {item['reason'] or '—'} |")
+    if 'profiles' in report['ads']:
+        counts = report['ads']['profiles']
+        rows += ['', '新增来源列出筛选后的候选数，各来源之间可能重复。', '',
+                 f"兼容版 {counts['Conservative']} 条 · 均衡版 {counts['Balanced']} 条 · 增强版 {counts['Enhanced']} 条"]
     return '\n'.join(rows) + '\n'
 
 

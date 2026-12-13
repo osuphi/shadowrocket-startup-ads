@@ -1,4 +1,4 @@
-"""Build public routing resources. Only downloads fixed, public repository paths."""
+"""Build public routing resources from fixed, public sources."""
 from __future__ import annotations
 
 import argparse
@@ -19,6 +19,12 @@ import time
 from urllib.request import Request, urlopen
 
 HERE = Path(__file__).resolve().parent
+FILTER_URLS = {
+    'easylist': 'https://easylist.to/easylist/easylist.txt',
+    'china': 'https://easylist-downloads.adblockplus.org/easylistchina.txt',
+    'lowe': 'https://pgl.yoyo.org/adservers/serverlist.php?hostformat=hosts&showintro=0&mimetype=plaintext',
+    'chengfeng': 'https://raw.githubusercontent.com/xinggsf/Adblock-Plus-Rule/master/rule.txt',
+}
 BM7 = 'blackmatrix7/ios_rule_script'
 HAGEZI = 'hagezi/dns-blocklists'
 SOURCES = ['YouTube', 'Google', 'GitHub', 'OneDrive', 'Bing', 'AppleProxy', 'Apple',
@@ -55,14 +61,14 @@ class SourceError(RuntimeError):
 
 
 def fetch(url, limit=8_000_000):
-    if not url.startswith('https://raw.githubusercontent.com/'):
-        raise ValueError('Only fixed public GitHub sources are allowed')
+    if url not in FILTER_URLS.values() and not url.startswith('https://raw.githubusercontent.com/'):
+        raise ValueError('Only fixed public sources are allowed')
     error = None
     for attempt in range(3):
         try:
             with urlopen(Request(url, headers={'User-Agent': 'shadowrocket-precision-builder/3'}), timeout=12) as response:
-                if not response.url.startswith('https://raw.githubusercontent.com/'):
-                    raise ValueError('Unexpected redirect')
+                if response.url != url:
+                    raise SourceError('Unexpected redirect')
                 length = response.headers.get('Content-Length')
                 if length is not None and (not length.isdecimal() or int(length) > limit):
                     raise SourceError('Invalid or excessive Content-Length')
@@ -354,7 +360,7 @@ def shadowed_domains(records, policy):
     return overlaps
 
 
-def validate(config, lists, policy, repo, module_hosts=()):
+def validate(config, lists, policy, repo, module_hosts=(), ads_name='ConservativeAds'):
     sections = parse_config(config)
     assert set(sections) == {'General', 'Proxy Group', 'Rule', 'MITM'}
     assert sections['MITM'] == ['enable = false']
@@ -399,7 +405,7 @@ def validate(config, lists, policy, repo, module_hosts=()):
     records = expand(config, lists)
     for host in sorted(module_hosts):
         match = route(records, host)
-        if match['origin'] == 'ConservativeAds' or match['policy'] in ('REJECT', '🛑 拦截广告'):
+        if match['origin'] == ads_name or match['policy'] in ('REJECT', '🛑 拦截广告'):
             raise ValueError('Whole-host block overrides a protected module request: ' + host)
     matcher_keys = [atom[:2] for atom, _, _ in records if atom[0] != 'FINAL']
     assert len(matcher_keys) == len(set(matcher_keys)), 'Duplicate expanded exact matcher'
@@ -409,7 +415,7 @@ def validate(config, lists, policy, repo, module_hosts=()):
         if actual['policy'] != entry['expected']:
             raise ValueError('Route mismatch: ' + entry['host'] + ': ' + str(actual))
         cases.append({**entry, 'actual': actual, 'pass': True})
-    ad_records = [(atom, 'REJECT', 'ads') for atom in lists['ConservativeAds']] + [(('FINAL',), 'PASS', 'fallback')]
+    ad_records = [(atom, 'REJECT', 'ads') for atom in lists[ads_name]] + [(('FINAL',), 'PASS', 'fallback')]
     for host in policy['protected_test_hosts']:
         assert route(ad_records, host)['policy'] == 'PASS', 'Protected host blocked: ' + host
     # Update simulation: newly listed functional hosts must still be excluded by the builder.

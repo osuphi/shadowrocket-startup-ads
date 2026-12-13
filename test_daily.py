@@ -35,7 +35,7 @@ class DailyTests(unittest.TestCase):
     def load(self, group, cache):
         if group in self.offline:
             raise r.SourceError('HTTP 404')
-        return ('a' * 40 if group != 'startup' else None), {name: self.inputs[name] for name in daily.FILES[group]}
+        return ('a' * 40 if group in daily.REPOS else None), {name: self.inputs[name] for name in daily.FILES[group]}
 
     def build(self):
         return daily.sync(self.root, REPO, 'main', self.now, self.load)
@@ -157,3 +157,37 @@ class DailyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'ad.lofter.com'):
             self.build()
         self.assertEqual((self.root / 'SyncStatus.json').read_bytes(), before)
+
+    def test_profiles_share_routes_and_fall_back_independently(self):
+        self.offline.add('china')
+        report = self.build()
+        self.assertEqual(report['china']['state'], 'fallback')
+        self.assertEqual(report['easylist']['state'], 'fresh')
+        folder = self.root / 'routing'
+        base = (folder / 'Shadowrocket-Precision.conf').read_text(encoding='utf8')
+        def names(name):
+            return set(r.parse_bm7((folder / 'ads' / (name + 'Ads.list')).read_text(encoding='utf8')))
+        compatible = names('Conservative')
+        balanced, enhanced = names('Balanced'), names('Enhanced')
+        self.assertTrue(compatible < balanced < enhanced)
+        self.assertTrue(all(atom[0] == 'DOMAIN' for atom in enhanced - compatible))
+        for edition in ('Balanced', 'Enhanced'):
+            config = (folder / f'Shadowrocket-{edition}.conf').read_text(encoding='utf8')
+            self.assertIn(f'update-url = https://raw.githubusercontent.com/{REPO}/main/routing/Shadowrocket-{edition}.conf', config)
+            self.assertEqual(r.parse_config(config)['Rule'],
+                             [line.replace('ConservativeAds', edition + 'Ads')
+                              for line in r.parse_config(base)['Rule']])
+        profile = json.loads((folder / 'Profiles.json').read_bytes())
+        for name in ('Balanced', 'Enhanced'):
+            self.assertGreaterEqual(profile[name]['route_cases_passed'], 128)
+            self.assertGreaterEqual(profile[name]['module_hosts_checked'], 226)
+        self.assertTrue(all(len(set('easylist' if s == 'china' else s for s in sources)) >= 2
+                            for sources in profile['Balanced']['added'].values()))
+
+    def test_bad_extra_source_uses_last_valid_snapshot(self):
+        self.inputs['easylist.json'] = '<html>outage</html>'
+        report = self.build()
+        self.assertEqual(report['easylist']['state'], 'fallback')
+        self.assertEqual(report['ads']['state'], 'fresh')
+        self.assertEqual((self.root/'snapshots/easylist.json').read_bytes(),
+                         (ROOT/'snapshots/easylist.json').read_bytes())

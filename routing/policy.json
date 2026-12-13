@@ -1054,5 +1054,16 @@
       "China",
       "weixin.com"
     ]
-  ]
+  ],
+  "extra_ad_exceptions": {
+    "17u.cn": "同程旅行与马达出行使用路径级处理",
+    "12306.cn": "保护购票业务和开屏响应",
+    "gvt1.com": "保留 Google 与 YouTube 的分流优先级",
+    "gvt2.com": "保留 Google 与 YouTube 的分流优先级",
+    "adpai.thepaper.cn": "仅由模块处理已审核的精确域名",
+    "adse.ximalaya.com": "仅由模块处理已审核的精确域名",
+    "qq.com": "保护通讯、登录和支付服务",
+    "jd.com": "保护京东启动响应与购物流程",
+    "taobao.com": "保护淘宝启动响应与购物流程"
+  }
 }

@@ -4,7 +4,7 @@
 
 ## 导入和更新
 
-远程配置地址：
+默认兼容版地址如下。均衡版与增强版的独立订阅链接见[版本选择](../README.md#下载与导入)。
 
 https://raw.githubusercontent.com/osuphi/shadowrocket-startup-ads/main/routing/Shadowrocket-Precision.conf
 
@@ -39,6 +39,26 @@ https://raw.githubusercontent.com/osuphi/shadowrocket-startup-ads/main/routing/S
 正常直播和业务功能优先，斗鱼及部分应用的开屏广告可能保留。独立开屏模块处理具体路径，涉及 HTTPS 解密时有自己的兼容性边界；这份配置不会自动启用它，也未为斗鱼新增未经设备验证的重写。
 
 中国广电 App 在任何规则下开启代理均闪退，需要作为 VPN 环境兼容性问题单独验证。仅凭这一现象不能认定 App 主动检测 VPN，也不能保证加直连即可解决。
+
+## 多源广告筛选
+
+兼容版沿用 `ads/ConservativeAds.list`。均衡版和增强版分别引用 `ads/BalancedAds.list` 和 `ads/EnhancedAds.list`。每份配置的自动更新地址都指向它自己的版本。除广告列表外，三份配置共享全部业务规则及顺序，每个版本都执行分流、功能主机和开屏模块联合检查。
+
+| 公开来源 | 处理方式 |
+| --- | --- |
+| [HaGeZi Multi LIGHT](https://github.com/hagezi/dns-blocklists) | 原有兼容版来源，原始域名同时参加额外筛选。 |
+| [EasyList](https://easylist.to/easylist/easylist.txt) 与 [EasyList China](https://easylist-downloads.adblockplus.org/easylistchina.txt) | 仅选明确的完整域名声明。两份列表合计最多一票。 |
+| [Peter Lowe](https://pgl.yoyo.org/adservers/) | 使用 hosts 格式，按完整主机名交叉核对。 |
+| [乘风](https://github.com/xinggsf/Adblock-Plus-Rule) | 核对不带条件的域名规则。只接收明确的主机，不把网页路径或脚本转为整域拦截。 |
+
+补充名单由 `ad_profiles.py` 独立生成，所有新增规则均为精确的 `DOMAIN`。候选必须来自 HaGeZi、EasyList 或 EasyList China。Peter Lowe 和乘风只提供交叉核对，快照保存候选与例外主机的 SHA-256，不保存原文。每个来源单独检查、保存和回退。计数为筛选后的候选数，各来源会有重叠，不能相加当作实际拦截数。
+
+- 均衡版要求明确的广告主机名且至少两组来源支持。不同名单可能共享上游，票数仅用于筛选。
+- 增强版对明确的广告主机允许单组来源，对跟踪主机仍要求至少两组。两个版本均跳过模块使用的主机、正常请求样例、功能保护范围、已分组业务域名和可识别的上游例外。国内地理兜底后缀仍可被更具体的广告主机命中。
+- 需要额外保护时，在 `policy.json` 的 `extra_ad_exceptions` 中记录域名和原因。该名单只限制新增规则。若兼容版本身误拦，需修改 `protected_suffixes` 并增加回归样例。
+- [Profiles.json](Profiles.json) 的 `added` 列出相对兼容版增加的域名及来源。开屏模块、MITM 范围、DNS 和节点设置不会随版本切换而由本项目扩大。
+
+EasyList 与 EasyList China 的过滤数据来自 The EasyList authors (https://easylist.to/) 及 EasyList China 贡献者，按原始文件标明的[许可](https://easylist.to/pages/licence.html)选择 [GPL v3](ads/LICENSE)。本项目将公开文本筛选、去重并转换为 Shadowrocket 规则。Peter Lowe 与 xinggsf 为交叉核对来源。订阅地址及原始输入的 SHA-256 见仓库根目录 `snapshots` 中各来源的 JSON。
 
 ## 分流优先级和完整性检查
 

@@ -8,6 +8,9 @@ on:
     paths:
       - sync_all.py
       - test_daily.py
+      - test_profiles.py
+      - routing/ad_profiles.py
+      - desktop/test-profiles.cjs
       - snapshots/**
       - SyncStatus.json
       - sync_module.py
@@ -46,7 +49,7 @@ jobs:
       - name: Test routing and functional protection boundaries
         run: python -m unittest discover -s routing -p test_routing.py -v
       - name: Test outages, recovery and publication safeguards
-        run: python -m unittest -v test_daily.py
+        run: python -m unittest -v test_daily.py test_profiles.py
       - name: Refresh and validate each public source
         env:
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
@@ -55,12 +58,18 @@ jobs:
         run: |
           python -m desktop.generate
           node --check desktop/Desktop-Routing.js
+          for edition in Balanced Enhanced; do
+            python -m desktop.generate --config "routing/Shadowrocket-${edition}.conf" --output "desktop/Desktop-Routing-${edition}.js"
+            node --check "desktop/Desktop-Routing-${edition}.js"
+          done
+          node desktop/test-profiles.cjs
       - name: Commit only checked generated resources
         if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- snapshots/ SyncStatus.json StartupAds.module UpdateStatus.json Coverage.json Coverage.md routing/Shadowrocket-Precision.conf routing/Status.json routing/lists/*.list routing/ads/ConservativeAds.list desktop/Desktop-Routing.js
+          git add -- routing/Profiles.json routing/Shadowrocket-{Balanced,Enhanced}.conf routing/ads/{Balanced,Enhanced}Ads.list desktop/Desktop-Routing-{Balanced,Enhanced}.js
           if ! git diff --cached --quiet; then
             git commit -m 'Update checked module and precision routing'
             git push
