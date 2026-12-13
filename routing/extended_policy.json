@@ -1,0 +1,205 @@
+{
+  "services": {
+    "🎬 Netflix": [
+      "netflix.com",
+      "netflix.net",
+      "nflxvideo.net",
+      "nflximg.net",
+      "nflximg.com",
+      "nflxext.com",
+      "nflxso.net"
+    ],
+    "🏰 Disney+": [
+      "disneyplus.com",
+      "disney-plus.net",
+      "dssott.com",
+      "bamgrid.com"
+    ],
+    "🎞️ Max": [
+      "max.com",
+      "hbomax.com",
+      "hbo.com",
+      "hbonow.com"
+    ],
+    "🎵 Spotify": [
+      "spotify.com",
+      "scdn.co",
+      "spotifycdn.com",
+      "spotifycdn.net",
+      "spotify.link"
+    ],
+    "💬 Telegram": [
+      "telegram.org",
+      "telegram.me",
+      "t.me",
+      "telegra.ph",
+      "telesco.pe",
+      "telegram-cdn.org"
+    ],
+    "🐦 X / Twitter": [
+      "x.com",
+      "twitter.com",
+      "twimg.com",
+      "t.co"
+    ],
+    "📷 Instagram": [
+      "instagram.com",
+      "cdninstagram.com"
+    ],
+    "💬 Facebook": [
+      "facebook.com",
+      "facebook.net",
+      "fbcdn.net",
+      "fb.com",
+      "messenger.com"
+    ],
+    "📞 WhatsApp": [
+      "whatsapp.com",
+      "whatsapp.net"
+    ],
+    "🎶 TikTok": [
+      "tiktok.com",
+      "tiktokv.com",
+      "tiktokcdn.com",
+      "tiktokcdn-us.com",
+      "tiktokcdn-eu.com",
+      "tiktokv.us"
+    ]
+  },
+  "service_ad_hosts": [
+    "ads-api.tiktok.com",
+    "ads.us.tiktok.com",
+    "ads.in.tiktok.com",
+    "advertising.twitter.com",
+    "ads.netflix.com",
+    "ads-api.twitter.com",
+    "ads-api.x.com",
+    "ads.tiktok.com",
+    "ads.facebook.com",
+    "ads-bidder-api.twitter.com",
+    "mcs-va.tiktokv.com"
+  ],
+  "mobile_ads": {
+    "WPS": [
+      "abroad-ad.kingsoft-office-service.com",
+      "api-ad-adapter.wps.com"
+    ],
+    "美团": [
+      "impdsp.meituan.com"
+    ],
+    "OPPO": [
+      "adsfs.oppomobile.com",
+      "adsfs.heytapimage.com"
+    ],
+    "字节跳动": [
+      "p16-ad.byteoversea.com",
+      "p3-ad-sign.byteimg.com",
+      "v16-ad.byteoversea.com",
+      "pglstatp-toutiao.com"
+    ],
+    "高德地图": [
+      "optimus-ads.amap.com"
+    ],
+    "快手": [
+      "adjs-default-scd.e.kuaishou.com",
+      "adlog-js.e.kuaishou.com"
+    ],
+    "小米": [
+      "wtradv.market.xiaomi.com",
+      "adv.sec.miui.com",
+      "adv.sec.intl.miui.com"
+    ],
+    "喜马拉雅": [
+      "adbehavior.wsa.ximalaya.com",
+      "adbehavior.ximalaya.com"
+    ]
+  },
+  "extra_protection": [
+    "abtest.mistat.xiaomi.com",
+    "activity.browser.intl.miui.com",
+    "abtest.swrve.com",
+    "open.e.kuaishou.com",
+    "serveraddr.service.kugou.com",
+    "frontier100-toutiao-lf.fqnovel.com",
+    "a.line.me",
+    "plugin.mobopay.baidu.com",
+    "api.newsfeed.intl.miui.com",
+    "sdk.amazonaws.com",
+    "onelink.me",
+    "consentkit.com",
+    "consentkit.io",
+    "data-optout-service.uca.cloud.unity3d.com",
+    "crashlytics.com",
+    "cloudflareinsights.com"
+  ],
+  "consensus_networks": [
+    "ace-adserver.com",
+    "adblade.com",
+    "adclickmedia.com",
+    "adcolony.com",
+    "adexchangedirect.com",
+    "adexchangegate.com",
+    "adform.net",
+    "admanmedia.com",
+    "admixer.net",
+    "adnetwork.net",
+    "adnxs.net",
+    "adserv.mobi",
+    "adserver.com",
+    "adserver01.de",
+    "adserverplus.com",
+    "adserverpub.com",
+    "adsrvr.org",
+    "adsterraserver.com",
+    "adtarget.biz",
+    "adtech.de",
+    "adtilt.com",
+    "advertising-cdn.com",
+    "advertisingbanners.com",
+    "bannerads.de",
+    "betteradsystem.com",
+    "carbonads.net",
+    "casalemedia.com",
+    "clearadnetwork.com",
+    "criteo.net",
+    "dtadnetwork.com",
+    "ero-advertising.com",
+    "leadboltads.net",
+    "mookie1.com",
+    "mydas.mobi",
+    "openx.net",
+    "predictivadnetwork.com",
+    "pubmatic.com",
+    "rayjump.com",
+    "tradeadexchange.com",
+    "trafficjunky.net",
+    "tremorhub.com",
+    "yandexadexchange.net",
+    "yieldmo.com",
+    "zedo.com"
+  ],
+  "enhanced_networks": [
+    "adformdsp.net",
+    "admarketplace.net",
+    "admediatex.net",
+    "admicro.vn",
+    "adnetworkperformance.com",
+    "adnxs-simple.com",
+    "adscience.nl",
+    "adserversolutions.com",
+    "adservrs.com",
+    "adsrv.net",
+    "advertdelivery.com",
+    "advertiseserve.com",
+    "buysellads.com",
+    "checkm8.com",
+    "eclick.vn",
+    "mopub.com",
+    "pangle.io",
+    "revcontent.com",
+    "snapads.com",
+    "supersonicads.com",
+    "tapad.com",
+    "vungle.com"
+  ]
+}

@@ -20,6 +20,7 @@ from urllib.request import Request, urlopen
 
 HERE = Path(__file__).resolve().parent
 FILTER_URLS = {
+    'adguard': 'https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt',
     'easylist': 'https://easylist.to/easylist/easylist.txt',
     'china': 'https://easylist-downloads.adblockplus.org/easylistchina.txt',
     'lowe': 'https://pgl.yoyo.org/adservers/serverlist.php?hostformat=hosts&showintro=0&mimetype=plaintext',

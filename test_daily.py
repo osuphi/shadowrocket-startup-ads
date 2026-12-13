@@ -169,31 +169,50 @@ class DailyTests(unittest.TestCase):
             return set(r.parse_bm7((folder / 'ads' / (name + 'Ads.list')).read_text(encoding='utf8')))
         compatible = names('Conservative')
         balanced, enhanced = names('Balanced'), names('Enhanced')
-        self.assertTrue(compatible < balanced < enhanced)
-        reviewed = set(json.loads((ROOT / 'routing/policy.json').read_bytes())['reviewed_ad_suffixes'])
-        promoted = {host for kind, host in enhanced - compatible if kind == 'DOMAIN-SUFFIX'}
-        self.assertLessEqual(promoted, reviewed)
-        self.assertTrue(all(kind == 'DOMAIN' or host in promoted for kind, host in enhanced - compatible))
-        for host in promoted:
-            self.assertIn(('DOMAIN-SUFFIX', host), balanced)
-            self.assertFalse(any(h.endswith('.' + host) for _, h in enhanced))
+        self.assertTrue(compatible < balanced and compatible < enhanced)
+        policy = json.loads((ROOT / 'routing/extended_policy.json').read_bytes())
+        common = set(json.loads((ROOT / 'routing/policy.json').read_bytes())['reviewed_ad_suffixes'])
+        common.update(policy['consensus_networks'])
+        allowed = common | set(policy['enhanced_networks'])
+        roots = {h for kind, h in enhanced if kind == 'DOMAIN-SUFFIX'}
+        for kind, h in balanced:
+            self.assertTrue((kind, h) in enhanced or daily.profiles.covered(h, set(), roots))
+        for entries in (balanced, enhanced):
+            new_roots = {h for kind, h in entries - compatible if kind == 'DOMAIN-SUFFIX'}
+            for h in new_roots:
+                self.assertTrue(h in allowed or daily.profiles.NETWORK.fullmatch(h))
+            self.assertTrue(all(h in new_roots or not new_roots.intersection(daily.profiles.suffixes(h))
+                                for _, h in entries))
+        additions = [f'DOMAIN-SUFFIX,{h},{name}' for name, hosts in policy['services'].items() for h in hosts]
         for edition in ('Balanced', 'Enhanced'):
             config = (folder / f'Shadowrocket-{edition}.conf').read_text(encoding='utf8')
             self.assertIn(f'update-url = https://raw.githubusercontent.com/{REPO}/main/routing/Shadowrocket-{edition}.conf', config)
-            self.assertEqual(r.parse_config(config)['Rule'],
-                             [line.replace('ConservativeAds', edition + 'Ads')
-                              for line in r.parse_config(base)['Rule']])
+            expected = [line.replace('ConservativeAds', edition + 'Ads')
+                        for line in r.parse_config(base)['Rule']]
+            self.assertEqual(r.parse_config(config)['Rule'], expected[:-2] + additions + expected[-2:])
+            self.assertEqual(r.parse_config(config)['General'],
+                             [line.replace('Shadowrocket-Precision', 'Shadowrocket-' + edition)
+                              for line in r.parse_config(base)['General']])
+            old_groups = r.parse_config(base)['Proxy Group']
+            self.assertEqual(r.parse_config(config)['Proxy Group'][:len(old_groups)], old_groups)
         profile = json.loads((folder / 'Profiles.json').read_bytes())
         for name in ('Balanced', 'Enhanced'):
-            self.assertGreaterEqual(profile[name]['route_cases_passed'], 128)
+            self.assertGreaterEqual(profile[name]['route_cases_passed'], 128 + 2 * len(additions))
+            self.assertEqual(profile[name]['sample_hits'], report['ads']['sample_hits'][name])
+            self.assertGreater(profile[name]['sample_size'], 0)
+            self.assertLessEqual(profile[name]['sample_hits'], profile[name]['sample_size'])
             self.assertGreaterEqual(profile[name]['module_hosts_checked'], 226)
         self.assertTrue(all(len(set('easylist' if s == 'china' else s for s in sources)) >= 2
                             for sources in profile['Balanced']['added'].values()))
 
     def test_bad_extra_source_uses_last_valid_snapshot(self):
+        self.inputs['adguard.json'] = '<html>outage</html>'
         self.inputs['easylist.json'] = '<html>outage</html>'
         report = self.build()
         self.assertEqual(report['easylist']['state'], 'fallback')
+        self.assertEqual(report['adguard']['state'], 'fallback')
+        self.assertEqual((self.root/'snapshots/adguard.json').read_bytes(),
+                         (ROOT/'snapshots/adguard.json').read_bytes())
         self.assertEqual(report['ads']['state'], 'fresh')
         self.assertEqual((self.root/'snapshots/easylist.json').read_bytes(),
                          (ROOT/'snapshots/easylist.json').read_bytes())

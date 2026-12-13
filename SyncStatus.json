@@ -64,8 +64,13 @@
     },
     "profiles": {
       "Conservative": 1694,
-      "Balanced": 27715,
-      "Enhanced": 57453
+      "Balanced": 29913,
+      "Enhanced": 67373
+    },
+    "sample_size": 5962,
+    "sample_hits": {
+      "Balanced": 795,
+      "Enhanced": 1703
     }
   },
   "easylist": {
@@ -118,6 +123,19 @@
     "commit": null,
     "sha256": {
       "chengfeng.json": "60a69e88f727b45e28d394caf1b150fe42e518cbcf93eeb123bf5c9fb4e1374b"
+    }
+  },
+  "adguard": {
+    "days": 0,
+    "fallback_since_utc": null,
+    "state": "fresh",
+    "reason": null,
+    "rules": 11904,
+    "checked_at_utc": "2026-12-13T15:57:54.496041+00:00",
+    "last_success_utc": "2026-12-13T15:57:54.496041+00:00",
+    "commit": null,
+    "sha256": {
+      "adguard.json": "9dd922f251841b5f3c1bb3b7f52b78f6a88ec955381efee1532669eaa32525fe"
     }
   }
 }

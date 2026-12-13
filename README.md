@@ -2,21 +2,25 @@
 
 ## 下载与导入
 
-三个版本共用同一套业务分流、策略组和开屏模块。每台设备选一个分流版本即可。已有订阅地址保持兼容版，切换版本时无需更换节点订阅。
+三个版本共用原有业务分流和开屏模块。均衡版和增强版另有 10 个海外流媒体及社交策略组。每台设备选一个分流版本即可。已有订阅地址保持兼容版，切换版本时无需更换节点订阅。
 
 | 版本 | 广告过滤方式 | Shadowrocket 远程配置 | FlClash 扩展脚本 |
 | --- | --- | --- | --- |
 | 兼容版 | 原有 HaGeZi 精选名单，优先保证正常使用 | [复制配置链接](https://raw.githubusercontent.com/osuphi/shadowrocket-startup-ads/main/routing/Shadowrocket-Precision.conf) | [下载脚本](https://raw.githubusercontent.com/osuphi/shadowrocket-startup-ads/main/desktop/Desktop-Routing.js) |
 | 均衡版 | 在兼容版基础上，增加至少两组来源同时收录的域名，包括没有广告前缀的独立域名 | [复制配置链接](https://raw.githubusercontent.com/osuphi/shadowrocket-startup-ads/main/routing/Shadowrocket-Balanced.conf) | [下载脚本](https://raw.githubusercontent.com/osuphi/shadowrocket-startup-ads/main/desktop/Desktop-Routing-Balanced.js) |
-| 增强版 | 包含均衡版，扩大到 EasyList 系列单源域名、明确的广告端点和多源确认的跟踪主机，误拦风险较高 | [复制配置链接](https://raw.githubusercontent.com/osuphi/shadowrocket-startup-ads/main/routing/Shadowrocket-Enhanced.conf) | [下载脚本](https://raw.githubusercontent.com/osuphi/shadowrocket-startup-ads/main/desktop/Desktop-Routing-Enhanced.js) |
+| 增强版 | 覆盖均衡版，另选 EasyList 和 AdGuard 的单源广告域名、国内 App 专项端点和多源确认的跟踪主机，误拦风险较高 | [复制配置链接](https://raw.githubusercontent.com/osuphi/shadowrocket-startup-ads/main/routing/Shadowrocket-Enhanced.conf) | [下载脚本](https://raw.githubusercontent.com/osuphi/shadowrocket-startup-ads/main/desktop/Desktop-Routing-Enhanced.js) |
 
 每日规则数见 [SyncStatus.json](SyncStatus.json) 的 `ads.profiles`。建议先用均衡版。若登录、支付或播放异常，可切回兼容版对照。规则数不代表实际拦截率。
 
 **iPhone** 在「配置」中添加表内一个远程地址并启用。如果需要去开屏广告，三个版本都可以单独安装同一份 [StartupAds.module](https://raw.githubusercontent.com/osuphi/shadowrocket-startup-ads/main/StartupAds.module)。切换版本时请核对本地扩展配置、解密和模块状态。详见[手机分流说明](routing/README.md)。
 
-**电脑** 下载所选版本的脚本，按下方步骤应用。当前脚本会定期刷新选定版本的规则集。切换版本时请替换扩展脚本。
+**电脑** 下载所选版本的脚本，按下方步骤应用。当前脚本会定期刷新选定版本的规则集。旧脚本可刷新广告名单。要使用新增策略组，需替换为新版脚本并重新应用。
 
-[各版本实际条数及新增域名来源](routing/Profiles.json) · [每个上游最近检查及回退状态](SyncStatus.json)。如果出现功能异常，可先切回兼容版，再单独停用开屏模块进行对比。
+### 2026-12-14 更新
+
+- 均衡版和增强版新增 Netflix、Disney+、Max、Spotify、Telegram、X / Twitter、Instagram、Facebook、WhatsApp 和 TikTok 策略组。默认跟随「选择节点」，可单独选地区。Shadowrocket 用户请更新远程配置及规则集。
+- 新增 AdGuard 广告来源，按来源交叉核对广告网络。对 WPS、美团、OPPO、字节跳动、高德地图、快手、小米、喜马拉雅的候选广告主机进行单独核对。命中明细见 [Profiles.json](routing/Profiles.json) 的 `mobile_matches`。未增加 HTTPS 解密范围。
+- 兼容版和开屏模块保持原样。若出现异常，请先切回兼容版，再单独停用开屏模块对照。反馈时请附应用、版本、复现步骤和命中的域名，请勿上传节点、订阅链接或完整请求参数。
 
 ### FlClash 电脑分流
 
@@ -63,12 +67,12 @@ Shadowrocket 模块与后台更新设置参考 [LOWERTOP 社区手册](https://g
 
 在 Actions 运行摘要或 [SyncStatus.json](SyncStatus.json) 中可以查看各上游的规则数或筛选后的候选数、回退原因和最近一次成功检查时间。现有订阅地址保持不变。
 
-- 定时任务通过 `python sync_all.py` 分别更新开屏模块、业务分类及五个广告来源。微博已并入开屏合集。业务分流的 26 份输入来自同一个提交，任一文件损坏时整组回退。
+- 定时任务通过 `python sync_all.py` 分别更新开屏模块、业务分类及六个广告来源。微博已并入开屏合集。业务分流的 26 份输入来自同一个提交，任一文件损坏时整组回退。
 - 临时下载错误最多尝试三次。遇到 404、格式异常、必要开屏接口缺失，或任一分类比上次发布减少超过一半时，优先使用本仓库上次验证过的对应快照。回退时核对 SHA-256，重新筛选并执行完整校验。
 - 第一次回退当天计为第 1 天，按北京时间跨日累计。同一天重跑不会增加天数。恢复后自动清零。到第 3 天仍未恢复时，工作流会先发布通过校验的资源，再由 `python sync_all.py --check-age` 报错提醒维护者检查上游。
 - 无可用快照、快照校验失败、误拦截或分流保护测试失败、程序异常均阻止整批发布。桌面端配置从本次通过验证的分流配置生成，所有文件以一次提交发布。
 
-`snapshots/` 只存放生成器使用的公开文本，不要将其中的原始文件导入客户端。开屏合集来自 [fmz200](https://github.com/fmz200/wool_scripts)（[GPL v3](LICENSE)），业务分流来自 [blackmatrix7](https://github.com/blackmatrix7/ios_rule_script)（[GPL v2](routing/lists/LICENSE)），广告域名来自 [HaGeZi](https://github.com/hagezi/dns-blocklists)（[GPL v3](routing/ads/LICENSE)）。快照统一使用 UTF-8 和 LF 换行。四个补充来源只保存筛选后的数据或匹配摘要，详见[来源和筛选方式](routing/README.md#多源广告筛选)。
+`snapshots/` 只存放生成器使用的公开文本，不要将其中的原始文件导入客户端。开屏合集来自 [fmz200](https://github.com/fmz200/wool_scripts)（[GPL v3](LICENSE)），业务分流来自 [blackmatrix7](https://github.com/blackmatrix7/ios_rule_script)（[GPL v2](routing/lists/LICENSE)），广告域名来自 [HaGeZi](https://github.com/hagezi/dns-blocklists)（[GPL v3](routing/ads/LICENSE)）。快照统一使用 UTF-8 和 LF 换行。五个补充来源只保存筛选后的数据、对照样本或匹配摘要，详见[来源和筛选方式](routing/README.md#多源广告筛选)。
 
 ## 同步范围
 

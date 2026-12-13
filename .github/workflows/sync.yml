@@ -21,6 +21,7 @@ on:
       - coverage_catalog.json
       - routing/sync_routing.py
       - routing/policy.json
+      - routing/extended_policy.json
       - routing/test_routing.py
       - desktop/generate.py
       - desktop/routing-template.js

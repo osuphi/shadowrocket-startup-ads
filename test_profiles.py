@@ -71,11 +71,11 @@ FINAL,PROXY"""
         feeds['chengfeng']['exception_parents'] = [ads.digest('ad-delivery.net')]
         def build(hosts):
             return ads.additions(config, lists, policy, hosts, '\n'.join(candidates), feeds)
-        (balanced, enhanced), promoted = build(set())
+        (balanced, enhanced), (promoted, _) = build(set())
         self.assertEqual(promoted, {'popads.net'})
         self.assertEqual(set(balanced), {'business.net', 'popads.net', 'popcash.net', 'ad-delivery.net', 'creative.cn'})
         self.assertEqual(balanced, enhanced)
-        self.assertFalse(build({'module.popads.net'})[1])
+        self.assertEqual(build({'module.popads.net'})[1], (set(), set()))
 
     def test_reject_incomplete_or_wrong_source(self):
         for key in ads.FEEDS:
@@ -109,3 +109,74 @@ FINAL,PROXY"""
         data.update(hagezi={host}, chengfeng={ads.digest(host)})
         self.assertEqual(ads.select(data, set(), set())[0][host], ['hagezi', 'chengfeng'])
         self.assertEqual(ads.select(data, set(), set(), {ads.digest('example.org')}), ({}, {}))
+
+    def test_adguard_only_native_server_sections_can_vote(self):
+        text = """! Title: AdGuard DNS filter
+! Source name: AdGuard Base filter ad servers
+||a.example.net^
+||ignore.example.org^$third-party
+! Source name: AdGuard Chinese filter ad servers
+||mobile.example.net^
+! Source name: AdGuard Mobile Ads filter ad servers
+||app.example.net^
+! Source name: EasyList ad servers
+||dup.example.net^
+! Source name: AdGuard Tracking Protection filter first-party trackers
+||tracking.example.net^
+! Source name: Exception rules
+@@||safe.mobile.example.net^"""
+        names, exceptions = ads.adguard_sections(text, minimum={})
+        self.assertEqual(names, {'a.example.net', 'mobile.example.net', 'app.example.net'})
+        self.assertEqual(exceptions, {'safe.mobile.example.net'})
+        with self.assertRaises(routing.SourceError):
+            ads.adguard_sections(text.split('! Source name: Exception')[0], minimum={})
+        with self.assertRaisesRegex(routing.SourceError, 'Truncated AdGuard'):
+            ads.snapshot('adguard', text)
+
+    def test_adguard_vote_and_mobile_review_cannot_override_veto(self):
+        d = {k: set() for k in ads.FEEDS}
+        d.update(hagezi={'special.mobile.net', 'keep.mobile.net'}, easylist={'both.net'},
+                 adguard={'both.net', 'single.net'})
+        balanced, enhanced = ads.select(d, set(), {'keep.mobile.net'}, mobile=d['hagezi'])
+        self.assertEqual(set(balanced), {'both.net'})
+        self.assertEqual(set(enhanced), {'both.net', 'single.net', 'special.mobile.net'})
+
+    def test_network_expansion_requires_root_consensus_and_child_safety(self):
+        group = {'snapads.com': ['hagezi', 'lowe'], 'ads.publisher.net': ['easylist', 'hagezi'],
+                 'cloudfront.net': ['easylist', 'hagezi'], 'adserver.net': ['adguard']}
+        self.assertEqual(ads.safe_suffixes(group, set(group), set(), set(), enhanced=True), {'snapads.com'})
+        self.assertFalse(ads.safe_suffixes(group, set(group), {'pay.snapads.com'}, set(), enhanced=True))
+        self.assertFalse(ads.safe_suffixes(group, set(group), set(), {ads.digest('snapads.com')}, enhanced=True))
+
+    def test_enhanced_detects_network_and_reverts_when_child_is_protected(self):
+        config = '[Rule]\nFINAL,PROXY'
+        policy = dict(protected_test_hosts=[], test_cases=[], protected_suffixes=[],
+                      excluded_shared_suffixes=[], extra_ad_exceptions=[],
+                      ad_protected_first_labels=['login'], reviewed_ad_suffixes=[])
+        feeds = {k: dict(names=[], exceptions=[], exception_parents=[]) for k in ads.FEEDS}
+        names = ['alphaadserver.net', 'other.example.net', 'child.alphaadserver.net']
+        feeds['easylist']['names'] = names
+        def build():
+            return ads.additions(config, {}, policy, set(), '\n'.join(names), feeds)
+        (balanced, enhanced), networks = build()
+        self.assertEqual(networks, (set(), {'alphaadserver.net'}))
+        self.assertIn('child.alphaadserver.net', balanced)
+        self.assertNotIn('child.alphaadserver.net', enhanced)
+        feeds['adguard']['exceptions'] = ['allow.alphaadserver.net']
+        (_, enhanced), networks = build()
+        self.assertEqual(networks, (set(), set()))
+        self.assertIn('child.alphaadserver.net', enhanced)
+
+    def test_service_guard_and_new_app_rules_are_separate(self):
+        policy = dict(protected_test_hosts=[], test_cases=[], protected_suffixes=[],
+                      excluded_shared_suffixes=[], extra_ad_exceptions=[],
+                      ad_protected_first_labels=[], reviewed_ad_suffixes=[])
+        feeds = {k: dict(names=[], exceptions=[], exception_parents=[]) for k in ads.FEEDS}
+        names = ['netflix.com', 'video.netflix.com', 'ads.netflix.com', 'ad.extra.net']
+        feeds['adguard']['names'] = names
+        feeds['adguard']['sample'] = ['not-a-vote.net']
+        extra = dict(services={'Netflix': ['netflix.com']}, service_ad_hosts=['ads.netflix.com'])
+        (balanced, enhanced), _ = ads.additions('[Rule]\nFINAL,PROXY', {}, policy, set(),
+                                               '\n'.join(names), feeds, extra)
+        self.assertEqual(set(balanced), {'ads.netflix.com', 'ad.extra.net'})
+        self.assertEqual(balanced, enhanced)
