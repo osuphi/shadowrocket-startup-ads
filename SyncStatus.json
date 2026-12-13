@@ -5,8 +5,8 @@
     "state": "fresh",
     "reason": null,
     "rules": 165,
-    "checked_at_utc": "2026-12-13T16:23:10.082637+00:00",
-    "last_success_utc": "2026-12-13T16:23:10.082637+00:00",
+    "checked_at_utc": "2026-12-13T16:37:47.998165+00:00",
+    "last_success_utc": "2026-12-13T16:37:47.998165+00:00",
     "commit": null,
     "sha256": {
       "blockAds.srmodule.txt": "ba37d01edea6831f54eec8d1aa14b5115a65dcaa63824262b2357adbec948d82"
@@ -18,8 +18,8 @@
     "state": "fresh",
     "reason": null,
     "rules": 7191,
-    "checked_at_utc": "2026-12-13T16:23:10.082637+00:00",
-    "last_success_utc": "2026-12-13T16:23:10.082637+00:00",
+    "checked_at_utc": "2026-12-13T16:37:47.998165+00:00",
+    "last_success_utc": "2026-12-13T16:37:47.998165+00:00",
     "commit": "0b6897dc17e0c513d25449c935a9694818e32f0c",
     "sha256": {
       "YouTube.list": "f764cd91a779982225b3553ece8033c86a6545f4990f5fefd356805de962aee9",
@@ -56,8 +56,8 @@
     "state": "fresh",
     "reason": null,
     "rules": 1694,
-    "checked_at_utc": "2026-12-13T16:23:10.082637+00:00",
-    "last_success_utc": "2026-12-13T16:23:10.082637+00:00",
+    "checked_at_utc": "2026-12-13T16:37:47.998165+00:00",
+    "last_success_utc": "2026-12-13T16:37:47.998165+00:00",
     "commit": "5762b9e986cafb3bb7131de60af5bfaa2629e531",
     "sha256": {
       "hagezi-light.txt": "05413d9b21b142ac19bed4da4c85e42d86755a32507c6cb039c23b365310e5c5"
@@ -65,7 +65,7 @@
     "profiles": {
       "Conservative": 1694,
       "Balanced": 29913,
-      "Enhanced": 67393
+      "Enhanced": 67394
     },
     "sample_hits": {
       "Balanced": 795,
@@ -79,8 +79,8 @@
     "state": "fresh",
     "reason": null,
     "rules": 11904,
-    "checked_at_utc": "2026-12-13T16:23:10.082637+00:00",
-    "last_success_utc": "2026-12-13T16:23:10.082637+00:00",
+    "checked_at_utc": "2026-12-13T16:37:47.998165+00:00",
+    "last_success_utc": "2026-12-13T16:37:47.998165+00:00",
     "commit": null,
     "sha256": {
       "adguard.json": "9800b5c6ce487204f2183b885c255a949ec1bd91aac18d3d9254cb2df17d5ca0"
@@ -91,12 +91,12 @@
     "fallback_since_utc": null,
     "state": "fresh",
     "reason": null,
-    "rules": 49613,
-    "checked_at_utc": "2026-12-13T16:23:10.082637+00:00",
-    "last_success_utc": "2026-12-13T16:23:10.082637+00:00",
+    "rules": 49614,
+    "checked_at_utc": "2026-12-13T16:37:47.998165+00:00",
+    "last_success_utc": "2026-12-13T16:37:47.998165+00:00",
     "commit": null,
     "sha256": {
-      "easylist.json": "ccd620c51787a9345c68eed6aa3c576aefd3105085d59a20f7be3e2a66ddba7a"
+      "easylist.json": "e5a1e1524e1674c7740fdd3588a21d8ce3f5d1087dbc45ebd6e9530dfd1947d5"
     }
   },
   "china": {
@@ -105,11 +105,11 @@
     "state": "fresh",
     "reason": null,
     "rules": 5775,
-    "checked_at_utc": "2026-12-13T16:23:10.082637+00:00",
-    "last_success_utc": "2026-12-13T16:23:10.082637+00:00",
+    "checked_at_utc": "2026-12-13T16:37:47.998165+00:00",
+    "last_success_utc": "2026-12-13T16:37:47.998165+00:00",
     "commit": null,
     "sha256": {
-      "china.json": "8a24d3f23005a49fc1c8337dd437230bac0a064453511ee8b67487f6b53ae342"
+      "china.json": "0b933d7aac5534f4d954b93167bdf4594adf2c321602d9ee611430f17e60b2fc"
     }
   },
   "lowe": {
@@ -118,8 +118,8 @@
     "state": "fresh",
     "reason": null,
     "rules": 3574,
-    "checked_at_utc": "2026-12-13T16:23:10.082637+00:00",
-    "last_success_utc": "2026-12-13T16:23:10.082637+00:00",
+    "checked_at_utc": "2026-12-13T16:37:47.998165+00:00",
+    "last_success_utc": "2026-12-13T16:37:47.998165+00:00",
     "commit": null,
     "sha256": {
       "lowe.json": "e11ed0dd4b6876970e02e0c699b831b897e2f0f1a5e67ad047dff8d1314d1962"
@@ -131,8 +131,8 @@
     "state": "fresh",
     "reason": null,
     "rules": 46,
-    "checked_at_utc": "2026-12-13T16:23:10.082637+00:00",
-    "last_success_utc": "2026-12-13T16:23:10.082637+00:00",
+    "checked_at_utc": "2026-12-13T16:37:47.998165+00:00",
+    "last_success_utc": "2026-12-13T16:37:47.998165+00:00",
     "commit": null,
     "sha256": {
       "chengfeng.json": "60a69e88f727b45e28d394caf1b150fe42e518cbcf93eeb123bf5c9fb4e1374b"

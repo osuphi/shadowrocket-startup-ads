@@ -28299,7 +28299,7 @@
     }
   },
   "Enhanced": {
-    "rules": 67393,
+    "rules": 67394,
     "sample_hits": 1704,
     "sample_size": 5963,
     "mobile_matches": {
@@ -28337,7 +28337,7 @@
       ]
     },
     "config_sha256": "c1017cc471a9c372d0407cba69dd82d9f1394f4397d0cbbd24e60d1ee89b9f1f",
-    "ads_sha256": "32f304e8825e24d0921e3d442ca8d3f48ed53a82cca53d2ad61fc5adddd9cf39",
+    "ads_sha256": "0eb5e4501ad9a68a6718d98d42150a65030e6d4034b07a6c39437a20dc9e25ab",
     "route_cases_passed": 220,
     "module_hosts_checked": 226,
     "functional_hosts_protected": 29,
@@ -92690,6 +92690,7 @@
       "ywzyhljazdsrx.space": ["easylist"],
       "yx-ads6.com": ["easylist"],
       "yx1.managershare.com": ["china"],
+      "yxaspbdvgcvlu.website": ["easylist"],
       "yxbzyppfgrhze.site": ["easylist"],
       "yxcruyhkddqkn.site": ["easylist"],
       "yxeawgomuxnix.space": ["easylist"],
