@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import shutil
 import tempfile
+from urllib.parse import urlsplit
 
 import sync_module as startup
 from routing import sync_routing as routing
@@ -78,14 +79,21 @@ def sync(root, repo, branch, now, load=download):
             except (startup.CoverageLoss, routing.SourceError) as error:
                 fallback('startup', error)
 
+        # Whole-host rejects must not preempt URL-specific rewrites or protected requests.
+        module_hosts = set(module['rewrite_hosts'])
+        module_hosts.update(urlsplit(case['url']).hostname for case in policy['regression_cases']
+                            if case['expected_section'] is None)
         while True:
             routing.save_inputs(cache, {repo_id: selected[group] for group, repo_id in REPOS.items()})
             try:
-                routes = routing.build(cache, output / 'routing', repo)
+                routes = routing.build(cache, output / 'routing', repo, module_hosts)
                 break
             except routing.InvalidInput as error:
                 fallback(error.group, error)
 
+        for item in routes['validation']['shadowed_domains']:
+            if not item['reviewed']:
+                print(f"::warning::{item['host']} ({item['source']}) covered by {item['winner']}")
         counts = routes['counts']
         totals = {'startup': module['rules'], 'ads': counts['ConservativeAds'],
                   'services': sum(counts[name] for name in routing.SOURCES)}

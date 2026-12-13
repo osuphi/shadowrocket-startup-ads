@@ -6,7 +6,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import hashlib
-from http.client import HTTPException
+from http.client import HTTPException, IncompleteRead
 from urllib.error import HTTPError
 import ipaddress
 import json
@@ -63,7 +63,12 @@ def fetch(url, limit=8_000_000):
             with urlopen(Request(url, headers={'User-Agent': 'shadowrocket-precision-builder/3'}), timeout=12) as response:
                 if not response.url.startswith('https://raw.githubusercontent.com/'):
                     raise ValueError('Unexpected redirect')
+                length = response.headers.get('Content-Length')
+                if length is not None and (not length.isdecimal() or int(length) > limit):
+                    raise SourceError('Invalid or excessive Content-Length')
                 data = response.read(limit + 1)
+                if length is not None and len(data) != int(length):
+                    raise IncompleteRead(data, int(length) - len(data))
             if not data or len(data) > limit:
                 raise SourceError('Empty or oversized resource')
             text = data.decode('utf-8-sig')
@@ -166,7 +171,11 @@ def parse_bm7(text, domain_set=False):
         elif kind in ('IP-CIDR', 'IP-CIDR6'):
             if len(parts) not in (2, 3) or len(parts) == 3 and parts[2] != 'no-resolve':
                 raise ValueError('Invalid CIDR options')
-            ipaddress.ip_network(parts[1], strict=False)
+            network = ipaddress.ip_network(parts[1], strict=True)
+            if kind == 'IP-CIDR6' and network.version != 6:
+                raise ValueError('IPv4 network in an IPv6 rule')
+            if network.version == 6:
+                parts = ('IP-CIDR6', *parts[1:])
         elif kind not in ('USER-AGENT', 'DOMAIN-KEYWORD', 'IP-ASN', 'GEOIP'):
             raise ValueError('Unexpected upstream type: ' + kind)
         result.append(parts)
@@ -183,6 +192,9 @@ def normalize(name, rows, policy):
         kind, value = atom[:2]
         if kind not in DOMAIN_TYPES and not (name == 'China' and kind in ('IP-CIDR', 'IP-CIDR6')):
             skipped['non-domain-service-rule'] += 1
+            continue
+        if kind == 'DOMAIN-SUFFIX' and value in policy.get('excluded_shared_suffixes', []):
+            skipped['shared-cdn-suffix'] += 1
             continue
         if name == 'OpenAI' and not (value in policy['ai_exact'] or any(inside(value, suffix) for suffix in policy['ai_suffixes'])):
             skipped['shared-or-unreviewed-ai-host'] += 1
@@ -320,7 +332,29 @@ def route(records, host, country=None, asn=None):
     raise ValueError('Missing fallback')
 
 
-def validate(config, lists, policy, repo):
+def shadowed_domains(records, policy):
+    # A preceding exact domain cannot hide an entire suffix. A preceding suffix can.
+    suffixes, overlaps = {}, []
+    for atom, group, origin in records:
+        if atom[0] not in DOMAIN_TYPES:
+            continue
+        labels = atom[1].split('.')
+        for index in range(len(labels)):
+            parent = '.'.join(labels[index:])
+            if parent in suffixes:
+                winner, target = suffixes[parent]
+                overlaps.append({'host': atom[1], 'source': origin, 'winner': winner,
+                                 'suffix': parent, 'policy': target, 'requested': group,
+                                 'reviewed': target == group or
+                                 [winner, origin, parent] in policy['reviewed_precedence']})
+                break
+        else:
+            if atom[0] == 'DOMAIN-SUFFIX':
+                suffixes[atom[1]] = (origin, group)
+    return overlaps
+
+
+def validate(config, lists, policy, repo, module_hosts=()):
     sections = parse_config(config)
     assert set(sections) == {'General', 'Proxy Group', 'Rule', 'MITM'}
     assert sections['MITM'] == ['enable = false']
@@ -363,6 +397,10 @@ def validate(config, lists, policy, repo):
     assert len(urls) == len(set(urls))
     assert len(urls) == len(lists)
     records = expand(config, lists)
+    for host in sorted(module_hosts):
+        match = route(records, host)
+        if match['origin'] == 'ConservativeAds' or match['policy'] in ('REJECT', '🛑 拦截广告'):
+            raise ValueError('Whole-host block overrides a protected module request: ' + host)
     matcher_keys = [atom[:2] for atom, _, _ in records if atom[0] != 'FINAL']
     assert len(matcher_keys) == len(set(matcher_keys)), 'Duplicate expanded exact matcher'
     cases = []
@@ -380,13 +418,25 @@ def validate(config, lists, policy, repo):
     future_records = [(atom, 'REJECT', 'future-ads') for atom in future_ads] + [(('FINAL',), 'PASS', 'fallback')]
     for host in policy['protected_test_hosts']:
         assert route(future_records, host)['policy'] == 'PASS'
-    return {'groups': len(groups), 'main_rules': len(rules), 'remote_resources': len(urls),
+    return {'shadowed_domains': shadowed_domains(records, policy),
+            'module_hosts_checked': len(module_hosts),
+            'groups': len(groups), 'main_rules': len(rules), 'remote_resources': len(urls),
             'expanded_exact_duplicate_matchers': 0,
             'route_cases_passed': len(cases), 'functional_hosts_protected': len(policy['protected_test_hosts']),
             'synthetic_update_protection_cases_passed': len(policy['protected_test_hosts']), 'cases': cases}
 
 
-def build(cache, output, repo):
+def check_declared_count(text, actual, group, name):
+    # Apple and China declare the combined total in both companion files.
+    label = 'Number of entries' if group == 'ads' else 'TOTAL'
+    match = re.search(rf'(?mi)^#\s*{label}:[ \t]*([^\r\n]*)', text)
+    if match:
+        declared = match[1].strip()
+        if not declared.isdecimal() or int(declared) != actual:
+            raise InvalidInput(group, f'{name}: declared count does not match {actual} entries')
+
+
+def build(cache, output, repo, module_hosts=()):
     policy = json.loads((HERE / 'policy.json').read_text(encoding='utf-8'))
     metadata = json.loads((cache / 'sources.json').read_text(encoding='utf-8'))
     for filename, record in metadata['sources'].items():
@@ -394,14 +444,24 @@ def build(cache, output, repo):
         assert digest == record['sha256'], 'Input snapshot hash mismatch'
     lists, normalization = {}, {}
     for name in SOURCES:
-        try:
-            rows = parse_bm7((cache / (name + '.list')).read_text(encoding='utf-8'))
-            if name in ('Apple', 'China'):
-                rows += parse_bm7((cache / (name + '_Domain.list')).read_text(encoding='utf-8'), domain_set=True)
-        except ValueError as error:
-            raise InvalidInput('services', f'{name}: invalid list format') from error
+        parts = [(name + '.list', False)]
+        if name in ('Apple', 'China'):
+            parts.append((name + '_Domain.list', True))
+        contents = [(filename, (cache / filename).read_text(encoding='utf-8'), domains)
+                    for filename, domains in parts]
+        rows = []
+        for filename, text, domains in contents:
+            try:
+                rows.extend(parse_bm7(text, domain_set=domains))
+            except ValueError as error:
+                raise InvalidInput('services', f'{filename}: invalid list format') from error
+        for filename, text, _ in contents:
+            check_declared_count(text, len(rows), 'services', filename)
         lists[name], normalization[name] = normalize(name, rows, policy)
     text = (cache / 'hagezi-light.txt').read_text(encoding='utf-8')
+    check_declared_count(text, sum(1 for line in text.splitlines()
+                                   if line.strip() and not line.lstrip().startswith(('#', '!'))),
+                         'ads', 'HaGeZi')
     lists['ConservativeAds'], ad_status = conservative_ads(text, policy)
     # Remove lower-priority exact duplicates using the actual expanded configuration order.
     seen, duplicate_log = {}, []
@@ -439,7 +499,7 @@ def build(cache, output, repo):
                 if name == 'ConservativeAds':
                     raise AdRuleCountDrop(count, len(lists[name]))
                 raise InvalidInput('services', f'Rule count fell by more than half: {name} ({count} -> {len(lists[name])})')
-    validation = validate(config, lists, policy, repo)
+    validation = validate(config, lists, policy, repo, module_hosts)
     files = {'Shadowrocket-Precision.conf': config}
     for name, rows in lists.items():
         folder = 'ads' if name == 'ConservativeAds' else 'lists'

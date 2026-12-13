@@ -33,6 +33,116 @@ class MainstreamTests(unittest.TestCase):
                 found = self.hit(rows,case['url'])
                 self.assertEqual(found['section'] if found else None,case['expected_section'])
 
+    def test_endpoint_names_do_not_match_longer_siblings(self):
+        # Synthetic requests for each reviewed path or parameter tightened in this revision.
+        rows = selected_fixture_rows()
+        for section, examples in (
+            ('URL Rewrite', [
+                'https://baichuan.baidu.com/rs/adpmobile/launch',
+                'https://app.hbooker.com/setting/get_startpage_url_list',
+                'https://e.dangdang.com/media/api.php?action=getDeviceStartPage',
+                'https://e.dangdang.com/reader/getDeviceStartPage',
+                'https://mapi.dianping.com/mapi/operating/loadsplashconfig',
+                'https://app.dewu.com/api/v1/app/advertisement',
+                'https://imagepc.ctaiot.com/dlabel/0/startpage',
+                'https://dudian-oss.oss-cn-shenzhen.aliyuncs.com/dlabel/1/startpage',
+                'https://zone.guiderank-app.com/guiderank-web/app/ad/listLaunchADByCity.do',
+                'https://amap-aos-info-nogw.amap.com/ws/aos/alimama/splash_screen_rt',
+                'https://m.ibuscloud.com/v1/app/getStartPage',
+                'https://richmanrules.ksedt.com/intellectWaterfall/find',
+                'https://kad.gotokeep.com/op-engine-webapp/v1/ad',
+                'https://helper.2bulu.com/getSplash',
+                'https://api.internetofcity.cn/api/resource/anon/popups/getSplashList',
+                'https://mangaapi.manhuaren.com/v1/public/getStartPageAds',
+                'https://api.pinduoduo.com/api/cappuccino/splash',
+                'https://appapi.51job.com/api/market/get_launch',
+                'https://mage.if.qidian.com/argus/api/v1/client/getsplashscreen',
+                'https://client.qunar.com/pitcher-proxy?qrt=p_splashAd',
+                'https://editor.sm.cn/launch_picture',
+                'https://sh-gateway.shihuo.cn/v1/services/sh-adapi/home/screen',
+                'https://r.inews.qq.com/getSplash',
+                'https://qt.qq.com/lua/mengyou/get_splash_screen_info',
+                'https://api.wmpvp.com/api/v1/config/promote',
+                'https://lchttpapi.xczim.com/1.1/functions/getLaunchImageForIOS',
+                'https://api.yikaobang.com.cn/index.php/Client/main/startPage',
+                'https://api.17kjs.com/meta/ads_targets',
+                'https://zua.zhidiantianxia.cn/api/adverts',
+            ]),
+            ('Map Local', [
+                'https://manager.aiqiangua.com:8080/AqgNews/api/start_ad.do',
+                'https://mapi.txcmapp.com/api/open/atx2/ad.php',
+                'https://mime.baidu.com/v5/start_screen_ads/list',
+                'https://www.banyuetanapp.com/byt-api/ad/getAdvertList?adSpaceId=100000002',
+                'https://lens.leoao.com/lens/conduct/app/rpc/v2/com.lefit.dubbo.cms.api.front.AppAdvertisingFrontService/getAppAdvertisingNew',
+                'https://delivery-api.imdada.cn/v2_0/dada/promote/imax?privacyParam',
+                'https://se-api.djiits.com/api/components/launch_ad.json?abbrv_url=1&country=cn&language=zh-CN',
+                'https://l0.51fanli.net/app/images/splash/2026/01/asset.jpg',
+                'https://api.fengshows.com/api/launchAD',
+                'https://gsp.gacmotor.com/gateway/webapi/baseinfo/advertise/getAdvertiseByPositionCode?positionCode=1',
+                'https://gugongmini.dpm.org.cn/gugong_applet/open-screen',
+                'https://www.haixue.com/advert/app/adInfo/v1/queryAdByPositionCode',
+                'https://www.gcores.com/gapi/v1/app-start-pages?page',
+                'https://router-app-api.jdcloud.com/v1/board/routerAppSplash',
+                'https://www.oschina.net/action/apiv2/get_launcher',
+                'https://bp-api.bestv.com.cn/cms/api/free/open/advertisingV2',
+                'https://tbgapplet.carlsberg.asia/tuborg/banner/loading',
+                'https://abcapi.lenovoimage.com/v1/promote/startup',
+                'https://ad.lofter.com/v1.1/yitou/madr',
+                'https://mada-travel.17u.cn/mdapi/config/ads',
+                'https://api.mcd.cn/bff/portal/home/splash',
+                'https://gateway.benewtech.cn/resources-app/app/startup/prepage',
+                'https://v3.wufazhuce.com:8000/api/adpreloadlist',
+                'https://homefront.qunar.com/front/splash/ad',
+                'https://oneapph5.dongfeng-nissan.com.cn/mb-gw/vmsp-discover/rest/business-service/v1/advert/advertinfo',
+                'https://app.meruki.cn/?n=Sig.Front.AppFront.GetOpenAdDoorzo',
+                'https://www.ymm56.com/short-distance-match-app/openAppAd',
+                'https://api.bwton.com/bas/ad',
+                'https://mrobot.pconline.com.cn/s-900/onlineinfo/cms/launch',
+                'https://acs.m.taobao.com/gw/mtop.etao.noah.query/1.0/tao_splash',
+                'https://thor.weidian.com/ares/home.splash',
+                'https://client-api-v2.oray.com/materials/SLCC_IOS_STARTUP',
+                'https://acs.m.goofish.com/gw/mtop.taobao.idlecommerce.splash.ads',
+                'https://shcss.suning.com/shcss-web/api/appImage/queryAppImage.do',
+                'https://api-miprint.hannto.com/v1/c/res/app/ad/?app_version',
+                'https://mall.meituan.com/api/c/homepage/splash',
+                'https://api.xiaoyuzhoufm.com/v1/flash',
+                'https://wcprd.hilton.com.cn/app-middleware/graphql?type=splashAd',
+                'https://portal-xunyou.qingcdn.com/api/v1/ios/configs/splash_ad',
+                'https://api2.yaduo.com/atourlife/activity/appLaunch',
+                'https://api5.youonbike.com/ibike-rest-service/user/fun_IBF_GetAdvert',
+                'https://xyst.yuanfudao.com/iphone/splashesV1',
+                'https://vapp.tmuyun.com/api/app_start_page/list/new',
+                'https://us.l.qq.com/exapp',
+                'https://apicloud.zol.com.cn/Article/WapLaunchLogo',
+                'https://z.onewo.com/passer/api/ads/v1/8/list',
+            ]),
+        ):
+            for url in examples:
+                with self.subTest(url=url):
+                    self.assertEqual(self.hit(rows, url)['section'], section)
+                    self.assertIsNone(self.hit(rows, url + 'Extra'))
+
+    def test_path_and_parameter_boundaries(self):
+        rows = selected_fixture_rows()
+        base = 'https://gsp.gacmotor.com/gateway/webapi/baseinfo/advertise/getAdvertiseByPositionCode?positionCode='
+        for url in ['https://kad.gotokeep.com/op-engine-webapp/v1/address',
+                    'https://api.bwton.com/bas/address', 'https://api.mcd.cn/bff/portal/home/splash_config',
+                    'https://e.dangdang.com/book/detail?ref=getDeviceStartPage', base + '10']:
+            with self.subTest(url=url):
+                self.assertIsNone(self.hit(rows, url))
+        for url in ['https://kad.gotokeep.com/op-engine-webapp/v1/ad?ios=1',
+                    'https://api.bwton.com/bas/ad', base + '1&lang=zh',
+                    'https://e.dangdang.com/media/api.php?action=getDeviceStartPage&v=2']:
+            with self.subTest(url=url):
+                self.assertIsNotNone(self.hit(rows, url))
+
+    def test_csdn_only_rejects_two_ad_endpoints(self):
+        rows = selected_fixture_rows()
+        for url in ['https://app-gw.csdn.net/silkroad-api/api/v1/assemble/list/pub/channel/app_open_screen_ad',
+                    'https://gw.csdn.net/cms-app/v12/home_page/open_advertisement']:
+            self.assertEqual(self.hit(rows, url + '?platform=ios')['action'], '- reject')
+            self.assertIsNone(self.hit(rows, url + '_settings'))
+
     def test_important_new_platforms_have_independent_startup_rules(self):
         rows=selected_fixture_rows()
         cases={
@@ -82,8 +192,8 @@ class MainstreamTests(unittest.TestCase):
     def test_coverage_catalog_does_not_inflate_app_labels_into_device_results(self):
         report,_=sync.coverage_report(selected_fixture_rows(),POLICY,'')
         apps=report['apps']
-        self.assertEqual(len(apps),77)
-        self.assertEqual(len({v['app'] for v in apps}),77)
+        self.assertEqual(len(apps),78)
+        self.assertEqual(len({v['app'] for v in apps}),78)
         self.assertTrue(all(not v['device_tested'] for v in apps))
         self.assertGreater(next(v for v in apps if v['app']=='淘宝')['active_rule_count'],0)
         self.assertTrue(all('etao' not in r['pattern'] for r in selected_fixture_rows() if r['app']=='淘宝'))
@@ -100,10 +210,16 @@ class MainstreamTests(unittest.TestCase):
           ('xhs-splash',{'code':0,'data':{'ads_groups':[1],'splash':{'ad':1},'loading_img':'ad','app_theme':'normal','store':{'normal':1},'login':1}},{'code':0,'data':{'ads_groups':[],'app_theme':'normal','store':{'normal':1},'login':1}}),
           ('iqiyi-ad',{'errorCode':0,'adSlots':[1],'splashLottieFile':'ad','splashUiConfig':{},'keep':7},{'errorCode':0,'keep':7}),
           ('youku-ad',{'code':0,'data':{'data':{'ad':1,'ykad':2,'watermark':'original','stream':{'video':1},'user':{'status':'unchanged'}}}},{'code':0,'data':{'data':{'watermark':'original','stream':{'video':1},'user':{'status':'unchanged'}}}}),
-          ('smzdm-loading',{'code':0,'data':{'splash':1},'message':'ok'},{'code':0,'message':'ok'}),
+          ('smzdm-loading',{'code':0,'data':{'splash':1,'theme':'dark'},'message':'ok'},
+           {'code':0,'data':{'theme':'dark'},'message':'ok'}),
           ('rail-ad',{'code':'00','materialsList':[{'filePath':'ad'}],'advertParam':{'skipTime':5,'keep':7},'message':'ok'},{'code':'00','materialsList':[],'advertParam':{'skipTime':0,'keep':7},'message':'ok'}),
-          ('luckin-ad',{'status':'SUCCESS','data':{'ad':1}},{'status':'SUCCESS'}),
+          ('luckin-ad',{'status':'SUCCESS','data':{'ad':1,'city':2},'trace':'id'},
+           {'status':'SUCCESS','data':{'city':2},'trace':'id'}),
         ]
+        for key in ('luckin-ad', 'smzdm-loading'):
+            for value in [{'status':'ERROR','code':503,'message':'retry','data':{'ad':1,'splash':2}},
+                          {'status':'SUCCESS','code':0,'data':['unknown']}, {'other':True}]:
+                cases.append((key,value,value))
         taobao={'ret':['SUCCESS'],'data':{'containers':{'splash_home_base':{'base':{'sections':[{'bizData':{'taobao-splash':{'data':[{'imgUrl':'ad'}],'keep':7},'ordinary-product':{'data':[1,2,3]}}}]}}}}}
         expected=copy.deepcopy(taobao)
         expected['data']['containers']['splash_home_base']['base']['sections'][0]['bizData']['taobao-splash']['data']=[]

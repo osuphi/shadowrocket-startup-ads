@@ -40,6 +40,14 @@ https://raw.githubusercontent.com/osuphi/shadowrocket-startup-ads/main/routing/S
 
 中国广电 App 在任何规则下开启代理均闪退，需要作为 VPN 环境兼容性问题单独验证。仅凭这一现象不能认定 App 主动检测 VPN，也不能保证加直连即可解决。
 
+## 分流优先级和完整性检查
+
+- 微信的 `wx.gtimg.com`、`lbs.gtimg.com` 优先于国内网站的 `gtimg.com`。8 个 Google 子域优先于 YouTube 的 `gvt1.com`、`gvt2.com`。其他同后缀的域名继续沿用原策略。
+- Apple、Microsoft 和国内列表不再接管整个 `akadns.net`。Apple 只保留上游标明的 `apple.com.akadns.net`、`icloud.com.akadns.net`、`apple-support.akadns.net` 及其子域。
+- `Status.json` 的 `validation.shadowed_domains` 记录被前置后缀规则覆盖的条目。已审核的优先级写在 `policy.json` 的 `reviewed_precedence` 中，未审核的新覆盖会在 Actions 中警告。影响关键分流样例或模块正常请求的冲突会阻止发布。
+- 下载时核对 HTTP 响应声明的长度，解析后核对上游提供的条数。Apple 和 China 各自合并主文件和域名文件后计数。CIDR 必须是合法网络地址，IPv6 网段统一输出为 `IP-CIDR6`。残缺或格式错误的输入按组回退。
+- 仓库根目录下运行 `python -m unittest test_daily` 可离线验证组合配置、故障回退和恢复。`python sync_all.py` 使用线上数据生成模块和分流，单独运行分流生成器不会执行模块联合检查。
+
 ## 自动更新保护与验证
 
 `sync_routing.py` 使用 `git ls-remote` 从 blackmatrix7 和 HaGeZi 的公开仓库取得分支提交，再按提交下载规则文件，避免同一次构建混用不同版本。在线构建需要 Git，读取分支引用不占用 GitHub REST API 配额。不执行上游脚本。

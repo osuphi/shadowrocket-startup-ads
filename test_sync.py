@@ -78,6 +78,11 @@ class UpdaterTests(unittest.TestCase):
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]['section'], 'Map Local')
 
+    def test_broad_startup_rule_cannot_override_a_reviewed_path(self):
+        for path in ('.+tao_splash', '.*splash'):
+            source = self.source(r'^https://api\.mcd\.cn/' + path + ' - reject', section='URL Rewrite')
+            self.assertEqual(sync.select_rules(source, POLICY)[0], [])
+
     def test_old_dated_campaign_is_not_newly_added(self):
         source = self.source(r'^https://l0\.51fanli\.net/app/images/splash/2022/a.jpg data-type=text data=" "', app='返利网')
         rows, _ = sync.select_rules(source, POLICY)

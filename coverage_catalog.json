@@ -1,5 +1,5 @@
 {
-  "revision": "2026-11-11.2",
+  "revision": "2026-12-13.2",
   "categories": [
     "视频直播",
     "社交社区",
@@ -161,7 +161,7 @@
       "source_apps": [
         "QQ音乐"
       ],
-      "scope_note": "",
+      "scope_note": "只匹配 y.gtimg.cn 上的开屏素材目录，不匹配任意域名或 IP。",
       "partial": false
     },
     {
@@ -296,7 +296,7 @@
       "source_apps": [
         "什么值得买"
       ],
-      "scope_note": "",
+      "scope_note": "仅在成功响应中移除 data.splash，保留其他字段。",
       "partial": false
     },
     {
@@ -377,7 +377,7 @@
       "source_apps": [
         "瑞幸咖啡"
       ],
-      "scope_note": "",
+      "scope_note": "仅在成功响应中移除 data.ad，保留其他字段。",
       "partial": false
     },
     {
@@ -704,6 +704,15 @@
       ],
       "scope_note": "",
       "partial": false
+    },
+    {
+      "app": "CSDN",
+      "category": "资讯阅读",
+      "source_apps": [
+        "CSDN"
+      ],
+      "scope_note": "仅处理两个开屏广告接口，保留文章、推荐和设置请求。",
+      "partial": true
     }
   ],
   "all_entries_device_tested": false

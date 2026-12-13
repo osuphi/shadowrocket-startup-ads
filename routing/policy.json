@@ -124,8 +124,7 @@
     "DOMAIN-SUFFIX,cmpassport.com,🇨🇳 国内网站",
     "DOMAIN-SUFFIX,id6.me,🇨🇳 国内网站",
     "DOMAIN-SUFFIX,onepass.geetest.com,🇨🇳 国内网站",
-    "DOMAIN-SUFFIX,geetest.com,🇨🇳 国内网站",
-    "DOMAIN-SUFFIX,gtimg.com,🇨🇳 国内网站"
+    "DOMAIN-SUFFIX,geetest.com,🇨🇳 国内网站"
   ],
   "ai_core_rules": [
     "DOMAIN,chat.openai.com.cdn.cloudflare.net,🤖 OpenAI",
@@ -151,7 +150,15 @@
   "service_overrides": [
     "DOMAIN-SUFFIX,copilot.microsoft.com,💬 Bing / Copilot",
     "DOMAIN-SUFFIX,copilot.cloud.microsoft,💬 Bing / Copilot",
-    "DOMAIN-SUFFIX,githubcopilot.com,🐙 GitHub"
+    "DOMAIN-SUFFIX,githubcopilot.com,🐙 GitHub",
+    "DOMAIN-SUFFIX,beacons.gvt2.com,🔎 Google",
+    "DOMAIN-SUFFIX,beacons2.gvt2.com,🔎 Google",
+    "DOMAIN-SUFFIX,beacons3.gvt2.com,🔎 Google",
+    "DOMAIN-SUFFIX,gcp.gvt2.com,🔎 Google",
+    "DOMAIN-SUFFIX,redirector.gcpcdn.gvt1.com,🔎 Google",
+    "DOMAIN-SUFFIX,redirector.gvt1.com,🔎 Google",
+    "DOMAIN-SUFFIX,redirector.offline-maps.gvt1.com,🔎 Google",
+    "DOMAIN-SUFFIX,redirector.snap.gvt1.com,🔎 Google"
   ],
   "retained_rules": [
     "DOMAIN-SUFFIX,webofscience.com,🎓学术网站",
@@ -194,7 +201,8 @@
     "DOMAIN-SUFFIX,workers.dev,🌩️ Cloudflare"
   ],
   "carrier_rules": [
-    "DOMAIN-SUFFIX,10099.com.cn,📱 运营商服务"
+    "DOMAIN-SUFFIX,10099.com.cn,📱 运营商服务",
+    "DOMAIN-SUFFIX,gtimg.com,🇨🇳 国内网站"
   ],
   "service_order_before_ads": [
     [
@@ -320,6 +328,20 @@
         "DOMAIN-SUFFIX",
         "1drv.ms"
       ]
+    ],
+    "Apple": [
+      [
+        "DOMAIN-SUFFIX",
+        "apple.com.akadns.net"
+      ],
+      [
+        "DOMAIN-SUFFIX",
+        "icloud.com.akadns.net"
+      ],
+      [
+        "DOMAIN-SUFFIX",
+        "apple-support.akadns.net"
+      ]
     ]
   },
   "ad_suffix_families": [
@@ -364,12 +386,14 @@
     "10086.cn",
     "10099.com.cn",
     "189.cn",
+    "ad.12306.cn",
     "alipay.com",
     "alipayobjects.com",
     "app-measurement.com",
     "app-site-association.cdn-apple.com",
     "app-site-association.networking.apple",
     "apple.com",
+    "apple.com.akadns.net",
     "auth0.com",
     "biliapi.com",
     "biliapi.net",
@@ -469,7 +493,8 @@
     "challenges.cloudflare.com",
     "checkout.stripe.com",
     "raw.githubusercontent.com",
-    "app.10099.com.cn"
+    "app.10099.com.cn",
+    "ad.12306.cn"
   ],
   "test_cases": [
     {
@@ -929,6 +954,105 @@
     {
       "host": "www.doubleclick.net.example.net",
       "expected": "🐟 漏网之鱼"
+    },
+    {
+      "host": "beacons.gvt2.com",
+      "expected": "🔎 Google"
+    },
+    {
+      "host": "beacons2.gvt2.com",
+      "expected": "🔎 Google"
+    },
+    {
+      "host": "beacons3.gvt2.com",
+      "expected": "🔎 Google"
+    },
+    {
+      "host": "gcp.gvt2.com",
+      "expected": "🔎 Google"
+    },
+    {
+      "host": "redirector.gcpcdn.gvt1.com",
+      "expected": "🔎 Google"
+    },
+    {
+      "host": "redirector.gvt1.com",
+      "expected": "🔎 Google"
+    },
+    {
+      "host": "redirector.offline-maps.gvt1.com",
+      "expected": "🔎 Google"
+    },
+    {
+      "host": "redirector.snap.gvt1.com",
+      "expected": "🔎 Google"
+    },
+    {
+      "host": "ad.12306.cn",
+      "expected": "🇨🇳 国内网站"
+    },
+    {
+      "host": "avatars.githubusercontent.com",
+      "expected": "🐙 GitHub"
+    },
+    {
+      "host": "objects.githubusercontent.com",
+      "expected": "🐙 GitHub"
+    },
+    {
+      "host": "wx.gtimg.com",
+      "expected": "💬 国内通讯"
+    },
+    {
+      "host": "lbs.gtimg.com",
+      "expected": "💬 国内通讯"
+    },
+    {
+      "host": "apple.com.akadns.net",
+      "expected": "🍎 Apple"
+    },
+    {
+      "host": "cdn.example.akadns.net",
+      "expected": "🐟 漏网之鱼"
+    },
+    {
+      "host": "cache.gvt1.com",
+      "expected": "▶️ YouTube"
     }
+  ],
+  "excluded_shared_suffixes": [
+    "akadns.net"
+  ],
+  "reviewed_precedence": [
+    [
+      "SteamCN",
+      "Steam",
+      "steamchina.com"
+    ],
+    [
+      "ChinaMobile",
+      "ConservativeAds",
+      "cmvideo.cn"
+    ],
+    [
+      "Apple",
+      "ConservativeAds",
+      "apple.com.akadns.net"
+    ],
+    [
+      "UnionPay",
+      "ConservativeAds",
+      "cup.com.cn"
+    ],
+    [
+      "Steam",
+      "China",
+      "steamcommunity-a.akamaihd.net"
+    ],
+    [
+      "WeChat",
+      "China",
+      "weixin.com"
+    ]
   ]
 }

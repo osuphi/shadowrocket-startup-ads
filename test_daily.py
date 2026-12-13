@@ -1,5 +1,6 @@
 """Exercise the scheduled build with real checked inputs and a simulated network."""
 import json
+import re
 from pathlib import Path
 import shutil
 import tempfile
@@ -43,6 +44,9 @@ class DailyTests(unittest.TestCase):
         self.build()
         self.now += timedelta(days=1)
         self.offline.add('startup')
+        self.inputs['hagezi-light.txt'] = re.sub(
+            r'(?m)^# Number of entries: (\d+)', lambda m: '# Number of entries: ' + str(int(m[1]) + 1),
+            self.inputs['hagezi-light.txt'])
         self.inputs['hagezi-light.txt'] += '\nads.new-publisher.example\n'
         report = self.build()
         self.assertEqual(report['startup']['state'], 'fallback')
@@ -103,9 +107,53 @@ class DailyTests(unittest.TestCase):
         self.assertEqual((self.root / 'SyncStatus.json').read_bytes(), original)
 
     def test_wrong_route_blocks_all_files_even_with_valid_snapshots(self):
+        self.inputs['AppleProxy.list'] = re.sub(
+            r'(?m)^# TOTAL: (\d+)', lambda m: '# TOTAL: ' + str(int(m[1]) + 3), self.inputs['AppleProxy.list'])
         self.inputs['AppleProxy.list'] += '\nDOMAIN,www.youtube.com\nDOMAIN,github.com\nDOMAIN,www.google.com\n'
         before = (self.root / 'SyncStatus.json').read_bytes()
         with self.assertRaisesRegex(ValueError, 'Route mismatch'):
             self.build()
         self.assertEqual((self.root / 'SyncStatus.json').read_bytes(), before)
         self.assertFalse((self.root / 'routing/Shadowrocket-Precision.conf').exists())
+
+    def test_truncated_sources_are_not_published(self):
+        self.inputs['GitHub.list'] = '\n'.join(self.inputs['GitHub.list'].splitlines()[:24])
+        self.inputs['hagezi-light.txt'] = self.inputs['hagezi-light.txt'].rstrip().rsplit('\n', 1)[0]
+        result = self.build()
+        for group in ('services', 'ads'):
+            self.assertEqual(result[group]['state'], 'fallback')
+            self.assertIn('count', result[group]['reason'])
+        self.assertEqual((self.root / 'snapshots/GitHub.list').read_bytes(),
+                         (ROOT / 'snapshots/GitHub.list').read_bytes())
+
+    def test_malformed_china_cidr_only_reverts_services(self):
+        self.inputs['China.list'] = re.sub(r'(?m)^IP-CIDR,.*$', 'IP-CIDR,198.51.100.1/24',
+                                            self.inputs['China.list'], count=1)
+        report = self.build()
+        self.assertEqual(report['services']['state'], 'fallback')
+        self.assertEqual(report['ads']['state'], 'fresh')
+
+    def test_combined_policies_protect_responses_and_shared_hosts(self):
+        self.build()
+        output = self.root / 'routing'
+        config = (output / 'Shadowrocket-Precision.conf').read_text(encoding='utf8')
+        lists = {f.stem: r.parse_bm7(f.read_text(encoding='utf8')) for f in output.glob('*/*.list')}
+        records = r.expand(config, lists)
+        for host, expected in [('ad.12306.cn', '🇨🇳 国内网站'), ('wx.gtimg.com', '💬 国内通讯'),
+                               ('gcp.gvt2.com', '🔎 Google'), ('redirector.offline-maps.gvt1.com', '🔎 Google'),
+                               ('cache.gvt1.com', '▶️ YouTube'), ('other.akadns.net', '🐟 漏网之鱼'),
+                               ('apple.com.akadns.net', '🍎 Apple')]:
+            with self.subTest(host=host):
+                self.assertEqual(r.route(records, host)['policy'], expected)
+        validation = json.loads((output / 'Status.json').read_bytes())['validation']
+        self.assertGreater(validation['module_hosts_checked'], 175)
+        self.assertTrue(any(row['winner'] == 'SteamCN' and row['reviewed']
+                            for row in validation['shadowed_domains']))
+
+    def test_new_whole_host_block_cannot_override_path_rewrites(self):
+        before = (self.root / 'SyncStatus.json').read_bytes()
+        self.inputs['hagezi-light.txt'] = re.sub(
+            r'(?m)^[a-z0-9][^\n]+$', 'ad.lofter.com', self.inputs['hagezi-light.txt'], count=1)
+        with self.assertRaisesRegex(ValueError, 'ad.lofter.com'):
+            self.build()
+        self.assertEqual((self.root / 'SyncStatus.json').read_bytes(), before)

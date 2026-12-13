@@ -51,6 +51,23 @@ class RoutingBoundaryTests(unittest.TestCase):
         with patch('subprocess.run', side_effect=[subprocess.TimeoutExpired('git', 15), result]), patch('time.sleep'):
             self.assertEqual(sync.resolve_source_commit(sync.HAGEZI, 'main', Path.cwd()), sha)
 
+    def test_short_read_must_not_return_a_partial_list(self):
+        url = 'https://raw.githubusercontent.com/example/data/main/GitHub.list'
+        response = Mock(url=url, headers={'Content-Length': '1117'})
+        response.read.return_value = b'a' * 720
+        with patch.object(sync, 'urlopen') as get, patch('time.sleep'):
+            get.return_value.__enter__.return_value = response
+            with self.assertRaisesRegex(sync.SourceError, 'Incomplete'):
+                sync.fetch(url)
+            self.assertEqual(get.call_count, 3)
+
+    def test_cidr_network_and_family(self):
+        with self.assertRaises(ValueError):
+            sync.parse_bm7('IP-CIDR,198.51.100.1/24')
+        self.assertEqual(sync.parse_bm7('IP-CIDR,2001:db8::/32')[0][0], 'IP-CIDR6')
+        with self.assertRaises(ValueError):
+            sync.parse_bm7('IP-CIDR6,198.51.100.0/24')
+
     def source(self, *hosts):
         return '\n'.join(['filler' + str(i) + '.example.org' for i in range(1001)] + ['googlesyndication.com', 'adnxs.com'] + list(hosts))
 
@@ -140,8 +157,23 @@ class RoutingBoundaryTests(unittest.TestCase):
 
     def test_domain_pair_and_same_policy_redundancy(self):
         rows = sync.parse_bm7('.apple.com\n', domain_set=True) + sync.parse_bm7('DOMAIN,api.apple.com\nDOMAIN-SUFFIX,apple.com\n')
-        result, _ = sync.normalize('Apple', rows, POLICY)
+        result, _ = sync.normalize('Apple', rows, {**POLICY, 'category_additions': {}})
         self.assertEqual(result, [('DOMAIN-SUFFIX', 'apple.com')])
+
+    def test_apple_cdn_is_scoped_and_not_reassigned_to_another_category(self):
+        rows = [('DOMAIN-SUFFIX', 'akadns.net'), ('DOMAIN-SUFFIX', 'apple.com')]
+        apple, _ = sync.normalize('Apple', rows, POLICY)
+        self.assertEqual(set(apple), {('DOMAIN-SUFFIX', host) for host in
+                         ['apple.com', 'apple.com.akadns.net', 'apple-support.akadns.net', 'icloud.com.akadns.net']})
+        for name in ('Microsoft', 'China'):
+            result, _ = sync.normalize(name, rows, POLICY)
+            self.assertNotIn(('DOMAIN-SUFFIX', 'akadns.net'), result)
+
+    def test_overlaps_distinguish_reviewed_from_new(self):
+        records = [(('DOMAIN-SUFFIX', 'steamchina.com'), 'Download', 'SteamCN'),
+                   (('DOMAIN', 'cdn.steamchina.com'), 'Store', 'Steam'),
+                   (('DOMAIN', 'ads.steamchina.com'), 'Ads', 'ConservativeAds')]
+        self.assertEqual([entry['reviewed'] for entry in sync.shadowed_domains(records, POLICY)], [True, False])
 
     def test_onedrive_shortener_replaces_broad_keyword(self):
         result, _ = sync.normalize('OneDrive', [('DOMAIN-KEYWORD', '1drv')], POLICY)
