@@ -1,6 +1,7 @@
 # Precision v3 / ConservativeAds
 # Source: HaGeZi Multi LIGHT; conservative derivative, GPL-3.0
 # Modified: filtered and normalized; see ../policy.json and ../sync_routing.py.
+DOMAIN,ad-emea.doubleclick.net
 DOMAIN,ad.001zb.com
 DOMAIN,ad.107.163.52.12.cn
 DOMAIN,ad.107.163.53.12.cn
@@ -66,7 +67,7 @@ DOMAIN,ad.api.moji.com
 DOMAIN,ad.apkunlocked.com
 DOMAIN,ad.apl430.me
 DOMAIN,ad.apl438.me
-DOMAIN,ad.apl50.xyz
+DOMAIN,ad.apl45.xyz
 DOMAIN,ad.apl603.online
 DOMAIN,ad.apl606.online
 DOMAIN,ad.apl609.online
@@ -265,11 +266,11 @@ DOMAIN,ad.kakaobank.com
 DOMAIN,ad.kartina.tv
 DOMAIN,ad.keenspace.com
 DOMAIN,ad.khan.co.kr
-DOMAIN,ad.kingdomelicdn.click
 DOMAIN,ad.kingnetsmart.com.tw
 DOMAIN,ad.kissanime.org.ru
 DOMAIN,ad.kisscartoon.su
 DOMAIN,ad.klix.app
+DOMAIN,ad.knkadtwo.com
 DOMAIN,ad.kubiserves.icu
 DOMAIN,ad.kuttoai.com
 DOMAIN,ad.kws.lkfd.de
@@ -580,7 +581,6 @@ DOMAIN,ads.aplegal.com
 DOMAIN,ads.apn.co.nz
 DOMAIN,ads.apotheke-adhoc.de
 DOMAIN,ads.appbundledownload.com
-DOMAIN,ads.appsinception.com
 DOMAIN,ads.arbineuro.io
 DOMAIN,ads.argetra.de
 DOMAIN,ads.arid.my
@@ -1031,12 +1031,9 @@ DOMAIN,ads.livetv911.me
 DOMAIN,ads.livetv912.me
 DOMAIN,ads.livetv914.me
 DOMAIN,ads.livetv916.me
-DOMAIN,ads.livetv930.me
-DOMAIN,ads.livetv932.me
 DOMAIN,ads.livetv933.me
 DOMAIN,ads.livetv934.me
 DOMAIN,ads.livetv937.me
-DOMAIN,ads.livetv938.me
 DOMAIN,ads.lmfm.ie
 DOMAIN,ads.locafilm.com
 DOMAIN,ads.localdt2u.com
@@ -1148,6 +1145,7 @@ DOMAIN,ads.nocorspolicy.com
 DOMAIN,ads.nola.com
 DOMAIN,ads.nontonio.com
 DOMAIN,ads.nooriolife.io
+DOMAIN,ads.nordcurrent.com
 DOMAIN,ads.nordichardware.com
 DOMAIN,ads.nordichardware.se
 DOMAIN,ads.noroesteenred.com
@@ -1583,7 +1581,6 @@ DOMAIN,adserver.insidertravelreport.com
 DOMAIN,adserver.irishwebmasterforum.com
 DOMAIN,adserver.isokolka.eu
 DOMAIN,adserver.ithardware.pl
-DOMAIN,adserver.jogatina.com
 DOMAIN,adserver.kecsup.hu
 DOMAIN,adserver.kipuworks.com
 DOMAIN,adserver.kiteforum.com
