@@ -177,10 +177,63 @@ class MainstreamTests(unittest.TestCase):
             rows,_=sync.select_rules(text,POLICY)
             self.assertEqual(rows,[])
 
+    def test_reviewed_launch_paths_do_not_capture_other_features(self):
+        rows = selected_fixture_rows()
+        examples = [
+            ('AcFun', 'api-new.app.acfun.cn/rest/app/flash/screen/'),
+            ('财联社', 'api3.cls.cn/v1/boot/ad'),
+            ('米家', 'home.mi.com/cgi-op/api/v1/recommendation/openingBanner'),
+            ('途家民宿', 'client.tujia.com/bnbapp-node/app/portal/getStartPictureAdvertising'),
+            ('航旅纵横', 'oss.umetrip.com/fs/advert/polite'),
+            ('快递100', 'p.kuaidi100.com/mobile/mobileapi.do'),
+            ('山姆会员商店', 'api-sams.walmartmobile.cn/api/v1/sams/sams-user/screen_promotion/get'),
+            ('粉笔', 'tiku.fenbi.com/activity/app/launcher?platform=ios'),
+        ]
+        for app, path in examples:
+            with self.subTest(app=app):
+                self.assertEqual(self.hit(rows, 'https://' + path)['app'], app)
+                other = path.split('?')[0].rstrip('/') + 'Settings?ref=splash'
+                self.assertIsNone(self.hit(rows, 'https://' + other))
+        for path in ['home.mi.com/cgi-op/api/v1/recommendation/myTab',
+                     'startup.umetrip.com/gateway/api/umetrip/native',
+                     'r.inews.qq.com/getQQNewsRemoteConfig',
+                     'api-sams.walmartmobile.cn/api/v1/sams/sams-user/window/getGoUpPlus',
+                     'j1.pupuapi.com/client/order_settlement/detail',
+                     'app.10099.com.cn/contact-web/api/version/getFlashScreenPage',
+                     'api-access.pangolin-sdk-toutiao.com/api/ad/',
+                     'api-access.pangolin-sdk-toutiao9.com/api/ad/']:
+            self.assertIsNone(self.hit(rows, 'https://' + path), path)
+
+    def test_query_order_and_conflicting_selectors(self):
+        rows = selected_fixture_rows()
+        for base, param in [('client.qunar.com/pitcher-proxy', 'qrt=p_splashAd'),
+                            ('wcprd.hilton.com.cn/app-middleware/graphql', 'type=splashAd'),
+                            ('app.meruki.cn/', 'n=Sig.Front.AppFront.GetOpenAdDoorzo')]:
+            prefix = 'https://' + base + '?'
+            key = param.split('=')[0]
+            self.assertIsNotNone(self.hit(rows, prefix + 'lang=zh&' + param + '&v=1'))
+            for query in ['ref=' + param, param + 'More', key + '=order&' + param, param + '&' + key + '=order']:
+                self.assertIsNone(self.hit(rows, prefix + query), query)
+
+    def test_audit_candidates_do_not_enable_unknown_sources(self):
+        source = '[URL Rewrite]\n# > 未审核\n' + '\n'.join(
+            r'^https://unknown\.example/' + path + ' - reject'
+            for path in ('boot/ad', 'loading_ad', 'openingBanner', 'kaiping', 'getStartPictureAdvertising'))
+        rows, _ = sync.select_rules(source, POLICY)
+        self.assertEqual(rows, [])
+        report, _ = sync.coverage_report(rows, POLICY, source)
+        self.assertEqual(len(report['review_candidates']), 5)
+
+    def test_declared_mitm_hosts_must_match_the_rule(self):
+        row = next(r for r in selected_fixture_rows() if r['app'] == '京东')
+        with self.assertRaisesRegex(ValueError, 'hostname scope'):
+            sync.validate_rules([{**row, 'hosts': ['unrelated.example']}], POLICY, require_baseline=False)
+
     def test_native_host_rules_are_exact_and_do_not_add_mitm(self):
         rows=selected_fixture_rows()
         domains=[r for r in rows if r['section']=='Rule']
-        self.assertEqual(len(domains),15)
+        self.assertGreaterEqual(len(domains), 19)
+        self.assertCountEqual([r['pattern'] for r in domains], POLICY['dedicated_splash_domain_allowlist'])
         self.assertTrue(all(r['hosts']==[] for r in domains))
         for row in domains:
             self.assertIsNone(self.hit(rows,'https://child.'+row['pattern']+'/normal'))
@@ -203,8 +256,8 @@ class MainstreamTests(unittest.TestCase):
     def test_coverage_catalog_does_not_inflate_app_labels_into_device_results(self):
         report,_=sync.coverage_report(selected_fixture_rows(),POLICY,'')
         apps=report['apps']
-        self.assertEqual(len(apps),78)
-        self.assertEqual(len({v['app'] for v in apps}),78)
+        self.assertGreaterEqual(len(apps), 90)
+        self.assertEqual(len({v['app'] for v in apps}), len(apps))
         self.assertTrue(all(not v['device_tested'] for v in apps))
         self.assertGreater(next(v for v in apps if v['app']=='淘宝')['active_rule_count'],0)
         self.assertTrue(all('etao' not in r['pattern'] for r in selected_fixture_rows() if r['app']=='淘宝'))
@@ -227,6 +280,20 @@ class MainstreamTests(unittest.TestCase):
           ('luckin-ad',{'status':'SUCCESS','data':{'ad':1,'city':2},'trace':'id'},
            {'status':'SUCCESS','data':{'city':2},'trace':'id'}),
         ]
+        keep = [{'region_code': 2, 'link': 'order'}, {'region_code': '50'}, {}, None, 2]
+        for key, original, changed in [
+            ('bestv-launch', {'dt': [1], 'user': 2}, {'dt': [], 'user': 2}),
+            ('kuaidi-splash', {'adsplash': [1], 'tracking': [2]}, {'tracking': [2]}),
+            ('fenbi-launcher', {'data': [{'startTime': 1, 'endTime': 2}, {'startTime': 1}, 'x']},
+                               {'data': [{'startTime': 1}, 'x']}),
+            ('lawson-launch', {'data': {'ad': 1}}, {'data': {}}),
+            ('pupu-ad', {'data': keep + [{'region_code': i} for i in (30, 50, 90, 320, 100, 770)]},
+                        {'data': keep}),
+        ]:
+            cases.append((key, dict(original, code=0, trace='ok'), dict(changed, code=0, trace='ok')))
+            for value in [dict(original, code=503), dict(original, success=False), dict(original, error='retry'),
+                          {'code': 200, 'data': 'unknown'}, {}]:
+                cases.append((key, value, value))
         for key in ('luckin-ad', 'smzdm-loading'):
             for value in [{'status':'ERROR','code':503,'message':'retry','data':{'ad':1,'splash':2}},
                           {'status':'SUCCESS','code':0,'data':['unknown']}, {'other':True}]:

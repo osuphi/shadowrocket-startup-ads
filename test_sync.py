@@ -24,6 +24,8 @@ class UpdaterTests(unittest.TestCase):
         rows, _ = sync.select_rules(source, POLICY)
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]["selection"], "bounded-upstream-update")
+        report, _ = sync.coverage_report(rows, POLICY, source)
+        self.assertEqual(report["review_candidates"], [])
         self.assertTrue(re.search(rows[0]["pattern"], 'https://api.mcd.cn/bff/portal/home/splash_v3'))
 
     def test_new_host_is_not_silently_added_to_mitm(self):

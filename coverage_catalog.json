@@ -1,5 +1,5 @@
 {
-  "revision": "2026-12-13.2",
+  "revision": "2026-12-16.1",
   "categories": [
     "视频直播",
     "社交社区",
@@ -71,8 +71,8 @@
       "source_apps": [
         "芒果TV"
       ],
-      "scope_note": "当前源混有更新、播放信息或 IP 请求，未将其作为开屏接口封禁。",
-      "partial": false
+      "scope_note": "仅拦截两个广告图片域名，保留更新、播放和 IP 请求。",
+      "partial": true
     },
     {
       "app": "抖音",
@@ -91,6 +91,42 @@
       ],
       "scope_note": "按明确广告 API 处理；未改变普通信息流、侧栏或钱包。",
       "partial": true
+    },
+    {
+      "app": "AcFun",
+      "category": "视频直播",
+      "source_apps": [
+        "AcFun"
+      ],
+      "scope_note": "只处理闪屏接口，保留播放请求。",
+      "partial": false
+    },
+    {
+      "app": "来疯",
+      "category": "视频直播",
+      "source_apps": [
+        "来疯"
+      ],
+      "scope_note": "只处理启动广告。",
+      "partial": false
+    },
+    {
+      "app": "看东方（百视TV）",
+      "category": "视频直播",
+      "source_apps": [
+        "看东方（百视TV）"
+      ],
+      "scope_note": "覆盖两个开屏广告主机，保留搜索和播放。",
+      "partial": false
+    },
+    {
+      "app": "映客直播",
+      "category": "视频直播",
+      "source_apps": [
+        "映客直播"
+      ],
+      "scope_note": "只处理闪屏请求。",
+      "partial": false
     },
     {
       "app": "微博",
@@ -188,7 +224,7 @@
       "source_apps": [
         "酷狗音乐"
       ],
-      "scope_note": "仅拦截明确广告专用主机，精确匹配、不增加HTTPS解密；不是仅开屏规则，仍需设备验证。",
+      "scope_note": "精确匹配广告与开屏图片域名，不增加 HTTPS 解密范围。",
       "partial": true
     },
     {
@@ -206,7 +242,7 @@
       "source_apps": [
         "汽水音乐"
       ],
-      "scope_note": "",
+      "scope_note": "共享广告 SDK 无法区分本应用的开屏与其他应用的激励广告，暂不拦截。",
       "partial": false
     },
     {
@@ -216,6 +252,15 @@
         "小宇宙"
       ],
       "scope_note": "",
+      "partial": false
+    },
+    {
+      "app": "蜻蜓FM",
+      "category": "音乐音频",
+      "source_apps": [
+        "蜻蜓FM"
+      ],
+      "scope_note": "仅拦截启动广告域名。",
       "partial": false
     },
     {
@@ -318,6 +363,24 @@
       "partial": false
     },
     {
+      "app": "山姆会员商店",
+      "category": "购物消费",
+      "source_apps": [
+        "山姆会员商店"
+      ],
+      "scope_note": "只处理开屏推广，保留会员升级窗口。",
+      "partial": false
+    },
+    {
+      "app": "罗森点点",
+      "category": "购物消费",
+      "source_apps": [
+        "罗森点点"
+      ],
+      "scope_note": "仅处理启动广告弹窗，保留预购与推荐。",
+      "partial": true
+    },
+    {
       "app": "美团",
       "category": "外卖餐饮",
       "source_apps": [
@@ -408,6 +471,33 @@
       "partial": false
     },
     {
+      "app": "贝太厨房",
+      "category": "外卖餐饮",
+      "source_apps": [
+        "贝太厨房"
+      ],
+      "scope_note": "只处理 iOS 启动推广页。",
+      "partial": false
+    },
+    {
+      "app": "美味不用等",
+      "category": "外卖餐饮",
+      "source_apps": [
+        "美味不用等"
+      ],
+      "scope_note": "仅拦截开屏请求，保留排队和通用接口。",
+      "partial": false
+    },
+    {
+      "app": "朴朴超市",
+      "category": "外卖餐饮",
+      "source_apps": [
+        "朴朴超市"
+      ],
+      "scope_note": "仅过滤指定广告位，保留其他位置、搜索和结算。",
+      "partial": true
+    },
+    {
       "app": "高德地图",
       "category": "出行旅行",
       "source_apps": [
@@ -494,8 +584,8 @@
       "source_apps": [
         "航旅纵横"
       ],
-      "scope_note": "通用 native 网关还承担正常功能，未直接封禁。",
-      "partial": false
+      "scope_note": "仅拦截指定广告资源，保留航班查询和通用网关。",
+      "partial": true
     },
     {
       "app": "途牛",
@@ -525,12 +615,21 @@
       "partial": false
     },
     {
+      "app": "途家民宿",
+      "category": "出行旅行",
+      "source_apps": [
+        "途家民宿"
+      ],
+      "scope_note": "仅处理开屏广告图片请求。",
+      "partial": false
+    },
+    {
       "app": "腾讯新闻",
       "category": "资讯阅读",
       "source_apps": [
         "腾讯新闻"
       ],
-      "scope_note": "",
+      "scope_note": "补充全屏图片请求，保留远程配置。",
       "partial": false
     },
     {
@@ -594,6 +693,42 @@
         "起点读书"
       ],
       "scope_note": "",
+      "partial": false
+    },
+    {
+      "app": "CSDN",
+      "category": "资讯阅读",
+      "source_apps": [
+        "CSDN"
+      ],
+      "scope_note": "仅处理两个开屏广告接口，保留文章、推荐和设置请求。",
+      "partial": true
+    },
+    {
+      "app": "财联社",
+      "category": "资讯阅读",
+      "source_apps": [
+        "财联社"
+      ],
+      "scope_note": "只处理启动广告，保留启动配置。",
+      "partial": false
+    },
+    {
+      "app": "看天下",
+      "category": "资讯阅读",
+      "source_apps": [
+        "看天下"
+      ],
+      "scope_note": "只处理加载页广告。",
+      "partial": false
+    },
+    {
+      "app": "掌阅",
+      "category": "资讯阅读",
+      "source_apps": [
+        "掌阅"
+      ],
+      "scope_note": "只处理屏幕广告，保留书架。",
       "partial": false
     },
     {
@@ -702,16 +837,70 @@
       "source_apps": [
         "Keep"
       ],
-      "scope_note": "",
+      "scope_note": "补充广告预加载接口，保留训练计划。",
       "partial": false
     },
     {
-      "app": "CSDN",
-      "category": "资讯阅读",
+      "app": "美图秀秀",
+      "category": "工具生活",
       "source_apps": [
-        "CSDN"
+        "美图秀秀"
       ],
-      "scope_note": "仅处理两个开屏广告接口，保留文章、推荐和设置请求。",
+      "scope_note": "只处理开屏接口。",
+      "partial": false
+    },
+    {
+      "app": "盛趣游戏",
+      "category": "工具生活",
+      "source_apps": [
+        "盛趣游戏"
+      ],
+      "scope_note": "只处理启动广告，保留用户信息。",
+      "partial": false
+    },
+    {
+      "app": "金山词霸",
+      "category": "工具生活",
+      "source_apps": [
+        "金山词霸"
+      ],
+      "scope_note": "只处理带 adjson 参数的开屏接口。",
+      "partial": false
+    },
+    {
+      "app": "快递100",
+      "category": "工具生活",
+      "source_apps": [
+        "快递100"
+      ],
+      "scope_note": "替换开屏广告目录内的图片。只删除顶层 adsplash 字段，保留物流数据。",
+      "partial": false
+    },
+    {
+      "app": "米家",
+      "category": "工具生活",
+      "source_apps": [
+        "米家"
+      ],
+      "scope_note": "只处理推荐页开屏横幅。同时处理实时开屏横幅，保留设备控制。",
+      "partial": false
+    },
+    {
+      "app": "猪八戒",
+      "category": "工具生活",
+      "source_apps": [
+        "猪八戒"
+      ],
+      "scope_note": "只处理开屏广告配置。",
+      "partial": false
+    },
+    {
+      "app": "粉笔",
+      "category": "工具生活",
+      "source_apps": [
+        "粉笔"
+      ],
+      "scope_note": "只过滤启动列表中包含起止时间的活动，保留其他条目。",
       "partial": true
     }
   ],
