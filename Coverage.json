@@ -1,13 +1,13 @@
 {
-  "revision": "2026-12-13.2",
+  "revision": "2026-12-16.1",
   "summary": {
-    "catalog_apps": 78,
+    "catalog_apps": 99,
     "categories": 8,
-    "with_configured_rules": 61,
-    "pending_catalog_apps": 17,
-    "all_selected_app_labels": 145,
+    "with_configured_rules": 84,
+    "pending_catalog_apps": 15,
+    "all_selected_app_labels": 167,
     "app_versions_device_tested": 0,
-    "new_or_unadopted_startup_candidates": 42
+    "new_or_unadopted_startup_candidates": 51
   },
   "apps": [
     {
@@ -88,10 +88,10 @@
       "source_apps": [
         "芒果TV"
       ],
-      "scope_note": "当前源混有更新、播放信息或 IP 请求，未将其作为开屏接口封禁。",
-      "partial": false,
-      "state": "待完善",
-      "active_rule_count": 0,
+      "scope_note": "仅拦截两个广告图片域名，保留更新、播放和 IP 请求。",
+      "partial": true,
+      "state": "部分广告接口",
+      "active_rule_count": 2,
       "device_tested": false
     },
     {
@@ -115,6 +115,54 @@
       "scope_note": "按明确广告 API 处理；未改变普通信息流、侧栏或钱包。",
       "partial": true,
       "state": "部分广告接口",
+      "active_rule_count": 1,
+      "device_tested": false
+    },
+    {
+      "app": "AcFun",
+      "category": "视频直播",
+      "source_apps": [
+        "AcFun"
+      ],
+      "scope_note": "只处理闪屏接口，保留播放请求。",
+      "partial": false,
+      "state": "已有针对性规则",
+      "active_rule_count": 1,
+      "device_tested": false
+    },
+    {
+      "app": "来疯",
+      "category": "视频直播",
+      "source_apps": [
+        "来疯"
+      ],
+      "scope_note": "只处理启动广告。",
+      "partial": false,
+      "state": "已有针对性规则",
+      "active_rule_count": 1,
+      "device_tested": false
+    },
+    {
+      "app": "看东方（百视TV）",
+      "category": "视频直播",
+      "source_apps": [
+        "看东方（百视TV）"
+      ],
+      "scope_note": "覆盖两个开屏广告主机，保留搜索和播放。",
+      "partial": false,
+      "state": "已有针对性规则",
+      "active_rule_count": 2,
+      "device_tested": false
+    },
+    {
+      "app": "映客直播",
+      "category": "视频直播",
+      "source_apps": [
+        "映客直播"
+      ],
+      "scope_note": "只处理闪屏请求。",
+      "partial": false,
+      "state": "已有针对性规则",
       "active_rule_count": 1,
       "device_tested": false
     },
@@ -244,10 +292,10 @@
       "source_apps": [
         "酷狗音乐"
       ],
-      "scope_note": "仅拦截明确广告专用主机，精确匹配、不增加HTTPS解密；不是仅开屏规则，仍需设备验证。",
+      "scope_note": "精确匹配广告与开屏图片域名，不增加 HTTPS 解密范围。",
       "partial": true,
       "state": "部分广告接口",
-      "active_rule_count": 3,
+      "active_rule_count": 4,
       "device_tested": false
     },
     {
@@ -268,7 +316,7 @@
       "source_apps": [
         "汽水音乐"
       ],
-      "scope_note": "",
+      "scope_note": "共享广告 SDK 无法区分本应用的开屏与其他应用的激励广告，暂不拦截。",
       "partial": false,
       "state": "待完善",
       "active_rule_count": 0,
@@ -281,6 +329,18 @@
         "小宇宙"
       ],
       "scope_note": "",
+      "partial": false,
+      "state": "已有针对性规则",
+      "active_rule_count": 1,
+      "device_tested": false
+    },
+    {
+      "app": "蜻蜓FM",
+      "category": "音乐音频",
+      "source_apps": [
+        "蜻蜓FM"
+      ],
+      "scope_note": "仅拦截启动广告域名。",
       "partial": false,
       "state": "已有针对性规则",
       "active_rule_count": 1,
@@ -419,6 +479,30 @@
       "device_tested": false
     },
     {
+      "app": "山姆会员商店",
+      "category": "购物消费",
+      "source_apps": [
+        "山姆会员商店"
+      ],
+      "scope_note": "只处理开屏推广，保留会员升级窗口。",
+      "partial": false,
+      "state": "已有针对性规则",
+      "active_rule_count": 1,
+      "device_tested": false
+    },
+    {
+      "app": "罗森点点",
+      "category": "购物消费",
+      "source_apps": [
+        "罗森点点"
+      ],
+      "scope_note": "仅处理启动广告弹窗，保留预购与推荐。",
+      "partial": true,
+      "state": "部分广告接口",
+      "active_rule_count": 1,
+      "device_tested": false
+    },
+    {
       "app": "美团",
       "category": "外卖餐饮",
       "source_apps": [
@@ -539,6 +623,42 @@
       "device_tested": false
     },
     {
+      "app": "贝太厨房",
+      "category": "外卖餐饮",
+      "source_apps": [
+        "贝太厨房"
+      ],
+      "scope_note": "只处理 iOS 启动推广页。",
+      "partial": false,
+      "state": "已有针对性规则",
+      "active_rule_count": 1,
+      "device_tested": false
+    },
+    {
+      "app": "美味不用等",
+      "category": "外卖餐饮",
+      "source_apps": [
+        "美味不用等"
+      ],
+      "scope_note": "仅拦截开屏请求，保留排队和通用接口。",
+      "partial": false,
+      "state": "已有针对性规则",
+      "active_rule_count": 1,
+      "device_tested": false
+    },
+    {
+      "app": "朴朴超市",
+      "category": "外卖餐饮",
+      "source_apps": [
+        "朴朴超市"
+      ],
+      "scope_note": "仅过滤指定广告位，保留其他位置、搜索和结算。",
+      "partial": true,
+      "state": "部分广告接口",
+      "active_rule_count": 1,
+      "device_tested": false
+    },
+    {
       "app": "高德地图",
       "category": "出行旅行",
       "source_apps": [
@@ -652,10 +772,10 @@
       "source_apps": [
         "航旅纵横"
       ],
-      "scope_note": "通用 native 网关还承担正常功能，未直接封禁。",
-      "partial": false,
-      "state": "待完善",
-      "active_rule_count": 0,
+      "scope_note": "仅拦截指定广告资源，保留航班查询和通用网关。",
+      "partial": true,
+      "state": "部分广告接口",
+      "active_rule_count": 1,
       "device_tested": false
     },
     {
@@ -695,15 +815,27 @@
       "device_tested": false
     },
     {
+      "app": "途家民宿",
+      "category": "出行旅行",
+      "source_apps": [
+        "途家民宿"
+      ],
+      "scope_note": "仅处理开屏广告图片请求。",
+      "partial": false,
+      "state": "已有针对性规则",
+      "active_rule_count": 1,
+      "device_tested": false
+    },
+    {
       "app": "腾讯新闻",
       "category": "资讯阅读",
       "source_apps": [
         "腾讯新闻"
       ],
-      "scope_note": "",
+      "scope_note": "补充全屏图片请求，保留远程配置。",
       "partial": false,
       "state": "已有针对性规则",
-      "active_rule_count": 1,
+      "active_rule_count": 2,
       "device_tested": false
     },
     {
@@ -788,6 +920,54 @@
       "partial": false,
       "state": "已有针对性规则",
       "active_rule_count": 2,
+      "device_tested": false
+    },
+    {
+      "app": "CSDN",
+      "category": "资讯阅读",
+      "source_apps": [
+        "CSDN"
+      ],
+      "scope_note": "仅处理两个开屏广告接口，保留文章、推荐和设置请求。",
+      "partial": true,
+      "state": "部分广告接口",
+      "active_rule_count": 2,
+      "device_tested": false
+    },
+    {
+      "app": "财联社",
+      "category": "资讯阅读",
+      "source_apps": [
+        "财联社"
+      ],
+      "scope_note": "只处理启动广告，保留启动配置。",
+      "partial": false,
+      "state": "已有针对性规则",
+      "active_rule_count": 1,
+      "device_tested": false
+    },
+    {
+      "app": "看天下",
+      "category": "资讯阅读",
+      "source_apps": [
+        "看天下"
+      ],
+      "scope_note": "只处理加载页广告。",
+      "partial": false,
+      "state": "已有针对性规则",
+      "active_rule_count": 1,
+      "device_tested": false
+    },
+    {
+      "app": "掌阅",
+      "category": "资讯阅读",
+      "source_apps": [
+        "掌阅"
+      ],
+      "scope_note": "只处理屏幕广告，保留书架。",
+      "partial": false,
+      "state": "已有针对性规则",
+      "active_rule_count": 1,
       "device_tested": false
     },
     {
@@ -929,26 +1109,110 @@
       "source_apps": [
         "Keep"
       ],
-      "scope_note": "",
+      "scope_note": "补充广告预加载接口，保留训练计划。",
+      "partial": false,
+      "state": "已有针对性规则",
+      "active_rule_count": 2,
+      "device_tested": false
+    },
+    {
+      "app": "美图秀秀",
+      "category": "工具生活",
+      "source_apps": [
+        "美图秀秀"
+      ],
+      "scope_note": "只处理开屏接口。",
       "partial": false,
       "state": "已有针对性规则",
       "active_rule_count": 1,
       "device_tested": false
     },
     {
-      "app": "CSDN",
-      "category": "资讯阅读",
+      "app": "盛趣游戏",
+      "category": "工具生活",
       "source_apps": [
-        "CSDN"
+        "盛趣游戏"
       ],
-      "scope_note": "仅处理两个开屏广告接口，保留文章、推荐和设置请求。",
+      "scope_note": "只处理启动广告，保留用户信息。",
+      "partial": false,
+      "state": "已有针对性规则",
+      "active_rule_count": 1,
+      "device_tested": false
+    },
+    {
+      "app": "金山词霸",
+      "category": "工具生活",
+      "source_apps": [
+        "金山词霸"
+      ],
+      "scope_note": "只处理带 adjson 参数的开屏接口。",
+      "partial": false,
+      "state": "已有针对性规则",
+      "active_rule_count": 1,
+      "device_tested": false
+    },
+    {
+      "app": "快递100",
+      "category": "工具生活",
+      "source_apps": [
+        "快递100"
+      ],
+      "scope_note": "替换开屏广告目录内的图片。只删除顶层 adsplash 字段，保留物流数据。",
+      "partial": false,
+      "state": "已有针对性规则",
+      "active_rule_count": 2,
+      "device_tested": false
+    },
+    {
+      "app": "米家",
+      "category": "工具生活",
+      "source_apps": [
+        "米家"
+      ],
+      "scope_note": "只处理推荐页开屏横幅。同时处理实时开屏横幅，保留设备控制。",
+      "partial": false,
+      "state": "已有针对性规则",
+      "active_rule_count": 2,
+      "device_tested": false
+    },
+    {
+      "app": "猪八戒",
+      "category": "工具生活",
+      "source_apps": [
+        "猪八戒"
+      ],
+      "scope_note": "只处理开屏广告配置。",
+      "partial": false,
+      "state": "已有针对性规则",
+      "active_rule_count": 1,
+      "device_tested": false
+    },
+    {
+      "app": "粉笔",
+      "category": "工具生活",
+      "source_apps": [
+        "粉笔"
+      ],
+      "scope_note": "只过滤启动列表中包含起止时间的活动，保留其他条目。",
       "partial": true,
       "state": "部分广告接口",
-      "active_rule_count": 2,
+      "active_rule_count": 1,
       "device_tested": false
     }
   ],
   "review_candidates": [
+    {
+      "app": "百度输入法",
+      "section": "URL Rewrite",
+      "declaration_preview": "^https?:\\/\\/mime\\.baidu\\.com\\/v5\\/start_screen_ads\\/list - reject",
+      "status": "发现候选，不代表已启用或实测"
+    },
+    {
+      "app": "币世界",
+      "section": "URL Rewrite",
+      "declaration_preview": "^https?:\\/\\/iapi\\.bishijie\\.com\\/actopen\\/advertising\\/ - reject",
+      "status": "发现候选，不代表已启用或实测"
+    },
     {
       "app": "航旅纵横",
       "section": "URL Rewrite",
@@ -956,9 +1220,27 @@
       "status": "发现候选，不代表已启用或实测"
     },
     {
+      "app": "好奇心日报",
+      "section": "URL Rewrite",
+      "declaration_preview": "^https?:\\/\\/notch\\.qdaily\\.com\\/api\\/v\\d\\/boot_ad - reject",
+      "status": "发现候选，不代表已启用或实测"
+    },
+    {
+      "app": "好奇心日报",
+      "section": "URL Rewrite",
+      "declaration_preview": "^https?:\\/\\/app3\\.qdaily\\.com\\/app3\\/boot_advertisements\\.json - reject",
+      "status": "发现候选，不代表已启用或实测"
+    },
+    {
       "app": "虎牙直播",
       "section": "URL Rewrite",
       "declaration_preview": "^https?:\\/\\/cdn\\.wup\\.huya\\.com\\/launch\\/queryHttpDns$ - reject",
+      "status": "发现候选，不代表已启用或实测"
+    },
+    {
+      "app": "懒投资",
+      "section": "URL Rewrite",
+      "declaration_preview": "^https?:\\/\\/ios\\.lantouzi\\.com\\/api\\/startpage - reject",
       "status": "发现候选，不代表已启用或实测"
     },
     {
@@ -998,6 +1280,12 @@
       "status": "发现候选，不代表已启用或实测"
     },
     {
+      "app": "天天基金",
+      "section": "URL Rewrite",
+      "declaration_preview": "^https?:\\/\\/appactive\\.1234567\\.com\\.cn\\/AppoperationApi\\/OperationService\\/GetAppStartImg - reject",
+      "status": "发现候选，不代表已启用或实测"
+    },
+    {
       "app": "小睡眠",
       "section": "URL Rewrite",
       "declaration_preview": "^https?:\\/\\/api\\.psy-1\\.com\\/cosleep\\/startup - reject",
@@ -1013,12 +1301,6 @@
       "app": "一淘",
       "section": "URL Rewrite",
       "declaration_preview": "^https?:\\/\\/acs\\.m\\.taobao\\.com\\/gw\\/mtop\\.etao\\.noah\\.query\\/.+tao_splash - reject",
-      "status": "发现候选，不代表已启用或实测"
-    },
-    {
-      "app": "快递100",
-      "section": "Body Rewrite",
-      "declaration_preview": "http-response-jq ^https?:\\/\\/p\\.kuaidi100\\.com\\/mobile\\/mobileapi\\.do$ 'delpaths([[\"adsplash\"]])'",
       "status": "发现候选，不代表已启用或实测"
     },
     {
@@ -1076,6 +1358,12 @@
       "status": "发现候选，不代表已启用或实测"
     },
     {
+      "app": "达达骑士版",
+      "section": "Map Local",
+      "declaration_preview": "^https?:\\/\\/delivery-api\\.imdada\\.cn\\/v1_0\\/transporter\\/screen\\/ads_list data-type=text data=\"{}\" header=\"Content-Type:application/json\"",
+      "status": "发现候选，不代表已启用或实测"
+    },
+    {
       "app": "返利网",
       "section": "Map Local",
       "declaration_preview": "^https?:\\/\\/l[0-9]{1}\\.51fanli\\.net\\/app\\/images\\/splash\\/2022\\/0[4-9]{1}\\/.*.jpg data-type=text data=\" \"",
@@ -1088,21 +1376,57 @@
       "status": "发现候选，不代表已启用或实测"
     },
     {
+      "app": "分期乐",
+      "section": "Map Local",
+      "declaration_preview": "^https?:\\/\\/fm\\.fenqile\\.com\\/routev2\\/other\\/startImg\\.json data-type=tiny-gif",
+      "status": "发现候选，不代表已启用或实测"
+    },
+    {
+      "app": "福享太平",
+      "section": "Map Local",
+      "declaration_preview": "^https:\\/\\/ecloud\\.tppension\\.cntaiping\\.com\\/fxtpplatform\\/common\\/anonymous\\/common\\/page\\/queryStartPageNew\\?language=zh-CN data-type=text data=\"{}\" header=\"Content-Type:application/json\"",
+      "status": "发现候选，不代表已启用或实测"
+    },
+    {
+      "app": "广州农商银行",
+      "section": "Map Local",
+      "declaration_preview": "^https?:\\/\\/mbank\\.grcbank\\.com\\/ydyh\\/resources\\/startpage\\/.*.(jpg|png) data-type=text data=\" \"",
+      "status": "发现候选，不代表已启用或实测"
+    },
+    {
+      "app": "华宝智投",
+      "section": "Map Local",
+      "declaration_preview": "^https?:\\/\\/api\\.touker\\.com\\/v2\\/IAdvertisementAPI\\.queryStartAdvertisement data-type=text data=\" \"",
+      "status": "发现候选，不代表已启用或实测"
+    },
+    {
       "app": "买单吧",
       "section": "Map Local",
       "declaration_preview": "^https?:\\/\\/creditcardapp\\.bankcomm\\.(com|cn)\\/mappweb_interface\\/common\\/(qryPopAds|qryLaunchAds)\\.do data-type=text data=\" \"",
       "status": "发现候选，不代表已启用或实测"
     },
     {
-      "app": "同程旅行",
+      "app": "Vista看天下",
       "section": "Map Local",
-      "declaration_preview": "^https:\\/\\/tcmobileapi\\.17usoft\\.com\\/appindexnew\\/index\\/openscreen data-type=text data=\"{}\" header=\"Content-Type:application/json\"",
+      "declaration_preview": "^https?:\\/\\/open3\\.vistastory\\.com\\/v\\d\\/api\\/inde/loading_ad data-type=text data=\" \"",
+      "status": "发现候选，不代表已启用或实测"
+    },
+    {
+      "app": "星财富",
+      "section": "Map Local",
+      "declaration_preview": "^https?:\\/\\/operationapi\\.fosunhanig\\.com\\/ad\\/v\\d\\/(PopupAdList|ScreenAdList|BannerList) data-type=text data=\" \"",
       "status": "发现候选，不代表已启用或实测"
     },
     {
       "app": "兴业证券",
       "section": "Map Local",
       "declaration_preview": "^https?:\\/\\/static.xyzq.cn\\/image\\/splash\\/opera3.*.jpg data-type=text data=\" \"",
+      "status": "发现候选，不代表已启用或实测"
+    },
+    {
+      "app": "西施眼",
+      "section": "Map Local",
+      "declaration_preview": "^https:\\/\\/vapp\\.tmuyun\\.com\\/api\\/app_start_page\\/list\\/new data-type=text data=\"{}\" header=\"Content-Type:application/json\"",
       "status": "发现候选，不代表已启用或实测"
     },
     {
@@ -1142,18 +1466,6 @@
       "status": "发现候选，不代表已启用或实测"
     },
     {
-      "app": "粉笔",
-      "section": "Script",
-      "declaration_preview": "粉笔开屏广告 = type=http-response, pattern=^https?:\\/\\/tiku\\.fenbi\\.com\\/activity\\/app\\/launcher\\?, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/fenbi.js, requires-body=true, timeout=60",
-      "status": "发现候选，不代表已启用或实测"
-    },
-    {
-      "app": "罗森点点",
-      "section": "Script",
-      "declaration_preview": "罗森点点 = type=http-response, pattern=^https:\\/\\/lawsonapi\\.yorentown\\.com\\/portal\\/app\\/globalLaunch\\/listAdvert, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/lawson.js, requires-body=true, timeout=60",
-      "status": "发现候选，不代表已启用或实测"
-    },
-    {
       "app": "美丽修行",
       "section": "Script",
       "declaration_preview": "美丽修行广告 = type=http-response, pattern=^https:\\/\\/api\\.bevol\\.com\\/(?:appmain\\/app\\/home\\/page|usercenter\\/account\\/info|personal\\/page|appmain\\/app\\/home\\/launch|trialbox\\/shop\\/app\\/homePage)$, script-path=https://github.com/fmz200/wool_scripts/raw/main/Scripts/mlxx/mlxx.js, requires-body=true, timeout=60",
@@ -1169,12 +1481,6 @@
       "app": "朴朴超市",
       "section": "Script",
       "declaration_preview": "朴朴超市 = type=http-response, pattern=^https:\\/\\/j1\\.pupuapi\\.com\\/client\\/app_resource\\/resource_preload\\/list_h5_resource, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/PupuSplashAds.js, requires-body=true, timeout=60",
-      "status": "发现候选，不代表已启用或实测"
-    },
-    {
-      "app": "朴朴超市",
-      "section": "Script",
-      "declaration_preview": "朴朴超市 = type=http-response, pattern=^https:\\/\\/j1\\.pupuapi\\.com\\/client\\/marketing\\/advertisement\\/v1, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/PupuSplashAds.js, requires-body=true, timeout=60",
       "status": "发现候选，不代表已启用或实测"
     },
     {

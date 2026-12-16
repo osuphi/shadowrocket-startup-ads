@@ -257,7 +257,7 @@
     {
       "app": "去哪儿",
       "section": "URL Rewrite",
-      "pattern": "^https?://client\\.qunar\\.com/pitcher-proxy\\?qrt=p_splashAd(?:&|$)",
+      "pattern": "^https?://client\\.qunar\\.com/pitcher-proxy\\?(?:(?!qrt=)[^&#]*&)*qrt=p_splashAd(?:&(?!qrt=)[^&#]*)*$",
       "action": "- reject",
       "hosts": [
         "client.qunar.com"
@@ -456,7 +456,7 @@
     {
       "app": "半月谈",
       "section": "Map Local",
-      "pattern": "^https?://www\\.banyuetanapp\\.com/byt-api/ad/getAdvertList\\?adSpaceId=100000002(?:&|$)",
+      "pattern": "^https?://www\\.banyuetanapp\\.com/byt-api/ad/getAdvertList\\?(?:(?!adSpaceId=)[^&#]*&)*adSpaceId=100000002(?:&(?!adSpaceId=)[^&#]*)*$",
       "action": "data-type=text data=\" \"",
       "hosts": [
         "www.banyuetanapp.com"
@@ -545,7 +545,7 @@
     {
       "app": "广汽传祺",
       "section": "Map Local",
-      "pattern": "^https?://gsp\\.gacmotor\\.com/gateway/webapi/baseinfo/advertise/getAdvertiseByPositionCode\\?positionCode=1(?:&|$)",
+      "pattern": "^https?://gsp\\.gacmotor\\.com/gateway/webapi/baseinfo/advertise/getAdvertiseByPositionCode\\?(?:(?!positionCode=)[^&#]*&)*positionCode=1(?:&(?!positionCode=)[^&#]*)*$",
       "action": "data-type=text data=\"{}\" header=\"Content-Type:application/json\"",
       "hosts": [
         "gsp.gacmotor.com"
@@ -786,7 +786,7 @@
     {
       "app": "日淘任意门",
       "section": "Map Local",
-      "pattern": "^https?://app\\.meruki\\.cn/\\?n=Sig\\.Front\\.AppFront\\.GetOpenAdDoorzo(?:&|$)",
+      "pattern": "^https?://app\\.meruki\\.cn/\\?(?:(?!n=)[^&#]*&)*n=Sig\\.Front\\.AppFront\\.GetOpenAdDoorzo(?:&(?!n=)[^&#]*)*$",
       "action": "data-type=text data=\"{}\" header=\"Content-Type:application/json\"",
       "hosts": [
         "app.meruki.cn"
@@ -956,7 +956,7 @@
     {
       "app": "希尔顿",
       "section": "Map Local",
-      "pattern": "^https?://wcprd\\.hilton\\.com\\.cn/app-middleware/graphql\\?type=splashAd(?:&|$)",
+      "pattern": "^https?://wcprd\\.hilton\\.com\\.cn/app-middleware/graphql\\?(?:(?!type=)[^&#]*&)*type=splashAd(?:&(?!type=)[^&#]*)*$",
       "action": "data-type=text data=\" \"",
       "hosts": [
         "wcprd.hilton.com.cn"
@@ -1107,7 +1107,7 @@
     {
       "app": "京东",
       "section": "Body Rewrite",
-      "pattern": "^https?://api\\.m\\.jd\\.com/client\\.action\\?(?:[^#]*&)?functionId=start(?:&|$)",
+      "pattern": "^https?://api\\.m\\.jd\\.com/client\\.action\\?(?:(?!functionId=)[^&#]*&)*functionId=start(?:&(?!functionId=)[^&#]*)*$",
       "action": "'if type == \"object\" then (if (.images | type) == \"array\" then .images = [] else . end) | (if (.showTimesDaily | type) == \"number\" then .showTimesDaily = 0 else . end) else . end'",
       "hosts": [
         "api.m.jd.com"
@@ -1713,6 +1713,349 @@
       ],
       "source_rule": "^https?:\\/\\/gw\\.csdn\\.net\\/cms-app\\/v\\d+\\/home_page\\/open_advertisement - reject",
       "manual_only": true
+    },
+    {
+      "app": "AcFun",
+      "section": "URL Rewrite",
+      "pattern": "^https?://api\\-new\\.app\\.acfun\\.cn/rest/app/flash/screen/?(?:\\?|$)",
+      "action": "- reject",
+      "hosts": [
+        "api-new.app.acfun.cn"
+      ],
+      "source_rule": "^https?:\\/\\/api-new\\.app\\.acfun\\.cn\\/rest\\/app\\/flash\\/screen\\/ - reject",
+      "manual_only": true,
+      "review_note": "只处理闪屏接口，保留播放请求。"
+    },
+    {
+      "app": "贝太厨房",
+      "section": "URL Rewrite",
+      "pattern": "^https?://channel\\.beitaichufang\\.com/channel/api/v\\d/promote/ios/start/page/?(?:\\?|$)",
+      "action": "- reject",
+      "hosts": [
+        "channel.beitaichufang.com"
+      ],
+      "source_rule": "^https?:\\/\\/channel\\.beitaichufang\\.com\\/channel\\/api\\/v\\d\\/promote\\/ios\\/start\\/page - reject",
+      "manual_only": true,
+      "review_note": "只处理 iOS 启动推广页。"
+    },
+    {
+      "app": "财联社",
+      "section": "URL Rewrite",
+      "pattern": "^https?://api3\\.cls\\.cn/v1/boot/ad/?(?:\\?|$)",
+      "action": "- reject",
+      "hosts": [
+        "api3.cls.cn"
+      ],
+      "source_rule": "^https?:\\/\\/api3\\.cls\\.cn\\/v1\\/boot\\/ad - reject",
+      "manual_only": true,
+      "review_note": "只处理启动广告，保留启动配置。"
+    },
+    {
+      "app": "航旅纵横",
+      "section": "URL Rewrite",
+      "pattern": "^https://oss\\.umetrip\\.com/fs/advert/polite/?(?:\\?|$)",
+      "action": "- reject",
+      "hosts": [
+        "oss.umetrip.com"
+      ],
+      "source_rule": "^https:\\/\\/oss\\.umetrip\\.com\\/fs\\/advert\\/polite - reject",
+      "manual_only": true,
+      "review_note": "仅拦截指定广告资源，保留航班查询和通用网关。"
+    },
+    {
+      "app": "看天下",
+      "section": "URL Rewrite",
+      "pattern": "^https?://open3\\.vistastory\\.com/v\\d/api/index/loading_ad/?(?:\\?|$)",
+      "action": "- reject",
+      "hosts": [
+        "open3.vistastory.com"
+      ],
+      "source_rule": "^https?:\\/\\/open3\\.vistastory\\.com\\/v\\d\\/api\\/index\\/loading_ad - reject",
+      "manual_only": true,
+      "review_note": "只处理加载页广告。"
+    },
+    {
+      "app": "Keep",
+      "section": "URL Rewrite",
+      "pattern": "^https?://api\\.gotokeep\\.com/ads/v\\d/ads/preload/?(?:\\?|$)",
+      "action": "- reject",
+      "hosts": [
+        "api.gotokeep.com"
+      ],
+      "source_rule": "^https?:\\/\\/api\\.gotokeep\\.com\\/ads\\/v\\d\\/ads\\/preload - reject",
+      "manual_only": true,
+      "review_note": "补充广告预加载接口，保留训练计划。"
+    },
+    {
+      "app": "来疯",
+      "section": "URL Rewrite",
+      "pattern": "^https?://api\\.laifeng\\.com/v\\d/start/ads/?(?:\\?|$)",
+      "action": "- reject",
+      "hosts": [
+        "api.laifeng.com"
+      ],
+      "source_rule": "^https?:\\/\\/api\\.laifeng\\.com\\/v\\d\\/start\\/ads - reject",
+      "manual_only": true,
+      "review_note": "只处理启动广告。"
+    },
+    {
+      "app": "美图秀秀",
+      "section": "URL Rewrite",
+      "pattern": "^https?://mea\\.meitudata\\.com/kaiping/?(?:\\?|$)",
+      "action": "- reject",
+      "hosts": [
+        "mea.meitudata.com"
+      ],
+      "source_rule": "^https?:\\/\\/mea\\.meitudata\\.com\\/kaiping - reject",
+      "manual_only": true,
+      "review_note": "只处理开屏接口。"
+    },
+    {
+      "app": "美味不用等",
+      "section": "URL Rewrite",
+      "pattern": "^https?://capi\\.mwee\\.cn/app-api/V\\d{2}/app/getstartad/?(?:\\?|$)",
+      "action": "- reject",
+      "hosts": [
+        "capi.mwee.cn"
+      ],
+      "source_rule": "^https?:\\/\\/capi\\.mwee\\.cn\\/app-api\\/V\\d{2}\\/app\\/(ad|getstartad) - reject",
+      "manual_only": true,
+      "review_note": "仅拦截开屏请求，保留排队和通用接口。"
+    },
+    {
+      "app": "看东方（百视TV）",
+      "section": "Body Rewrite",
+      "pattern": "^https://bp\\-api\\.bestv\\.cn/cms/api/free/open/advertisingV2/?(?:\\?|$)",
+      "action": "'if type == \"object\" and (.code == null or .code == 0 or .code == 200) and .success != false and .status != \"ERROR\" and .error == null and (.dt | type) == \"array\" then .dt = [] else . end'",
+      "hosts": [
+        "bp-api.bestv.cn"
+      ],
+      "source_rule": "http-response-jq ^https:\\/\\/bp-api\\.bestv\\.cn\\/cms\\/api\\/free\\/open\\/advertisingV2 '.dt = []'",
+      "manual_only": true,
+      "review_note": "覆盖两个开屏广告主机，保留搜索和播放。"
+    },
+    {
+      "app": "山姆会员商店",
+      "section": "URL Rewrite",
+      "pattern": "^https?://api\\-sams\\.walmartmobile\\.cn/api/v\\d/sams/sams-user/screen_promotion/get/?(?:\\?|$)",
+      "action": "- reject",
+      "hosts": [
+        "api-sams.walmartmobile.cn"
+      ],
+      "source_rule": "^https?:\\/\\/api-sams\\.walmartmobile\\.cn\\/api\\/v\\d\\/sams\\/sams-user\\/(window\\/getGoUpPlus|screen_promotion\\/get) - reject",
+      "manual_only": true,
+      "review_note": "只处理开屏推广，保留会员升级窗口。"
+    },
+    {
+      "app": "盛趣游戏",
+      "section": "URL Rewrite",
+      "pattern": "^https?://daoyu\\.sdo\\.com/api/userCommon/getAppStartAd/?(?:\\?|$)",
+      "action": "- reject",
+      "hosts": [
+        "daoyu.sdo.com"
+      ],
+      "source_rule": "^https?:\\/\\/daoyu\\.sdo\\.com\\/api\\/userCommon\\/getAppStartAd - reject",
+      "manual_only": true,
+      "review_note": "只处理启动广告，保留用户信息。"
+    },
+    {
+      "app": "腾讯新闻",
+      "section": "URL Rewrite",
+      "pattern": "^https?://r\\.inews\\.qq\\.com/getFullScreenPic/?(?:\\?|$)",
+      "action": "- reject",
+      "hosts": [
+        "r.inews.qq.com"
+      ],
+      "source_rule": "^https?:\\/\\/r\\.inews\\.qq\\.com\\/(adsBlacklist|getFullScreenPic|getQQNewsRemoteConfig) - reject",
+      "manual_only": true,
+      "review_note": "补充全屏图片请求，保留远程配置。"
+    },
+    {
+      "app": "途家民宿",
+      "section": "URL Rewrite",
+      "pattern": "^https?://client\\.tujia\\.com/bnbapp-node/app/portal/getStartPictureAdvertising/?(?:\\?|$)",
+      "action": "- reject",
+      "hosts": [
+        "client.tujia.com"
+      ],
+      "source_rule": "^https?:\\/\\/client\\.tujia\\.com\\/bnbapp-node\\/app\\/(promotion\\/popup\\/getpopupups\\/bnb|portal\\/getStartPictureAdvertising) - reject",
+      "manual_only": true,
+      "review_note": "仅处理开屏广告图片请求。"
+    },
+    {
+      "app": "映客直播",
+      "section": "URL Rewrite",
+      "pattern": "^https?://service\\.busi\\.inke\\.cn/api/flash/screen/?(?:\\?|$)",
+      "action": "- reject",
+      "hosts": [
+        "service.busi.inke.cn"
+      ],
+      "source_rule": "^https?:\\/\\/service\\.busi\\.inke\\.cn\\/api\\/flash\\/screen - reject",
+      "manual_only": true,
+      "review_note": "只处理闪屏请求。"
+    },
+    {
+      "app": "金山词霸",
+      "section": "Map Local",
+      "pattern": "^https?://service\\.iciba\\.com/popo/open/screens/v\\d\\?adjson(?:=|&|$)",
+      "action": "data-type=text data=\" \"",
+      "hosts": [
+        "service.iciba.com"
+      ],
+      "source_rule": "^https?:\\/\\/service\\.iciba\\.com\\/popo\\/open\\/screens\\/v\\d\\?adjson data-type=text data=\" \"",
+      "manual_only": true,
+      "review_note": "只处理带 adjson 参数的开屏接口。"
+    },
+    {
+      "app": "快递100",
+      "section": "Map Local",
+      "pattern": "^https?://cdn\\.kuaidi100\\.com/images/open/appads/[^?#]+\\.(?:jpg|jpeg|png|webp)(?:\\?|$)",
+      "action": "data-type=tiny-gif",
+      "hosts": [
+        "cdn.kuaidi100.com"
+      ],
+      "source_rule": "^https?:\\/\\/cdn\\.kuaidi100\\.com\\/images\\/open\\/appads data-type=tiny-gif",
+      "manual_only": true,
+      "review_note": "替换开屏广告目录内的图片。"
+    },
+    {
+      "app": "米家",
+      "section": "Map Local",
+      "pattern": "^https?://home\\.mi\\.com/cgi-op/api/v1/recommendation/openingBanner/?(?:\\?|$)",
+      "action": "data-type=text data=\"{}\" header=\"Content-Type:application/json\"",
+      "hosts": [
+        "home.mi.com"
+      ],
+      "source_rule": "^https?:\\/\\/home\\.mi\\.com\\/cgi-op\\/api\\/v1\\/recommendation\\/(banner|carousel\\/banners|myTab|openingBanner) data-type=text data=\"{}\" header=\"Content-Type:application/json\"",
+      "manual_only": true,
+      "review_note": "只处理推荐页开屏横幅。"
+    },
+    {
+      "app": "米家",
+      "section": "Map Local",
+      "pattern": "^https?://home\\.mi\\.com/cgi-op/api/v1/resource/realtime/openingBanner/?(?:\\?|$)",
+      "action": "data-type=text data=\"{}\" header=\"Content-Type:application/json\"",
+      "hosts": [
+        "home.mi.com"
+      ],
+      "source_rule": "^https?:\\/\\/home\\.mi\\.com\\/cgi-op\\/api\\/v1\\/resource\\/realtime\\/openingBanner data-type=text data=\"{}\" header=\"Content-Type:application/json\"",
+      "manual_only": true,
+      "review_note": "同时处理实时开屏横幅，保留设备控制。"
+    },
+    {
+      "app": "掌阅",
+      "section": "Map Local",
+      "pattern": "^https?://ih2\\.ireader\\.com/zyapi/self/screen/ad/?(?:\\?|$)",
+      "action": "data-type=text data=\" \"",
+      "hosts": [
+        "ih2.ireader.com"
+      ],
+      "source_rule": "^https?:\\/\\/ih2\\.ireader\\.com\\/zyapi\\/self\\/screen\\/ad data-type=text data=\" \"",
+      "manual_only": true,
+      "review_note": "只处理屏幕广告，保留书架。"
+    },
+    {
+      "app": "猪八戒",
+      "section": "Map Local",
+      "pattern": "^https?://fastbuyer\\.zbj\\.com/configure/screenAdConfig/?(?:\\?|$)",
+      "action": "data-type=text data=\" \"",
+      "hosts": [
+        "fastbuyer.zbj.com"
+      ],
+      "source_rule": "^https?:\\/\\/fastbuyer\\.zbj\\.com\\/configure\\/screenAdConfig\\/ data-type=text data=\" \"",
+      "manual_only": true,
+      "review_note": "只处理开屏广告配置。"
+    },
+    {
+      "app": "酷狗音乐",
+      "section": "Rule",
+      "pattern": "splashimgbssdl.yun.kugou.com",
+      "action": "REJECT",
+      "hosts": [],
+      "source_rule": "DOMAIN-KEYWORD,splashimgbssdl.yun.kugou.com,REJECT",
+      "manual_only": true,
+      "review_note": "开屏图片主机。"
+    },
+    {
+      "app": "蜻蜓FM",
+      "section": "Rule",
+      "pattern": "adlaunch.qingting.fm",
+      "action": "REJECT",
+      "hosts": [],
+      "source_rule": "DOMAIN,adlaunch.qingting.fm,REJECT",
+      "manual_only": true,
+      "review_note": "仅拦截启动广告域名。"
+    },
+    {
+      "app": "芒果TV",
+      "section": "Rule",
+      "pattern": "img.da.mgtv.com",
+      "action": "REJECT",
+      "hosts": [],
+      "source_rule": "DOMAIN,img.da.mgtv.com,REJECT",
+      "manual_only": true,
+      "review_note": "仅拦截两个广告图片域名，保留更新、播放和 IP 请求。"
+    },
+    {
+      "app": "芒果TV",
+      "section": "Rule",
+      "pattern": "imgaliyun.da.mgtv.com",
+      "action": "REJECT",
+      "hosts": [],
+      "source_rule": "DOMAIN-SUFFIX,imgaliyun.da.mgtv.com,REJECT",
+      "manual_only": true,
+      "review_note": "仅拦截两个广告图片域名，保留更新、播放和 IP 请求。"
+    },
+    {
+      "app": "快递100",
+      "section": "Body Rewrite",
+      "pattern": "^https?://p\\.kuaidi100\\.com/mobile/mobileapi\\.do$",
+      "action": "'if type == \"object\" and (.code == null or .code == 0 or .code == 200) and .success != false and .status != \"ERROR\" and .error == null then del(.adsplash) else . end'",
+      "hosts": [
+        "p.kuaidi100.com"
+      ],
+      "source_rule": "http-response-jq ^https?:\\/\\/p\\.kuaidi100\\.com\\/mobile\\/mobileapi\\.do$ 'delpaths([[\"adsplash\"]])'",
+      "manual_only": true,
+      "review_note": "只删除顶层 adsplash 字段，保留物流数据。"
+    },
+    {
+      "app": "粉笔",
+      "section": "Body Rewrite",
+      "pattern": "^https?://tiku\\.fenbi\\.com/activity/app/launcher\\?",
+      "action": "'if type == \"object\" and (.code == null or .code == 0 or .code == 200) and .success != false and .status != \"ERROR\" and .error == null and (.data | type) == \"array\" then .data |= map(select((type == \"object\" and (.startTime | type) == \"number\" and (.endTime | type) == \"number\") | not)) else . end'",
+      "hosts": [
+        "tiku.fenbi.com"
+      ],
+      "source_rule": "粉笔开屏广告 = type=http-response, pattern=^https?:\\/\\/tiku\\.fenbi\\.com\\/activity\\/app\\/launcher\\?, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/fenbi.js, requires-body=true, timeout=60",
+      "manual_only": true,
+      "review_note": "只过滤启动列表中包含起止时间的活动，保留其他条目。",
+      "source_section": "Script"
+    },
+    {
+      "app": "罗森点点",
+      "section": "Body Rewrite",
+      "pattern": "^https://lawsonapi\\.yorentown\\.com/portal/app/globalLaunch/listAdvert\\?",
+      "action": "'if type == \"object\" and (.code == null or .code == 0 or .code == 200) and .success != false and .status != \"ERROR\" and .error == null and (.data | type) == \"object\" then .data = {} else . end'",
+      "hosts": [
+        "lawsonapi.yorentown.com"
+      ],
+      "source_rule": "罗森点点 = type=http-response, pattern=^https:\\/\\/lawsonapi\\.yorentown\\.com\\/portal\\/app\\/globalLaunch\\/listAdvert, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/lawson.js, requires-body=true, timeout=60",
+      "manual_only": true,
+      "review_note": "仅处理启动广告弹窗，保留预购与推荐。",
+      "source_section": "Script"
+    },
+    {
+      "app": "朴朴超市",
+      "section": "Body Rewrite",
+      "pattern": "^https://j1\\.pupuapi\\.com/client/marketing/advertisement/v1/?(?:\\?|$)",
+      "action": "'if type == \"object\" and (.code == null or .code == 0 or .code == 200) and .success != false and .status != \"ERROR\" and .error == null and (.data | type) == \"array\" then .data |= map(select(if type == \"object\" and (.region_code | type) == \"number\" then (.region_code as $id | [30,50,90,320,100,770] | index($id) == null) else true end)) else . end'",
+      "hosts": [
+        "j1.pupuapi.com"
+      ],
+      "source_rule": "朴朴超市 = type=http-response, pattern=^https:\\/\\/j1\\.pupuapi\\.com\\/client\\/marketing\\/advertisement\\/v1, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/PupuSplashAds.js, requires-body=true, timeout=60",
+      "manual_only": true,
+      "review_note": "仅过滤指定广告位，保留其他位置、搜索和结算。",
+      "source_section": "Script"
     }
   ],
   "regression_cases": [
@@ -2431,6 +2774,434 @@
     {
       "url": "https://e.dangdang.com/reader/getDeviceStartPage",
       "expected_section": "URL Rewrite"
+    },
+    {
+      "url": "https://client.qunar.com/pitcher-proxy?platform=ios&qrt=p_splashAd&lang=zh",
+      "expected_section": "URL Rewrite"
+    },
+    {
+      "url": "https://client.qunar.com/pitcher-proxy?ref=qrt=p_splashAd",
+      "expected_section": null
+    },
+    {
+      "url": "https://client.qunar.com/pitcher-proxy?qrt=p_splashAd&qrt=order",
+      "expected_section": null
+    },
+    {
+      "url": "https://client.qunar.com/pitcher-proxy?qrt=order&qrt=p_splashAd",
+      "expected_section": null
+    },
+    {
+      "url": "https://www.banyuetanapp.com/byt-api/ad/getAdvertList?platform=ios&adSpaceId=100000002&lang=zh",
+      "expected_section": "Map Local"
+    },
+    {
+      "url": "https://www.banyuetanapp.com/byt-api/ad/getAdvertList?ref=adSpaceId=100000002",
+      "expected_section": null
+    },
+    {
+      "url": "https://www.banyuetanapp.com/byt-api/ad/getAdvertList?adSpaceId=100000002&adSpaceId=order",
+      "expected_section": null
+    },
+    {
+      "url": "https://www.banyuetanapp.com/byt-api/ad/getAdvertList?adSpaceId=order&adSpaceId=100000002",
+      "expected_section": null
+    },
+    {
+      "url": "https://gsp.gacmotor.com/gateway/webapi/baseinfo/advertise/getAdvertiseByPositionCode?platform=ios&positionCode=1&lang=zh",
+      "expected_section": "Map Local"
+    },
+    {
+      "url": "https://gsp.gacmotor.com/gateway/webapi/baseinfo/advertise/getAdvertiseByPositionCode?ref=positionCode=1",
+      "expected_section": null
+    },
+    {
+      "url": "https://gsp.gacmotor.com/gateway/webapi/baseinfo/advertise/getAdvertiseByPositionCode?positionCode=1&positionCode=order",
+      "expected_section": null
+    },
+    {
+      "url": "https://gsp.gacmotor.com/gateway/webapi/baseinfo/advertise/getAdvertiseByPositionCode?positionCode=order&positionCode=1",
+      "expected_section": null
+    },
+    {
+      "url": "https://app.meruki.cn/?platform=ios&n=Sig.Front.AppFront.GetOpenAdDoorzo&lang=zh",
+      "expected_section": "Map Local"
+    },
+    {
+      "url": "https://app.meruki.cn/?ref=n=Sig.Front.AppFront.GetOpenAdDoorzo",
+      "expected_section": null
+    },
+    {
+      "url": "https://app.meruki.cn/?n=Sig.Front.AppFront.GetOpenAdDoorzo&n=order",
+      "expected_section": null
+    },
+    {
+      "url": "https://app.meruki.cn/?n=order&n=Sig.Front.AppFront.GetOpenAdDoorzo",
+      "expected_section": null
+    },
+    {
+      "url": "https://wcprd.hilton.com.cn/app-middleware/graphql?platform=ios&type=splashAd&lang=zh",
+      "expected_section": "Map Local"
+    },
+    {
+      "url": "https://wcprd.hilton.com.cn/app-middleware/graphql?ref=type=splashAd",
+      "expected_section": null
+    },
+    {
+      "url": "https://wcprd.hilton.com.cn/app-middleware/graphql?type=splashAd&type=order",
+      "expected_section": null
+    },
+    {
+      "url": "https://wcprd.hilton.com.cn/app-middleware/graphql?type=order&type=splashAd",
+      "expected_section": null
+    },
+    {
+      "url": "https://api.m.jd.com/client.action?platform=ios&functionId=start&lang=zh",
+      "expected_section": "Body Rewrite"
+    },
+    {
+      "url": "https://api.m.jd.com/client.action?ref=functionId=start",
+      "expected_section": null
+    },
+    {
+      "url": "https://api.m.jd.com/client.action?functionId=start&functionId=order",
+      "expected_section": null
+    },
+    {
+      "url": "https://api.m.jd.com/client.action?functionId=order&functionId=start",
+      "expected_section": null
+    },
+    {
+      "url": "https://api-new.app.acfun.cn/rest/app/flash/screen/",
+      "expected_section": "URL Rewrite"
+    },
+    {
+      "url": "https://api-new.app.acfun.cn/rest/app/play",
+      "expected_section": null
+    },
+    {
+      "url": "https://api-new.app.acfun.cn/rest/app/flash/screenSettings?ref=splash",
+      "expected_section": null
+    },
+    {
+      "url": "https://channel.beitaichufang.com/channel/api/v1/promote/ios/start/page?platform=ios",
+      "expected_section": "URL Rewrite"
+    },
+    {
+      "url": "https://channel.beitaichufang.com/channel/api/v1/recipe",
+      "expected_section": null
+    },
+    {
+      "url": "https://channel.beitaichufang.com/channel/api/v1/promote/ios/start/pageSettings?ref=splash",
+      "expected_section": null
+    },
+    {
+      "url": "https://api3.cls.cn/v1/boot/ad?platform=ios",
+      "expected_section": "URL Rewrite"
+    },
+    {
+      "url": "https://api3.cls.cn/v1/boot/config",
+      "expected_section": null
+    },
+    {
+      "url": "https://api3.cls.cn/v1/boot/adSettings?ref=splash",
+      "expected_section": null
+    },
+    {
+      "url": "https://oss.umetrip.com/fs/advert/polite?platform=ios",
+      "expected_section": "URL Rewrite"
+    },
+    {
+      "url": "https://oss.umetrip.com/fs/flight/detail",
+      "expected_section": null
+    },
+    {
+      "url": "https://oss.umetrip.com/fs/advert/politeSettings?ref=splash",
+      "expected_section": null
+    },
+    {
+      "url": "https://open3.vistastory.com/v1/api/index/loading_ad?platform=ios",
+      "expected_section": "URL Rewrite"
+    },
+    {
+      "url": "https://open3.vistastory.com/v1/api/index/news",
+      "expected_section": null
+    },
+    {
+      "url": "https://open3.vistastory.com/v1/api/index/loading_adSettings?ref=splash",
+      "expected_section": null
+    },
+    {
+      "url": "https://api.gotokeep.com/ads/v1/ads/preload?platform=ios",
+      "expected_section": "URL Rewrite"
+    },
+    {
+      "url": "https://api.gotokeep.com/training/v1/plan",
+      "expected_section": null
+    },
+    {
+      "url": "https://api.gotokeep.com/ads/v1/ads/preloadSettings?ref=splash",
+      "expected_section": null
+    },
+    {
+      "url": "https://api.laifeng.com/v1/start/ads?platform=ios",
+      "expected_section": "URL Rewrite"
+    },
+    {
+      "url": "https://api.laifeng.com/v1/start/live",
+      "expected_section": null
+    },
+    {
+      "url": "https://api.laifeng.com/v1/start/adsSettings?ref=splash",
+      "expected_section": null
+    },
+    {
+      "url": "https://mea.meitudata.com/kaiping?platform=ios",
+      "expected_section": "URL Rewrite"
+    },
+    {
+      "url": "https://mea.meitudata.com/effects",
+      "expected_section": null
+    },
+    {
+      "url": "https://mea.meitudata.com/kaipingSettings?ref=splash",
+      "expected_section": null
+    },
+    {
+      "url": "https://capi.mwee.cn/app-api/V12/app/getstartad?platform=ios",
+      "expected_section": "URL Rewrite"
+    },
+    {
+      "url": "https://capi.mwee.cn/app-api/V12/app/ad",
+      "expected_section": null
+    },
+    {
+      "url": "https://capi.mwee.cn/app-api/V12/app/getstartadSettings?ref=splash",
+      "expected_section": null
+    },
+    {
+      "url": "https://bp-api.bestv.cn/cms/api/free/open/advertisingV2?platform=ios",
+      "expected_section": "Body Rewrite"
+    },
+    {
+      "url": "https://bp-api.bestv.cn/cms/api/c/search/hot/v2",
+      "expected_section": null
+    },
+    {
+      "url": "https://bp-api.bestv.cn/cms/api/free/open/advertisingV2Settings?ref=splash",
+      "expected_section": null
+    },
+    {
+      "url": "https://api-sams.walmartmobile.cn/api/v1/sams/sams-user/screen_promotion/get?platform=ios",
+      "expected_section": "URL Rewrite"
+    },
+    {
+      "url": "https://api-sams.walmartmobile.cn/api/v1/sams/sams-user/window/getGoUpPlus",
+      "expected_section": null
+    },
+    {
+      "url": "https://api-sams.walmartmobile.cn/api/v1/sams/sams-user/screen_promotion/getSettings?ref=splash",
+      "expected_section": null
+    },
+    {
+      "url": "https://daoyu.sdo.com/api/userCommon/getAppStartAd?platform=ios",
+      "expected_section": "URL Rewrite"
+    },
+    {
+      "url": "https://daoyu.sdo.com/api/userCommon/getUserInfo",
+      "expected_section": null
+    },
+    {
+      "url": "https://daoyu.sdo.com/api/userCommon/getAppStartAdSettings?ref=splash",
+      "expected_section": null
+    },
+    {
+      "url": "https://r.inews.qq.com/getFullScreenPic?platform=ios",
+      "expected_section": "URL Rewrite"
+    },
+    {
+      "url": "https://r.inews.qq.com/getQQNewsRemoteConfig",
+      "expected_section": null
+    },
+    {
+      "url": "https://r.inews.qq.com/getFullScreenPicSettings?ref=splash",
+      "expected_section": null
+    },
+    {
+      "url": "https://client.tujia.com/bnbapp-node/app/portal/getStartPictureAdvertising?platform=ios",
+      "expected_section": "URL Rewrite"
+    },
+    {
+      "url": "https://client.tujia.com/bnbapp-node/app/promotion/popup/getpopupups/bnb",
+      "expected_section": null
+    },
+    {
+      "url": "https://client.tujia.com/bnbapp-node/app/portal/getStartPictureAdvertisingSettings?ref=splash",
+      "expected_section": null
+    },
+    {
+      "url": "https://service.busi.inke.cn/api/flash/screen?platform=ios",
+      "expected_section": "URL Rewrite"
+    },
+    {
+      "url": "https://service.busi.inke.cn/api/live",
+      "expected_section": null
+    },
+    {
+      "url": "https://service.busi.inke.cn/api/flash/screenSettings?ref=splash",
+      "expected_section": null
+    },
+    {
+      "url": "https://service.iciba.com/popo/open/screens/v1?adjson=1",
+      "expected_section": "Map Local"
+    },
+    {
+      "url": "https://service.iciba.com/popo/open/screens/v1?word=splash",
+      "expected_section": null
+    },
+    {
+      "url": "https://service.iciba.com/popo/open/screens/v1Settings?ref=splash",
+      "expected_section": null
+    },
+    {
+      "url": "https://cdn.kuaidi100.com/images/open/appads/launch.jpg",
+      "expected_section": "Map Local"
+    },
+    {
+      "url": "https://cdn.kuaidi100.com/images/open/logo.jpg",
+      "expected_section": null
+    },
+    {
+      "url": "https://cdn.kuaidi100.com/images/open/appads/launch.jpgSettings?ref=splash",
+      "expected_section": null
+    },
+    {
+      "url": "https://home.mi.com/cgi-op/api/v1/recommendation/openingBanner?platform=ios",
+      "expected_section": "Map Local"
+    },
+    {
+      "url": "https://home.mi.com/cgi-op/api/v1/recommendation/myTab",
+      "expected_section": null
+    },
+    {
+      "url": "https://home.mi.com/cgi-op/api/v1/recommendation/openingBannerSettings?ref=splash",
+      "expected_section": null
+    },
+    {
+      "url": "https://home.mi.com/cgi-op/api/v1/resource/realtime/openingBanner?platform=ios",
+      "expected_section": "Map Local"
+    },
+    {
+      "url": "https://home.mi.com/cgi-op/api/v1/resource/realtime/device",
+      "expected_section": null
+    },
+    {
+      "url": "https://home.mi.com/cgi-op/api/v1/resource/realtime/openingBannerSettings?ref=splash",
+      "expected_section": null
+    },
+    {
+      "url": "https://ih2.ireader.com/zyapi/self/screen/ad?platform=ios",
+      "expected_section": "Map Local"
+    },
+    {
+      "url": "https://ih2.ireader.com/zyapi/self/bookshelf",
+      "expected_section": null
+    },
+    {
+      "url": "https://ih2.ireader.com/zyapi/self/screen/adSettings?ref=splash",
+      "expected_section": null
+    },
+    {
+      "url": "https://fastbuyer.zbj.com/configure/screenAdConfig/",
+      "expected_section": "Map Local"
+    },
+    {
+      "url": "https://fastbuyer.zbj.com/configure/appConfig",
+      "expected_section": null
+    },
+    {
+      "url": "https://fastbuyer.zbj.com/configure/screenAdConfigSettings?ref=splash",
+      "expected_section": null
+    },
+    {
+      "url": "https://splashimgbssdl.yun.kugou.com/ad.jpg",
+      "expected_section": "Rule"
+    },
+    {
+      "url": "https://child.splashimgbssdl.yun.kugou.com/ad.jpg",
+      "expected_section": null
+    },
+    {
+      "url": "https://adlaunch.qingting.fm/ad.jpg",
+      "expected_section": "Rule"
+    },
+    {
+      "url": "https://child.adlaunch.qingting.fm/ad.jpg",
+      "expected_section": null
+    },
+    {
+      "url": "https://img.da.mgtv.com/ad.jpg",
+      "expected_section": "Rule"
+    },
+    {
+      "url": "https://child.img.da.mgtv.com/ad.jpg",
+      "expected_section": null
+    },
+    {
+      "url": "https://imgaliyun.da.mgtv.com/ad.jpg",
+      "expected_section": "Rule"
+    },
+    {
+      "url": "https://child.imgaliyun.da.mgtv.com/ad.jpg",
+      "expected_section": null
+    },
+    {
+      "url": "https://p.kuaidi100.com/mobile/mobileapi.do",
+      "expected_section": "Body Rewrite"
+    },
+    {
+      "url": "https://p.kuaidi100.com/mobile/mobileapi.do?method=track",
+      "expected_section": null
+    },
+    {
+      "url": "https://p.kuaidi100.com/mobile/mobileapi.doSettings?ref=splash",
+      "expected_section": null
+    },
+    {
+      "url": "https://tiku.fenbi.com/activity/app/launcher?platform=ios",
+      "expected_section": "Body Rewrite"
+    },
+    {
+      "url": "https://tiku.fenbi.com/activity/app/lesson",
+      "expected_section": null
+    },
+    {
+      "url": "https://tiku.fenbi.com/activity/app/launcherSettings?ref=splash",
+      "expected_section": null
+    },
+    {
+      "url": "https://lawsonapi.yorentown.com/portal/app/globalLaunch/listAdvert?shop=1",
+      "expected_section": "Body Rewrite"
+    },
+    {
+      "url": "https://lawsonapi.yorentown.com/app/v1/home/getReservation/?shop=1",
+      "expected_section": null
+    },
+    {
+      "url": "https://lawsonapi.yorentown.com/portal/app/globalLaunch/listAdvertSettings?ref=splash",
+      "expected_section": null
+    },
+    {
+      "url": "https://j1.pupuapi.com/client/marketing/advertisement/v1?platform=ios",
+      "expected_section": "Body Rewrite"
+    },
+    {
+      "url": "https://j1.pupuapi.com/client/order_settlement/detail",
+      "expected_section": null
+    },
+    {
+      "url": "https://j1.pupuapi.com/client/marketing/advertisement/v1Settings?ref=splash",
+      "expected_section": null
     }
   ],
   "required_focus_urls": [
@@ -2497,7 +3268,7 @@
     "https://c.m.163.com/nc/gl/startup",
     "https://api.k.sohu.com/api/news/adsense?client=ios"
   ],
-  "review_revision": "2026-12-13.2",
+  "review_revision": "2026-12-16.1",
   "dedicated_splash_domain_allowlist": [
     "splashqqlive.gtimg.com",
     "ads.service.kugou.com",
@@ -2513,7 +3284,11 @@
     "imgadpai.thepaper.cn",
     "ads.uc.cn",
     "adslot.uc.cn",
-    "ad.toutiao.com"
+    "ad.toutiao.com",
+    "splashimgbssdl.yun.kugou.com",
+    "adlaunch.qingting.fm",
+    "img.da.mgtv.com",
+    "imgaliyun.da.mgtv.com"
   ],
   "auto_update_hosts": {
     "12306": [

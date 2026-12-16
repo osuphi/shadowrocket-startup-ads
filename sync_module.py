@@ -18,9 +18,28 @@ from re import _parser as parser, _constants as sc
 from routing.sync_routing import SourceError, fetch
 
 SOURCE_URL = "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/blockAds.srmodule"
-REVISION = '2026-12-13.2'
+REVISION = '2026-12-16.1'
 ROOT = Path(__file__).resolve().parent
+# Apply reviewed field edits only to recognizable, non-error JSON envelopes.
+_RESPONSE_OK = (
+    'type == "object" and (.code == null or .code == 0 or .code == 200) '
+    'and .success != false and .status != "ERROR" and .error == null'
+)
 BODY_TRANSFORMS = {
+    'bestv-launch': f'if {_RESPONSE_OK} and (.dt | type) == "array" then .dt = [] else . end',
+    'kuaidi-splash': f'if {_RESPONSE_OK} then del(.adsplash) else . end',
+    'fenbi-launcher': (
+        f'if {_RESPONSE_OK} and (.data | type) == "array" then '
+        '.data |= map(select((type == "object" and (.startTime | type) == "number" '
+        'and (.endTime | type) == "number") | not)) else . end'
+    ),
+    'lawson-launch': f'if {_RESPONSE_OK} and (.data | type) == "object" then .data = {{}} else . end',
+    'pupu-ad': (
+        f'if {_RESPONSE_OK} and (.data | type) == "array" then '
+        '.data |= map(select(if type == "object" and (.region_code | type) == "number" '
+        'then (.region_code as $id | [30,50,90,320,100,770] | index($id) == null) '
+        'else true end)) else . end'
+    ),
     'taobao-splash': 'def clean: if type == "array" then map(clean) elif type == "object" then with_entries(if .key == "taobao-splash" and (.value | type) == "object" then .value |= (if (.data | type) == "array" then .data = [] else . end) else .value |= clean end) else . end; clean',
     'jd-start': 'if type == "object" then (if (.images | type) == "array" then .images = [] else . end) | (if (.showTimesDaily | type) == "number" then .showTimesDaily = 0 else . end) else . end',
     'xhs-splash': 'if type == "object" then if (.data | type) == "object" then (if (.data.ads_groups | type) == "array" then .data.ads_groups = [] else . end) | del(.data.splash, .data.loading_img) else . end else . end',
@@ -39,6 +58,12 @@ ACTIONS = {
     "Body Rewrite": {"'" + expression + "'" for expression in BODY_TRANSFORMS.values()},
     'Rule': {'REJECT'},
 }
+# This broader scan only populates the review queue, never the auto-update filter.
+REVIEW_CANDIDATE = re.compile(
+    r"splash|open.?screen|open.?ad|launch|startup|开屏|kaiping|openingbanner|loading_?ad|"
+    r"boot[/_-]?ad|flash/screen|(?:start|screen)(?:picture)?[/_-]?ad|start[/_-]?(?:page|img)",
+    re.I,
+)
 AD_PATH = re.compile(r"splash|start_?screen_?ads?|start_?page|launch_?ads?|open_?ads?|open_?screen|flash_?screen", re.I)
 NON_AD_PATH = re.compile(r"login|account|receipt|pay(?:ment)?|token|userinfo|profile|init|config|dns|upgrade", re.I)
 
@@ -195,7 +220,8 @@ def select_rules(source, policy):
                     else:
                         canonical += r'(?:/|\?|$)'
                 row = {"app": upstream["app"], "section": upstream["section"], "pattern": canonical,
-                       "action": action, "hosts": hosts, "selection": "bounded-upstream-update"}
+                       "action": action, "hosts": hosts, "selection": "bounded-upstream-update",
+                       "source_rule": upstream["source_rule"]}
             except (ValueError, re.error):
                 skipped["unsupported-new-rule"] += 1
                 continue
@@ -226,7 +252,7 @@ def validate_rules(rows, policy, require_baseline=True):
             compiled.append((row, regex))
             continue
         canonical, hosts, _ = authority(row["pattern"])
-        if canonical != row["pattern"] or not set(hosts) <= allowed_hosts:
+        if canonical != row["pattern"] or set(hosts) != set(row["hosts"]) or not set(hosts) <= allowed_hosts:
             raise ValueError("hostname scope expanded outside review")
         regex = re.compile(row["pattern"])
         for host in hosts:
@@ -265,7 +291,7 @@ def render_module(rows, repository, branch, upstream_date):
         "#!raw-url=" + url,
         '#!date=' + REVISION[:10],
         "# Revision: " + REVISION + " / category-wide reviewed startup coverage.",
-        "# GPL-3.0. Modified 2026-12-13. See LICENSE and README.md.",
+        f"# GPL-3.0. Modified {REVISION[:10]}. See LICENSE and README.md.",
         "# Upstream source: " + SOURCE_URL,
         "# Upstream date: " + upstream_date,
         "# This generated subset does not include remote-execution scripts or certificate material.",
@@ -313,11 +339,12 @@ def coverage_report(rows, policy, source):
         entries.append({**entry, 'state':state, 'active_rule_count':count,
                         'device_tested':False})
     seeds = {(r.get('source_section',r['section']),r['source_rule']) for r in policy['reviewed_rules']}
+    seeds.update((r['section'], r['source_rule']) for r in rows if r.get('selection') == 'bounded-upstream-update')
     pending = []
     for row in parse_source(source):
         if (row['section'],row['source_rule']) in seeds:
             continue
-        if row['section'] in ('URL Rewrite','Map Local','Body Rewrite','Script') and re.search(r'splash|open.?screen|open.?ad|launch|startup|开屏',row['source_rule'],re.I):
+        if row['section'] in ('URL Rewrite','Map Local','Body Rewrite','Script') and REVIEW_CANDIDATE.search(row['source_rule'].replace(r'\/', '/')):
             pending.append({'app':row['app'],'section':row['section'], 'declaration_preview':row['source_rule'][:400],
                             'status':'发现候选，不代表已启用或实测'})
     summary = {'catalog_apps':len(entries), 'categories':len(catalog['categories']),

@@ -17,6 +17,45 @@ https://raw.githubusercontent.com/osuphi/shadowrocket-startup-ads/main/StartupAd
 > [!WARNING]
 > HTTPS 解密以主机为单位。即使模块只改写一个广告接口，同一主机上的正常请求也可能被本机客户端解密。请先检查[模块末尾的主机列表](https://raw.githubusercontent.com/osuphi/shadowrocket-startup-ads/main/StartupAds.module)。如不接受这个范围，可以跳过模块，继续使用分流。
 
+## 这次更新会影响哪些请求
+
+从 2026-12-13.2 更新到 2026-12-16.1 时，直接刷新原模块即可。三个分流版本共用此模块。
+
+- 芒果 TV、蜻蜓 FM 和酷狗音乐新增的 4 条规则只匹配指定广告域名，无需为这 4 条规则开启 HTTPS 解密。
+- 米家仅处理两个开屏横幅接口，快递100 的物流接口只删除顶层 `adsplash` 字段。朴朴超市仅过滤 6 个广告位，粉笔仅过滤启动列表里同时带数字起止时间的条目。粉笔的限时活动也可能被隐藏。
+- 这次新增 23 个 HTTPS 解密主机。使用米家、山姆或快递100 时，建议更新后检查设备控制、会员页和物流查询。如有异常，先停用模块对照。
+
+<details>
+<summary>查看这次新增的 23 个解密主机</summary>
+
+```text
+api-new.app.acfun.cn
+api-sams.walmartmobile.cn
+api.gotokeep.com
+api.laifeng.com
+api3.cls.cn
+bp-api.bestv.cn
+capi.mwee.cn
+cdn.kuaidi100.com
+channel.beitaichufang.com
+client.tujia.com
+daoyu.sdo.com
+fastbuyer.zbj.com
+home.mi.com
+ih2.ireader.com
+j1.pupuapi.com
+lawsonapi.yorentown.com
+mea.meitudata.com
+open3.vistastory.com
+oss.umetrip.com
+p.kuaidi100.com
+service.busi.inke.cn
+service.iciba.com
+tiku.fenbi.com
+```
+
+</details>
+
 ## 安装模块
 
 1. 先确认原配置下的登录、支付和播放正常。若已安装同名本地模块，或旧配置内置了相同规则，先停用重复项。

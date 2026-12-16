@@ -33,7 +33,7 @@
     "config_sha256": "ca952940e3e5deb509dcc55108498484eaf3c09ac061dc45ce407d7acb7b595b",
     "ads_sha256": "c016a737bcc0a0d50932d38b4ecc342570f6a996fa50bc23a52040ce58d6f9bb",
     "route_cases_passed": 220,
-    "module_hosts_checked": 226,
+    "module_hosts_checked": 253,
     "functional_hosts_protected": 29,
     "suffixes": [
       "ace-adserver.com",
@@ -29005,7 +29005,7 @@
     "config_sha256": "c1017cc471a9c372d0407cba69dd82d9f1394f4397d0cbbd24e60d1ee89b9f1f",
     "ads_sha256": "96293e3f57f53b7af29418594f55f520e7d610898716a50d227547452e85d469",
     "route_cases_passed": 220,
-    "module_hosts_checked": 226,
+    "module_hosts_checked": 253,
     "functional_hosts_protected": 29,
     "suffixes": [
       "ace-adserver.com",

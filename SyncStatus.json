@@ -4,7 +4,7 @@
     "fallback_since_utc": null,
     "state": "fresh",
     "reason": null,
-    "rules": 165,
+    "rules": 194,
     "checked_at_utc": "2026-12-15T20:28:25.936336+00:00",
     "last_success_utc": "2026-12-15T20:28:25.936336+00:00",
     "commit": null,
