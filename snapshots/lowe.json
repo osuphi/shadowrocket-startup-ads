@@ -1,14 +1,13 @@
 {
   "url": "https://pgl.yoyo.org/adservers/serverlist.php?hostformat=hosts&showintro=0&mimetype=plaintext",
-  "source_sha256": "f29b3a359c3e3af7fb8cb58d69b85c14175630ff3bbd9764cdbb18701a1a07e1",
-  "entries": 3581,
+  "source_sha256": "8a97aa886befd10f8e8ee5d2caf7a494597f5fb062237e49ebfce5ac9ad66fb8",
+  "entries": 3580,
   "names": [
     "000b24a7f91403ff6f41b0ea0187c5d7e450a146fdbe071e0d7154f5b8974dc4",
     "00129dcd99c75d8a140cab31a7b7d33c5b98ed14b67c8a9bfa8d286680ad1b62",
     "00178d9719261372f3e104a7d7e6ae25833bebdc03aca587ce67e0dcc83c47f8",
     "00339451240e5eaca12c3ffd7b5c2ec05b1120eeb5495b9671ed61dbff04c20a",
     "0057d7e35be974197c0ae7966e4c1f4a2256f9709b725ee26634b6b75e98b174",
-    "00597c219323b1c54dd15b0c66a5ab6cdf650ec4edddc7c7e292b45eb280a37a",
     "005b949edee0d17b98a12acd6b53c1d47b1c596f44aa5705e6aceefc25e8a200",
     "0068ae7c39c386b33330c866f1afbca8b8198af3993f53fff28d7ba4aa429023",
     "00902dbb88ae3f40e7d0cfc8fd7469a0ccff3b7de5864c6ddc7cc18b6bf35d03",
