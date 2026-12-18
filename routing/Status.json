@@ -1,10 +1,10 @@
 {
-  "checked_at_utc": "2026-12-17T07:26:44.720968+00:00",
+  "checked_at_utc": "2026-12-18T06:50:06.776113+00:00",
   "version": 3,
   "source_metadata": {
     "commits": {
       "blackmatrix7/ios_rule_script": "0b6897dc17e0c513d25449c935a9694818e32f0c",
-      "hagezi/dns-blocklists": "36991aaafafda12193484ecb94bd3c4bdc607ce8"
+      "hagezi/dns-blocklists": "ece113c6e2593dcf2684a6f755f8b80e6fc9cd28"
     },
     "sources": {
       "YouTube.list": {
@@ -112,8 +112,8 @@
         "sha256": "d35eec789ae09a6d2b6dd48ed2c52d6d811f433b1e73a92b2f9246b778fa7923"
       },
       "hagezi-light.txt": {
-        "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/36991aaafafda12193484ecb94bd3c4bdc607ce8/wildcard/light-onlydomains.txt",
-        "sha256": "53afe404cf5cf4aa3eba1bec7d3a9ae9da37594e3294a1eeec63d8465f0ca060"
+        "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/ece113c6e2593dcf2684a6f755f8b80e6fc9cd28/wildcard/light-onlydomains.txt",
+        "sha256": "d737683180a22516b42ba567bfe9fdbe69cf4b8cf33f723385cdcc70f46f196b"
       }
     }
   },
@@ -207,14 +207,14 @@
     }
   },
   "ad_filtering": {
-    "input_domains": 91487,
+    "input_domains": 91535,
     "exact_hosts": 1686,
     "suffix_families": [
       "adnxs.com",
       "googlesyndication.com"
     ],
     "skipped": {
-      "not-an-explicit-reviewed-ad-shape": 89481,
+      "not-an-explicit-reviewed-ad-shape": 89529,
       "functional-or-live-protection": 317,
       "covered-by-reviewed-ad-family": 2,
       "functional-first-label": 1
@@ -1188,7 +1188,7 @@
     "lists/ChinaMobile.list": "b9ed6fac991a32cf4f6f9012bb8faf3174eebb5ecf77ad417d434351440c6e9f",
     "lists/ChinaTelecom.list": "ecc6585df3a1fb655554b6f4aaf1f0699311122ec1b1e3cef344a5365bf289ae",
     "lists/ChinaUnicom.list": "555cbdebabd99942d72108a7739275b0ecd88a2199d1090b74003b39e1e47acd",
-    "ads/ConservativeAds.list": "4941745a82c11307963a1b0bedaf9bd2703647b6263ef1efdccdbeeaba126284"
+    "ads/ConservativeAds.list": "20a4c4c27c072f83cd317ecd602b3df1c4a571d5830499856b24fe0cd8c40025"
   },
   "validation": {
     "shadowed_domains": [
