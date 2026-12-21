@@ -296,6 +296,7 @@ DOMAIN,ad.madbots.dev
 DOMAIN,ad.mail.ru
 DOMAIN,ad.mailo.com
 DOMAIN,ad.mangareader.net
+DOMAIN,ad.maoyan.com
 DOMAIN,ad.mdmd.info
 DOMAIN,ad.mediamixer.co.kr
 DOMAIN,ad.mediaprimaplus.com.my
@@ -419,7 +420,6 @@ DOMAIN,ad.study-less.com
 DOMAIN,ad.sunflower.vn
 DOMAIN,ad.syncad.kr
 DOMAIN,ad.szexneked.hu
-DOMAIN,ad.tag.score-media.de
 DOMAIN,ad.technopolis.bg
 DOMAIN,ad.tencentmusic.com
 DOMAIN,ad.thinkmedia.cn
@@ -435,7 +435,6 @@ DOMAIN,ad.top50.to
 DOMAIN,ad.tophost.it
 DOMAIN,ad.tourism.interfax.ru
 DOMAIN,ad.toutiao.com
-DOMAIN,ad.tpmn.co.kr
 DOMAIN,ad.track1v.com
 DOMAIN,ad.trackedblds.com
 DOMAIN,ad.trcksrv.de
@@ -529,11 +528,13 @@ DOMAIN,ads.achilles-running.de
 DOMAIN,ads.activestate.com
 DOMAIN,ads.adbeat.club
 DOMAIN,ads.adbeat.xyz
+DOMAIN,ads.adbility-online.com
 DOMAIN,ads.adfox.ru
 DOMAIN,ads.adgenta.com
 DOMAIN,ads.adinmotech.com
 DOMAIN,ads.adlinkcenter.com
 DOMAIN,ads.administrator.de
+DOMAIN,ads.adnuntius.delivery
 DOMAIN,ads.adonion.com
 DOMAIN,ads.adrivo.com
 DOMAIN,ads.adsense.al
@@ -542,7 +543,6 @@ DOMAIN,ads.adsflydev.com
 DOMAIN,ads.adsmedia.ro
 DOMAIN,ads.adstore.com.cy
 DOMAIN,ads.adsvelio.com
-DOMAIN,ads.adswag.ai
 DOMAIN,ads.adultdvdtalk.com
 DOMAIN,ads.advance.net
 DOMAIN,ads.adve.it
@@ -659,6 +659,7 @@ DOMAIN,ads.canalblog.com
 DOMAIN,ads.cancaonova.com
 DOMAIN,ads.cannaclicks.com
 DOMAIN,ads.canoe.ca
+DOMAIN,ads.caramel.am
 DOMAIN,ads.careerviet.vn
 DOMAIN,ads.casinocity.com
 DOMAIN,ads.casinocontroller.com
@@ -755,6 +756,7 @@ DOMAIN,ads.driverxxx.com
 DOMAIN,ads.drozd.red
 DOMAIN,ads.duelovky.cz
 DOMAIN,ads.dugwood.com
+DOMAIN,ads.dxtech.ai
 DOMAIN,ads.dygdigital.com
 DOMAIN,ads.e-mags-media.de
 DOMAIN,ads.e-steyr.com
@@ -840,6 +842,7 @@ DOMAIN,ads.garga.biz
 DOMAIN,ads.gawker.com
 DOMAIN,ads.gelbe-liste.de
 DOMAIN,ads.gemeindezeitung.de
+DOMAIN,ads.gemini.media
 DOMAIN,ads.geniustv.geniussystems.com.np
 DOMAIN,ads.genloc.network
 DOMAIN,ads.genoads.com
@@ -855,7 +858,6 @@ DOMAIN,ads.glasove.com
 DOMAIN,ads.glassdoor.com
 DOMAIN,ads.global-fashion-group.com
 DOMAIN,ads.globo.com
-DOMAIN,ads.gmodules.com
 DOMAIN,ads.godlikeproductions.com
 DOMAIN,ads.gofuckyourself.com
 DOMAIN,ads.gogel.al
@@ -868,6 +870,7 @@ DOMAIN,ads.gradfinder.com
 DOMAIN,ads.gravytrainproductions.com
 DOMAIN,ads.greengeeks.com
 DOMAIN,ads.greenmedical.info
+DOMAIN,ads.grid.id
 DOMAIN,ads.grindinggears.com
 DOMAIN,ads.grupozeta.es
 DOMAIN,ads.gry-online.pl
@@ -1027,8 +1030,7 @@ DOMAIN,ads.livetv905.me
 DOMAIN,ads.livetv906.me
 DOMAIN,ads.livetv907.me
 DOMAIN,ads.livetv934.me
-DOMAIN,ads.livetv937.me
-DOMAIN,ads.livetv943.me
+DOMAIN,ads.livetv944.me
 DOMAIN,ads.lmfm.ie
 DOMAIN,ads.locafilm.com
 DOMAIN,ads.localdt2u.com
@@ -1237,6 +1239,7 @@ DOMAIN,ads.rainbowcondogames.com
 DOMAIN,ads.rapt-c-0.net
 DOMAIN,ads.rapt-c-3.net
 DOMAIN,ads.rapt-i-1.net
+DOMAIN,ads.rapt-i-i-1.net
 DOMAIN,ads.razorpay.com
 DOMAIN,ads.rc-network.de
 DOMAIN,ads.rcs.it
@@ -1317,6 +1320,7 @@ DOMAIN,ads.sportradar.com
 DOMAIN,ads.sportslocalmedia.com
 DOMAIN,ads.sportsport.mk
 DOMAIN,ads.spusu.at
+DOMAIN,ads.ssmas.com
 DOMAIN,ads.sss2corep.zebra.engineering
 DOMAIN,ads.stadtradeln.de
 DOMAIN,ads.stalker2.com
@@ -1477,6 +1481,7 @@ DOMAIN,ads.wikia.nocookie.net
 DOMAIN,ads.wineenthusiast.com
 DOMAIN,ads.winmediasyndication.ro
 DOMAIN,ads.wisimi.de
+DOMAIN,ads.wmt.digital
 DOMAIN,ads.wordlez.com
 DOMAIN,ads.worki.sk
 DOMAIN,ads.wortise.com
@@ -1580,7 +1585,6 @@ DOMAIN,adserver.kiteforum.com
 DOMAIN,adserver.konograma.com
 DOMAIN,adserver.l-iz.de
 DOMAIN,adserver.lag.vn
-DOMAIN,adserver.latinon.com
 DOMAIN,adserver.lv-hessen.de
 DOMAIN,adserver.magentamarketinggroup.com
 DOMAIN,adserver.magyarmezogazdasag.hu
@@ -1658,6 +1662,7 @@ DOMAIN,advert.rabaldermedia.se
 DOMAIN,advertising.a2z.com
 DOMAIN,advertising.amazon.dev
 DOMAIN,advertising.amazon.dev.intern.schreinereistumpf.de
+DOMAIN,advertising.b2bmarketing-adtech-prod.aws.oath.cloud
 DOMAIN,advertising.civitai.com
 DOMAIN,advertising.freefy.app
 DOMAIN,advertising.microsoft.com
