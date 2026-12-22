@@ -5,8 +5,8 @@
     "state": "fresh",
     "reason": null,
     "rules": 194,
-    "checked_at_utc": "2026-12-21T07:26:47.528667+00:00",
-    "last_success_utc": "2026-12-21T07:26:47.528667+00:00",
+    "checked_at_utc": "2026-12-22T07:40:35.428668+00:00",
+    "last_success_utc": "2026-12-22T07:40:35.428668+00:00",
     "commit": null,
     "sha256": {
       "blockAds.srmodule.txt": "b6f9d7b16a1323a8ea42cb770d822e2fcebf9e368f63fa39a691021434e15b31"
@@ -18,8 +18,8 @@
     "state": "fresh",
     "reason": null,
     "rules": 7191,
-    "checked_at_utc": "2026-12-21T07:26:47.528667+00:00",
-    "last_success_utc": "2026-12-21T07:26:47.528667+00:00",
+    "checked_at_utc": "2026-12-22T07:40:35.428668+00:00",
+    "last_success_utc": "2026-12-22T07:40:35.428668+00:00",
     "commit": "0b6897dc17e0c513d25449c935a9694818e32f0c",
     "sha256": {
       "YouTube.list": "f764cd91a779982225b3553ece8033c86a6545f4990f5fefd356805de962aee9",
@@ -55,35 +55,35 @@
     "fallback_since_utc": null,
     "state": "fresh",
     "reason": null,
-    "rules": 1693,
-    "checked_at_utc": "2026-12-21T07:26:47.528667+00:00",
-    "last_success_utc": "2026-12-21T07:26:47.528667+00:00",
-    "commit": "f0c2f6c3779e482dd60b3f4e84c07398ba65f1ed",
+    "rules": 1710,
+    "checked_at_utc": "2026-12-22T07:40:35.428668+00:00",
+    "last_success_utc": "2026-12-22T07:40:35.428668+00:00",
+    "commit": "1a84e2bde3888c7705fa24f30e3dd376f155543e",
     "sha256": {
-      "hagezi-light.txt": "4f333fccac0c6be3b548017cc1b6119a495976f0072e7106ed394e72beea98f8"
+      "hagezi-light.txt": "cafaf2ddeb30093f8168ab24a5258d7b6f80bb1a4f1a53de8fc6b1185da76a8e"
     },
     "profiles": {
-      "Conservative": 1693,
-      "Balanced": 31600,
-      "Enhanced": 67705
+      "Conservative": 1710,
+      "Balanced": 31841,
+      "Enhanced": 68116
     },
     "sample_hits": {
-      "Balanced": 843,
-      "Enhanced": 1704
+      "Balanced": 848,
+      "Enhanced": 1717
     },
-    "sample_size": 6083
+    "sample_size": 6096
   },
   "adguard": {
     "days": 0,
     "fallback_since_utc": null,
     "state": "fresh",
     "reason": null,
-    "rules": 11967,
-    "checked_at_utc": "2026-12-21T07:26:47.528667+00:00",
-    "last_success_utc": "2026-12-21T07:26:47.528667+00:00",
+    "rules": 11969,
+    "checked_at_utc": "2026-12-22T07:40:35.428668+00:00",
+    "last_success_utc": "2026-12-22T07:40:35.428668+00:00",
     "commit": null,
     "sha256": {
-      "adguard.json": "ac280f064a09ca5b5136434c3094b93ec8db5c01feea825b2d24b5f6fc6631cf"
+      "adguard.json": "ef9c3a413c3455d8112531957e3134e7e6060d36ca6b9304ca3140c6edb98944"
     }
   },
   "easylist": {
@@ -91,12 +91,12 @@
     "fallback_since_utc": null,
     "state": "fresh",
     "reason": null,
-    "rules": 49687,
-    "checked_at_utc": "2026-12-21T07:26:47.528667+00:00",
-    "last_success_utc": "2026-12-21T07:26:47.528667+00:00",
+    "rules": 50054,
+    "checked_at_utc": "2026-12-22T07:40:35.428668+00:00",
+    "last_success_utc": "2026-12-22T07:40:35.428668+00:00",
     "commit": null,
     "sha256": {
-      "easylist.json": "0a22d0cb216cfdc652f0998d9fadfd0d41e8d4cfe0d11e2506b4d50f92fa4a35"
+      "easylist.json": "479a6d148360781fef0f701a5445aa2c69e3431fbe793aa11ad59f7dec8edfac"
     }
   },
   "china": {
@@ -104,12 +104,12 @@
     "fallback_since_utc": null,
     "state": "fresh",
     "reason": null,
-    "rules": 5847,
-    "checked_at_utc": "2026-12-21T07:26:47.528667+00:00",
-    "last_success_utc": "2026-12-21T07:26:47.528667+00:00",
+    "rules": 5856,
+    "checked_at_utc": "2026-12-22T07:40:35.428668+00:00",
+    "last_success_utc": "2026-12-22T07:40:35.428668+00:00",
     "commit": null,
     "sha256": {
-      "china.json": "96df44723c6dea9ebb08b25ad3a79526dc3da3927ffaaa97c76a42672afcdf18"
+      "china.json": "0915045cb0712ffcca04ec9d8ab6614120ef1aa98317b32cf96f4c79cbd1bd88"
     }
   },
   "lowe": {
@@ -118,8 +118,8 @@
     "state": "fresh",
     "reason": null,
     "rules": 3579,
-    "checked_at_utc": "2026-12-21T07:26:47.528667+00:00",
-    "last_success_utc": "2026-12-21T07:26:47.528667+00:00",
+    "checked_at_utc": "2026-12-22T07:40:35.428668+00:00",
+    "last_success_utc": "2026-12-22T07:40:35.428668+00:00",
     "commit": null,
     "sha256": {
       "lowe.json": "2e65490f087b94776fd32e22b1eca3b3689031ca8714db420beb734c52e27ca1"
@@ -131,8 +131,8 @@
     "state": "fresh",
     "reason": null,
     "rules": 46,
-    "checked_at_utc": "2026-12-21T07:26:47.528667+00:00",
-    "last_success_utc": "2026-12-21T07:26:47.528667+00:00",
+    "checked_at_utc": "2026-12-22T07:40:35.428668+00:00",
+    "last_success_utc": "2026-12-22T07:40:35.428668+00:00",
     "commit": null,
     "sha256": {
       "chengfeng.json": "60a69e88f727b45e28d394caf1b150fe42e518cbcf93eeb123bf5c9fb4e1374b"
