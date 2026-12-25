@@ -1,10 +1,10 @@
 {
-  "checked_at_utc": "2026-12-24T07:32:57.425039+00:00",
+  "checked_at_utc": "2026-12-25T07:47:33.912134+00:00",
   "version": 3,
   "source_metadata": {
     "commits": {
       "blackmatrix7/ios_rule_script": "0b6897dc17e0c513d25449c935a9694818e32f0c",
-      "hagezi/dns-blocklists": "f0793730f2fac4ad4ec37ac9eed0da3c609f6b10"
+      "hagezi/dns-blocklists": "6d461940c07e38818b7fc983bf6bd9ce64ee0449"
     },
     "sources": {
       "YouTube.list": {
@@ -112,8 +112,8 @@
         "sha256": "d35eec789ae09a6d2b6dd48ed2c52d6d811f433b1e73a92b2f9246b778fa7923"
       },
       "hagezi-light.txt": {
-        "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/f0793730f2fac4ad4ec37ac9eed0da3c609f6b10/wildcard/light-onlydomains.txt",
-        "sha256": "77d5fbfcb312505c129dbd1a5eed9d21216ea64e2e4105df8769fa1b11625695"
+        "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/6d461940c07e38818b7fc983bf6bd9ce64ee0449/wildcard/light-onlydomains.txt",
+        "sha256": "35ab9283528d7ef6cca12cc37401ef470f7c96f91947ac580b855877baa3814c"
       }
     }
   },
@@ -142,7 +142,7 @@
     "ChinaMobile": 36,
     "ChinaTelecom": 82,
     "ChinaUnicom": 33,
-    "ConservativeAds": 1712
+    "ConservativeAds": 1723
   },
   "normalization": {
     "YouTube": {
@@ -207,14 +207,14 @@
     }
   },
   "ad_filtering": {
-    "input_domains": 103288,
-    "exact_hosts": 1710,
+    "input_domains": 103998,
+    "exact_hosts": 1721,
     "suffix_families": [
       "adnxs.com",
       "googlesyndication.com"
     ],
     "skipped": {
-      "not-an-explicit-reviewed-ad-shape": 101238,
+      "not-an-explicit-reviewed-ad-shape": 101937,
       "functional-or-live-protection": 337,
       "covered-by-reviewed-ad-family": 2,
       "functional-first-label": 1
@@ -1188,7 +1188,7 @@
     "lists/ChinaMobile.list": "b9ed6fac991a32cf4f6f9012bb8faf3174eebb5ecf77ad417d434351440c6e9f",
     "lists/ChinaTelecom.list": "ecc6585df3a1fb655554b6f4aaf1f0699311122ec1b1e3cef344a5365bf289ae",
     "lists/ChinaUnicom.list": "555cbdebabd99942d72108a7739275b0ecd88a2199d1090b74003b39e1e47acd",
-    "ads/ConservativeAds.list": "d342f71c89474f5e0ccf6e1eaec41c05de534aa27400e4d4d1b2d654c22c3f29"
+    "ads/ConservativeAds.list": "230e67e9fc1a32f3a6a84e280798bbeb499d3a52beee6e31710863c220d0c4d6"
   },
   "validation": {
     "shadowed_domains": [
