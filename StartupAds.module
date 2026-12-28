@@ -7,7 +7,7 @@
 # Revision: 2026-12-16.1 / category-wide reviewed startup coverage.
 # GPL-3.0. Modified 2026-12-16. See LICENSE and README.md.
 # Upstream source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/blockAds.srmodule
-# Upstream date: 2026-12-12 23:23:38
+# Upstream date: 2026-12-27 17:03:55
 # This generated subset does not include remote-execution scripts or certificate material.
 
 [Rule]
