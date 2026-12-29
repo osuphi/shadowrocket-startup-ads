@@ -1,10 +1,10 @@
 {
-  "checked_at_utc": "2026-12-28T08:23:16Z",
+  "checked_at_utc": "2026-12-29T08:30:29Z",
   "upstream": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/blockAds.srmodule",
   "upstream_date": "2026-12-27 17:03:55",
   "upstream_sha256": "e26b5767922cebfb0d6f8de93dfb366c351c3f9fc0d7c5fe047cc02364660422",
   "module_sha256": "e9c36065d8b505f1f516815764100cb927f150ffd42f8e7e07fd8324e24dec96",
-  "module_changed": true,
+  "module_changed": false,
   "rules": 194,
   "revision": "2026-12-16.1",
   "coverage_summary": {
